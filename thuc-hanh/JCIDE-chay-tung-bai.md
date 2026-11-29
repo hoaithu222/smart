@@ -2,7 +2,7 @@
 
 Dùng cho máy đã cài bộ JCKit 7.3.0.0 vào `C:\JavaCardKit`. Mỗi **phần** của bài thực hành có một dự án JCIDE riêng trong `C:\workspace`, đã cấu hình sẵn applet và tham số cài đặt.
 
-**Video thao tác bài 1** (khoảng 3 phút, có chú thích, không có tiếng): [video/huong-dan-TH1-jcide.mp4](video/huong-dan-TH1-jcide.mp4). File không đưa lên git vì lớn.
+**Video thao tác bài 1** (khoảng 2 phút 45 giây, có chú thích, không có tiếng): [video/huong-dan-TH1-jcide.mp4](video/huong-dan-TH1-jcide.mp4).
 
 ## 1. Kết quả đã chạy trên JCIDE (29/11/2026)
 
