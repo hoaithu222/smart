@@ -1,6 +1,8 @@
 # Chạy bài thực hành trên máy đã có JCIDE
 
-Dùng khi chạy bài trên một máy khác đã có JCIDE. **Chưa bước nào ở đây được thử trên JCIDE thật**; chế độ PC/SC của công cụ mới được thử với đầu đọc giả lập.
+Dùng khi chạy bài trên một máy khác đã có JCIDE. Chế độ PC/SC của công cụ đã chạy đạt trên JCIDE của máy soạn (29/11/2026, bộ JCKit 7.3.0.0); riêng cách đóng gói mang đi chưa thử trên máy thứ hai. Máy đó cài cùng bộ thì dùng được dự án tạo sẵn: [JCIDE-chay-tung-bai.md](JCIDE-chay-tung-bai.md).
+
+**Enable PCSC Interface** phải đánh dấu lại mỗi lần mở JCIDE.
 
 ## 1. Trước khi đi (trên máy mình)
 

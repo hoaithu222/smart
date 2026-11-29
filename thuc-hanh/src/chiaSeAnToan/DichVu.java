@@ -2,6 +2,7 @@ package chiaSeAnToan;
 
 import javacard.framework.*;
 import javacard.security.AESKey;
+import javacard.security.CryptoException;
 import javacard.security.KeyBuilder;
 import javacard.security.RandomData;
 import javacardx.crypto.Cipher;
@@ -37,7 +38,17 @@ class DichVu implements DichVuSinhVien {
 
     DichVu(byte[] bArray, short off, short la) {
         khoa = (AESKey) KeyBuilder.buildKey(KeyBuilder.TYPE_AES, KeyBuilder.LENGTH_AES_128, false);
-        aes = Cipher.getInstance(Cipher.ALG_AES_BLOCK_128_ECB_NOPAD, false);
+        // externalAccess = true: doi tuong nay duoc dung qua Shareable, luc applet khach dang
+        // duoc chon. De false thi JCIDE nem SecurityException khi dung (gia lap khong bat).
+        Cipher boMa;
+        try {
+            boMa = Cipher.getInstance(Cipher.ALG_AES_BLOCK_128_ECB_NOPAD, true);
+        } catch (CryptoException e) {
+            // jCardSim khong nhan externalAccess = true. The nao roi vao day ma co tuong lua
+            // that thi van loi khi applet khach goi qua Shareable.
+            boMa = Cipher.getInstance(Cipher.ALG_AES_BLOCK_128_ECB_NOPAD, false);
+        }
+        aes = boMa;
         ngauNhien = RandomData.getInstance(RandomData.ALG_SECURE_RANDOM);
         maSV = new byte[(short) MA_SV_MAU.length];
         Util.arrayCopy(MA_SV_MAU, (short) 0, maSV, (short) 0, (short) MA_SV_MAU.length);

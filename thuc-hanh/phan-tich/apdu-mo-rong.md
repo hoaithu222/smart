@@ -69,7 +69,7 @@ Xuất: `setOutgoing` → `setOutgoingLength(dataLen)` → `sendBytesLong` (tự
 | 128 byte | `67 00`: jCardSim đọc `Lc` như số có dấu |
 | 600 byte (Lc mở rộng) | không xử lý được |
 
-Đây là **giới hạn của thẻ giả lập**, không phải của applet. Phần dài và mở rộng chỉ kiểm được trên JCIDE / thẻ thật, **chưa kiểm**.
+Đây là **giới hạn của thẻ giả lập**, không phải của applet. Phần dài và mở rộng chỉ kiểm được trên JCIDE / thẻ thật: trên JCIDE (29/11/2026, T = 1) nhập và xuất 100 byte và 600 byte đều đúng. **Chưa thử trên thẻ thật.**
 
 ## 6. Cách thay thế: chia khối
 

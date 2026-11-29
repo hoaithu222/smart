@@ -1,6 +1,6 @@
 # Phân tích chuyên sâu các buổi thực hành
 
-Mỗi file gồm: yêu cầu đề, kiến thức nền, phân tích mã theo dòng, phân tích lệnh và kết quả, luồng dữ liệu, cấu hình, thí nghiệm, lỗi hay gặp và câu hỏi vấn đáp. Mọi kết quả lệnh lấy từ lần chạy trên thẻ giả lập ngày 25/11/2026; **chưa chạy trên JCIDE**.
+Mỗi file gồm: yêu cầu đề, kiến thức nền, phân tích mã theo dòng, phân tích lệnh và kết quả, luồng dữ liệu, cấu hình, thí nghiệm, lỗi hay gặp và câu hỏi vấn đáp. Mọi kết quả lệnh trong các file lấy từ lần chạy trên thẻ giả lập ngày 25/11/2026. Ngày 29/11/2026 các kịch bản chính đã chạy đạt trên JCIDE ([bảng kết quả](../JCIDE-chay-tung-bai.md)); kịch bản thí nghiệm **chưa chạy trên JCIDE**.
 
 | Đọc theo thứ tự | Nội dung |
 |---|---|

@@ -1,6 +1,6 @@
 # Cấu hình các bài thực hành: kiểm tra và hướng dẫn
 
-> Kiểm ngày 25/11/2026 trên thẻ giả lập và bộ chuyển đổi của Oracle. **Chưa kiểm trên JCIDE.**
+> Kiểm ngày 25/11/2026 trên thẻ giả lập và bộ chuyển đổi của Oracle. Phần JCIDE kiểm ngày 29/11/2026: xem [JCIDE-chay-tung-bai.md](../JCIDE-chay-tung-bai.md).
 
 ## 1. Kết quả kiểm
 

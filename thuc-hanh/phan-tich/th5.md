@@ -47,8 +47,8 @@ Ghi chú trong [th/th5](../../th/th5-chia-se-applet.md) yêu cầu: chủ phải
 | Lớp | Chỗ trong mã | Chống |
 |---|---|---|
 | 1. Chỉ trả SIO cho đúng AID | [ChuApplet dòng 53](../src/chiaSeAnToan/ChuApplet.java#L53) | applet lạ xin đối tượng |
-| 2. Mỗi phương thức kiểm `getPreviousContextAID` | [DichVu dòng 55–58](../src/chiaSeAnToan/DichVu.java#L55) | tham chiếu SIO bị chuyển tay cho applet khác |
-| 3. Thử thách – phản hồi, quyền dùng một lần | [DichVu dòng 62–90](../src/chiaSeAnToan/DichVu.java#L62) | giả AID, phát lại, đọc nhiều lần |
+| 2. Mỗi phương thức kiểm `getPreviousContextAID` | [DichVu dòng 66–71](../src/chiaSeAnToan/DichVu.java#L66) | tham chiếu SIO bị chuyển tay cho applet khác |
+| 3. Thử thách – phản hồi, quyền dùng một lần | [DichVu dòng 73–104](../src/chiaSeAnToan/DichVu.java#L73) | giả AID, phát lại, đọc nhiều lần |
 
 Ngoài ra chủ trả **đối tượng `DichVu` riêng** chứ không trả `this`, nên khách không ép sang giao diện khác của applet chủ.
 
@@ -98,7 +98,22 @@ Khi khách gọi SIO, applet **được chọn** vẫn là khách, còn bối c�
 - Khóa mẫu `00 01 … 0F` viết trong mã chỉ để học. Thẻ thật phải nạp khóa riêng qua tham số cài đặt hoặc kênh an toàn.
 - Kiểm AID không chống được applet giả nếu ai cũng nạp được applet lên thẻ; lớp thử thách – phản hồi bù phần này vì applet giả không có khóa.
 - Applet **cùng package** với applet khách thì chung bối cảnh: tường lửa không ngăn nếu nó lấy được tham chiếu tới đối tượng của khách. Đừng đặt mã không tin cậy cùng package.
-- Chưa chạy trên JCIDE; tường lửa chưa được kiểm.
+- Đã chạy trên thẻ ảo JCIDE, **chưa chạy trên thẻ thật**.
+
+### 3.7 Lỗi chỉ JCIDE mới lộ ra: đối tượng mật mã dùng qua `Shareable`
+
+Ngày 29/11/2026, thẻ giả lập đạt toàn bộ nhưng trên JCIDE mọi lệnh đi qua `layThuThach` → `traLoi` trả `6F 00`. Bắt ngoại lệ trong một bản chẩn đoán cho thấy `SecurityException` tại bước `traLoi`.
+
+| | |
+|---|---|
+| Nguyên nhân | Bộ mã AES của chủ tạo bằng `Cipher.getInstance(..., false)`. Với `externalAccess = false`, đối tượng không dành cho lúc applet sở hữu nó **không được chọn**, mà trong lời gọi `Shareable` applet được chọn là khách |
+| Sửa | `Cipher.getInstance(..., true)` ([DichVu dòng 41–51](../src/chiaSeAnToan/DichVu.java#L41)) |
+| Đường lùi | jCardSim không nhận `true` (ném `CryptoException`) nên mã bắt ngoại lệ và dùng `false` để thẻ giả lập vẫn chạy |
+| Sau khi sửa | `TH5at1` 8/8 và `TH5at3` 1/1 trên JCIDE; thẻ giả lập vẫn đạt toàn bộ |
+
+Cùng đợt này, hai lệnh `slaveAppNonStatic` và `slaveAppMang` ở mục 2 trả đúng `6F 00` trên JCIDE.
+
+**Bài học:** đối tượng dùng trong phương thức chia sẻ (mật mã, băm, mảng tạm) phải được tạo sao cho dùng được khi chủ không được chọn.
 
 ## 4. Cấu hình
 

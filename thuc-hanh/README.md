@@ -81,9 +81,11 @@ Dùng bộ công cụ ở chỗ khác thì đặt biến `JC_TOOLS` trỏ tới 
 
 ## 4. Cài và chạy trên JCIDE
 
-Các bước dưới lấy theo tài liệu của cô; **chưa được chạy thử với bộ công cụ này**.
+Các bước dưới lấy theo tài liệu của cô. Ngày 29/11/2026 cả 18 phần bài đã chạy đạt trên JCIDE (bộ JCKit 7.3.0.0); cách làm nhanh với dự án tạo sẵn và video thao tác: [JCIDE-chay-tung-bai.md](JCIDE-chay-tung-bai.md).
 
-> Dùng máy đã có sẵn JCIDE thì làm theo phiếu [MAY-JCIDE.md](MAY-JCIDE.md) và bỏ qua mục 4.1.
+Bộ 7.3.0.0 khác tài liệu ở hai chỗ: JDK nằm ở `C:\JavaCardKit\SDK\Tools\jdk`; IDE Options không có mục **JCVM Started by IDE**, và **Enable PCSC Interface** bị bỏ đánh dấu mỗi lần mở lại JCIDE.
+
+> Dùng máy khác đã có sẵn JCIDE thì làm theo phiếu [MAY-JCIDE.md](MAY-JCIDE.md) và bỏ qua mục 4.1.
 
 ### 4.1 Cài đặt
 
