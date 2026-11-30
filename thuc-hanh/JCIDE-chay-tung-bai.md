@@ -2,7 +2,24 @@
 
 Dùng cho máy đã cài bộ JCKit 7.3.0.0 vào `C:\JavaCardKit`. Mỗi **phần** của bài thực hành có một dự án JCIDE riêng trong `C:\workspace`, đã cấu hình sẵn applet và tham số cài đặt.
 
-**Video thao tác bài 1** (khoảng 2 phút 45 giây, có chú thích, không có tiếng): [video/huong-dan-TH1-jcide.mp4](video/huong-dan-TH1-jcide.mp4).
+## Video thao tác
+
+Quay trên thẻ ảo JCIDE, có chú thích từng bước, không có tiếng. Chỉ ghi cửa sổ JCIDE và cửa sổ lệnh; đoạn chờ đã được rút ngắn.
+
+| Bài | Các phần trong video | Dài | Video |
+|---|---|---|---|
+| Kết nối | `CNT` | 1:21 | [huong-dan-ket-noi-jcide.mp4](video/huong-dan-ket-noi-jcide.mp4) |
+| Bài 1 | `TH1` | 2:45 | [huong-dan-TH1-jcide.mp4](video/huong-dan-TH1-jcide.mp4) |
+| Bài 2 | `TH2a`, `TH2b` | 2:32 | [huong-dan-TH2-jcide.mp4](video/huong-dan-TH2-jcide.mp4) |
+| Bài 3 | `TH3` | 1:52 | [huong-dan-TH3-jcide.mp4](video/huong-dan-TH3-jcide.mp4) |
+| Bài 4 | `TH4a`–`TH4e` | 6:54 | [huong-dan-TH4-jcide.mp4](video/huong-dan-TH4-jcide.mp4) |
+| Bài 5 | `TH5a`, `TH5b` | 2:13 | [huong-dan-TH5-jcide.mp4](video/huong-dan-TH5-jcide.mp4) |
+| Bài 5 mở rộng | `TH5at1`–`TH5at4` | 4:54 | [huong-dan-TH5-mo-rong-jcide.mp4](video/huong-dan-TH5-mo-rong-jcide.mp4) |
+| Bài 6 | `TH6`, gồm đối chiếu mật mã | 2:43 | [huong-dan-TH6-jcide.mp4](video/huong-dan-TH6-jcide.mp4) |
+| Bài 7 | `TH7` | 1:08 | [huong-dan-TH7-jcide.mp4](video/huong-dan-TH7-jcide.mp4) |
+
+- Video bài kết nối chỉ gồm phần applet trên JCIDE, **không có chương trình máy tính** `Connect_Ex_GUI` (cách chạy: [README](README.md), `chay-ket-noi.cmd pcsc`).
+- Ở một số video, cửa sổ lệnh hiện lên trước khi thấy dòng `You can send apdu...`. Khi tự làm vẫn đợi dòng đó rồi mới chạy `kiem`.
 
 ## 1. Kết quả đã chạy trên JCIDE (29/11/2026)
 
@@ -80,6 +97,14 @@ Riêng bài 6 còn phần đối chiếu mật mã. Run lại `TH6` rồi:
 
 ```powershell
 .\kiem-mat-ma.cmd --pcsc
+```
+
+### Quay lại video
+
+`cong-cu\jcide\quay\quay.ps1 -Lab TH3` ghi hình, đổi chú thích và tự chạy các lệnh; **bạn vẫn bấm trong JCIDE** theo mục 3 (với các phần có tham số thì mở thêm **Run or Debug Configuration** rồi đóng). Tên bài: `CNT`, `TH2`, `TH3`, `TH4`, `TH5`, `TH5mr`, `TH6`, `TH7`. Xong thì ghép trong `build\video\<tên>`:
+
+```powershell
+cd D:\sbc\smart\thuc-hanh\build\video\TH3; .\ghep.ps1 -ThuMucRa D:\sbc\smart\thuc-hanh\video -Ten huong-dan-TH3-jcide.mp4
 ```
 
 ## 5. Xem, sửa tham số và gửi lệnh bằng tay
