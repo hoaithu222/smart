@@ -37,10 +37,13 @@ CREATE TABLE dbo.the (
     bo_dem_cuoi     INT           NOT NULL DEFAULT 0
 );
 
+-- Bộ đếm giao dịch (bo_dem) là của TỪNG THẺ: thẻ mới phát hành lại cho cùng mã SV chạy lại từ 0.
+-- Vì vậy mỗi biên nhận gắn với dòng `the` (the_id) và UNIQUE là (the_id, bo_dem), không phải (ma_sv, bo_dem).
 IF OBJECT_ID(N'dbo.giao_dich', N'U') IS NULL
 CREATE TABLE dbo.giao_dich (
     id          BIGINT IDENTITY(1,1) PRIMARY KEY,
     ma_sv       NVARCHAR(16)  NOT NULL REFERENCES dbo.sinh_vien(ma_sv),
+    the_id      INT           NOT NULL REFERENCES dbo.the(id),
     loai        VARCHAR(8)    NOT NULL,
     gia_tri     INT           NOT NULL,
     so_du_sau   INT           NOT NULL,
@@ -50,8 +53,28 @@ CREATE TABLE dbo.giao_dich (
     chu_ky      VARCHAR(512)  NOT NULL,
     dich_vu     NVARCHAR(50)  NULL,
     ghi_luc     DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
-    CONSTRAINT uq_giao_dich_sv_bo_dem UNIQUE (ma_sv, bo_dem)
+    CONSTRAINT uq_giao_dich_the_bo_dem UNIQUE (the_id, bo_dem)
 );
+
+-- Nâng cấp CSDL cũ (bản có UNIQUE (ma_sv, bo_dem), chưa có the_id). Chạy lại nhiều lần không sao.
+-- 1) thêm cột, 2) gán biên nhận cũ cho thẻ phát hành trước thời điểm ghi (không có thì thẻ đầu tiên của sinh viên),
+-- 3) bắt buộc có giá trị, 4) đổi ràng buộc UNIQUE, 5) khóa ngoại.
+IF COL_LENGTH(N'dbo.giao_dich', N'the_id') IS NULL
+ALTER TABLE dbo.giao_dich ADD the_id INT NULL;
+
+UPDATE g SET g.the_id = COALESCE((SELECT MAX(t.id) FROM dbo.the t WHERE t.ma_sv = g.ma_sv AND t.ngay_phat_hanh <= g.ghi_luc), (SELECT MIN(t2.id) FROM dbo.the t2 WHERE t2.ma_sv = g.ma_sv)) FROM dbo.giao_dich g WHERE g.the_id IS NULL;
+
+IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID(N'dbo.giao_dich') AND name = N'the_id' AND is_nullable = 1) AND NOT EXISTS (SELECT 1 FROM dbo.giao_dich WHERE the_id IS NULL)
+ALTER TABLE dbo.giao_dich ALTER COLUMN the_id INT NOT NULL;
+
+IF EXISTS (SELECT 1 FROM sys.key_constraints WHERE name = N'uq_giao_dich_sv_bo_dem')
+ALTER TABLE dbo.giao_dich DROP CONSTRAINT uq_giao_dich_sv_bo_dem;
+
+IF NOT EXISTS (SELECT 1 FROM sys.key_constraints WHERE name = N'uq_giao_dich_the_bo_dem')
+ALTER TABLE dbo.giao_dich ADD CONSTRAINT uq_giao_dich_the_bo_dem UNIQUE (the_id, bo_dem);
+
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE parent_object_id = OBJECT_ID(N'dbo.giao_dich') AND referenced_object_id = OBJECT_ID(N'dbo.the'))
+ALTER TABLE dbo.giao_dich ADD CONSTRAINT fk_giao_dich_the FOREIGN KEY (the_id) REFERENCES dbo.the(id);
 
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_giao_dich_sv')
 CREATE INDEX idx_giao_dich_sv ON dbo.giao_dich (ma_sv, thoi_gian);

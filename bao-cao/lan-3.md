@@ -88,7 +88,7 @@ Không viết lại lý thuyết Java Card, APDU, AES, RSA dạng giáo trình: 
 
 ## 4. Video demo
 
-Kịch bản 16 bước: [th8 mục 6](../th/th8-ket-noi-phan-mem-csdl.md#6-kịch-bản-demo-quay-video). **Đã quay thử 02/12**: [video/lan3.mp4](video/lan3.mp4) (5 phút) cùng [lan1.mp4](video/lan1.mp4), [lan2.mp4](video/lan2.mp4), [cau-hinh.mp4](video/cau-hinh.mp4) và bản gộp [bao-cao-day-du.mp4](video/bao-cao-day-du.mp4). Khi quay bản nộp lưu ý: **dùng mã SV chưa có giao dịch** cho thẻ mới (phát hành lại cùng mã SV làm nạp/trả không ghi được sổ, [kiem-tra-02-12.md](kiem-tra-02-12.md) R-06); chỗ nào cần SQL Server thì dùng `sqlcmd` nếu không mở được SSMS ([cai-dat-cau-hinh.md](cai-dat-cau-hinh.md)). Yêu cầu khi quay:
+Kịch bản 16 bước: [th8 mục 6](../th/th8-ket-noi-phan-mem-csdl.md#6-kịch-bản-demo-quay-video). **Đã quay thử 02/12**: [video/lan3.mp4](video/lan3.mp4) (5 phút) cùng [lan1.mp4](video/lan1.mp4), [lan2.mp4](video/lan2.mp4), [cau-hinh.mp4](video/cau-hinh.mp4) và bản gộp [bao-cao-day-du.mp4](video/bao-cao-day-du.mp4). Khi quay bản nộp lưu ý: dùng nút "Lấy từ CSDL (phát hành lại)" để phát hành thẻ mới cho sinh viên đã có lịch sử (lỗi R-06 đã sửa, [kiem-tra-02-12.md](kiem-tra-02-12.md)); chỗ nào cần SQL Server thì dùng `sqlcmd` nếu không mở được SSMS ([cai-dat-cau-hinh.md](cai-dat-cau-hinh.md)). Yêu cầu khi quay:
 
 - Chạy **JCIDE + SQL Server thật** (`card.mode=pcsc`), không dùng thẻ giả lập trong phần mềm.
 - Bật khung Nhật ký APDU để thấy lệnh thật; quay cả SSMS khi `SELECT * FROM the`, `giao_dich`.
@@ -140,7 +140,7 @@ Hạn: **2 ngày trước** buổi báo cáo (buổi 28/12 → gửi chậm nh�
 |---|---|---|
 | `sinh_vien` | `ma_sv` PK; cột chữ `NVARCHAR`; ảnh `VARBINARY(MAX)` | Hồ sơ gốc, phát hành lại thẻ |
 | `the` | `id` PK, `ma_sv` FK; `rsa_modulus`, `rsa_exponent` (hex); `trang_thai` ACTIVE/LOCKED/REVOKED; `bo_dem_cuoi` | Khóa công khai từng lần phát hành, khóa thẻ, chống lặp |
-| `giao_dich` | `UNIQUE(ma_sv, bo_dem)`; `chu_ky`, `nonce` lưu hex | Biên nhận đã kiểm chữ ký |
+| `giao_dich` | `UNIQUE(the_id, bo_dem)`; `chu_ky`, `nonce` lưu hex | Biên nhận đã kiểm chữ ký |
 | `nguoi_dung` | mật khẩu `SHA-256(salt + mật khẩu)`, vai trò | Đăng nhập |
 | `phong` | mã phòng | Điểm danh |
 

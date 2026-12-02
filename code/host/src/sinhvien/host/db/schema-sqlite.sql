@@ -29,9 +29,12 @@ CREATE TABLE IF NOT EXISTS the (
     bo_dem_cuoi     INTEGER      NOT NULL DEFAULT 0
 );
 
+-- Bộ đếm giao dịch là của TỪNG THẺ (thẻ mới cho cùng mã SV chạy lại từ 0): UNIQUE (the_id, bo_dem).
+-- CSDL SQLite cũ (UNIQUE (ma_sv, bo_dem), chưa có the_id) được DatabaseBootstrap chuyển sang bản này khi mở.
 CREATE TABLE IF NOT EXISTS giao_dich (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     ma_sv       VARCHAR(16) NOT NULL REFERENCES sinh_vien(ma_sv),
+    the_id      INTEGER     NOT NULL REFERENCES the(id),
     loai        VARCHAR(8)  NOT NULL,
     gia_tri     INTEGER     NOT NULL,
     so_du_sau   INTEGER     NOT NULL,
@@ -41,7 +44,7 @@ CREATE TABLE IF NOT EXISTS giao_dich (
     chu_ky      VARCHAR(512) NOT NULL,
     dich_vu     VARCHAR(50),
     ghi_luc     TIMESTAMP   DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE (ma_sv, bo_dem)
+    UNIQUE (the_id, bo_dem)
 );
 
 CREATE INDEX IF NOT EXISTS idx_giao_dich_sv ON giao_dich (ma_sv, thoi_gian);

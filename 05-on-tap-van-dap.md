@@ -78,7 +78,7 @@
 44. **Cặp khóa RSA sinh ở đâu? Khóa bí mật có rời thẻ không?** – Trên thẻ, lúc phát hành; không có lệnh nào đọc khóa bí mật.
 45. **Phần mềm biết thẻ thật bằng cách nào?** – Challenge–response, kiểm bằng khóa công khai đã lưu CSDL lúc phát hành (không tin khóa thẻ tự đưa).
 46. **"Mỗi lần nạp/thanh toán xác thực bằng PIN và khóa công khai" làm thế nào?** – PIN nằm trong chính lệnh `51/52`; thẻ ký biên nhận; phần mềm kiểm chữ ký + bộ đếm rồi mới ghi CSDL.
-47. **Chống phát lại?** – Challenge ngẫu nhiên khi xác thực; nonce + thời gian + bộ đếm trong biên nhận; CSDL `UNIQUE(ma_sv, bo_dem)`.
+47. **Chống phát lại?** – Challenge ngẫu nhiên khi xác thực; nonce + thời gian + bộ đếm trong biên nhận; CSDL `UNIQUE(the_id, bo_dem)`.
 48. **Rút thẻ giữa lúc thanh toán?** – Giao dịch nguyên tử: hoặc trừ tiền + bộ đếm + nhật ký, hoặc không gì cả. Nếu thẻ đã commit mà phần mềm chưa nhận biên nhận → đối soát bằng nhật ký trên thẻ: trang Ví báo "Thẻ có N giao dịch chưa ghi sổ". **Chỉ phát hiện, không khôi phục** được: nhật ký thẻ không có chữ ký nên không ghi vào CSDL.
 49. **Vì sao mã SV không mã hóa?** – In trên mặt thẻ; phần mềm cần nó để tra khóa công khai **trước** khi có PIN.
 50. **Phân quyền làm ở đâu?** – Trên thẻ: INFO/PHOTO cần PIN quản trị, CONTACT chỉ cần PIN; khởi tạo, khóa thẻ cần PIN quản trị; nạp/trả cần PIN chủ thẻ; điểm danh không cần PIN. **Vai trò** thu ngân/giảng viên do **phần mềm** áp (ẩn/hiện màn hình theo vai trò) – theo cô, nạp tiền thuộc Admin/thu ngân qua phần mềm. Với phần thẻ kiểm bằng mã thì giao diện chỉ ẩn nút cho tiện.

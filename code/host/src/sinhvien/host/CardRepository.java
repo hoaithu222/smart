@@ -218,8 +218,10 @@ public class CardRepository {
                 + "    (SELECT MAX(t2.id) FROM the t2 WHERE t2.ma_sv = s.ma_sv)) AS trang_thai,"
                 + " (SELECT t.ly_do_khoa FROM the t WHERE t.ma_sv = s.ma_sv AND t.id ="
                 + "    (SELECT MAX(t2.id) FROM the t2 WHERE t2.ma_sv = s.ma_sv)) AS ly_do,"
-                + " (SELECT g.so_du_sau FROM giao_dich g WHERE g.ma_sv = s.ma_sv AND g.loai <> 'CHECKIN' AND g.bo_dem ="
-                + "    (SELECT MAX(g2.bo_dem) FROM giao_dich g2 WHERE g2.ma_sv = s.ma_sv AND g2.loai <> 'CHECKIN')) AS so_du"
+                // số dư theo biên nhận nạp/trả gần nhất CỦA THẺ MỚI NHẤT (thẻ cũ đã thu hồi không còn là ví của sinh viên)
+                + " (SELECT g.so_du_sau FROM giao_dich g WHERE g.the_id = (SELECT MAX(t3.id) FROM the t3 WHERE t3.ma_sv = s.ma_sv)"
+                + "    AND g.loai <> 'CHECKIN' AND g.bo_dem ="
+                + "    (SELECT MAX(g2.bo_dem) FROM giao_dich g2 WHERE g2.the_id = g.the_id AND g2.loai <> 'CHECKIN')) AS so_du"
                 + " FROM sinh_vien s"
                 + " WHERE ? = '' OR s.ma_sv LIKE ? OR s.ho_ten LIKE ? OR s.lop LIKE ?"
                 + " ORDER BY s.ma_sv";
@@ -345,27 +347,34 @@ public class CardRepository {
         boolean oldAuto = conn.getAutoCommit();
         conn.setAutoCommit(false);
         try {
-            if (r.counter <= lastCounter(maSv)) {
+            // R-06: bộ đếm là của TỪNG THẺ (chạy lại từ 0 khi phát hành thẻ mới cho cùng mã SV), nên sổ ghi kèm
+            // mã dòng `the` đang ACTIVE (the_id) và so bộ đếm với bo_dem_cuoi của đúng dòng đó.
+            int theId = activeCardId(maSv);
+            if (theId < 0) {
+                conn.rollback();
+                return RecordResult.UNKNOWN_CARD;
+            }
+            if (r.counter <= lastCounterOfCard(theId)) {
                 conn.rollback();
                 return RecordResult.REPLAY;
             }
-            try (PreparedStatement ps = conn.prepareStatement("INSERT INTO giao_dich (ma_sv, loai, gia_tri,"
-                    + " so_du_sau, bo_dem, thoi_gian, nonce, chu_ky, dich_vu) VALUES (?,?,?,?,?,?,?,?,?)")) {
+            try (PreparedStatement ps = conn.prepareStatement("INSERT INTO giao_dich (ma_sv, the_id, loai, gia_tri,"
+                    + " so_du_sau, bo_dem, thoi_gian, nonce, chu_ky, dich_vu) VALUES (?,?,?,?,?,?,?,?,?,?)")) {
                 ps.setString(1, maSv);
-                ps.setString(2, typeName(r.type));
-                ps.setInt(3, r.value);
-                ps.setInt(4, r.balance);
-                ps.setInt(5, r.counter);
-                ps.setLong(6, r.time());
-                ps.setString(7, hexNoSpace(Arrays.copyOfRange(r.timeAndNonce, 4, 12)));
-                ps.setString(8, hexNoSpace(r.signature));
-                ps.setString(9, service);
+                ps.setInt(2, theId);
+                ps.setString(3, typeName(r.type));
+                ps.setInt(4, r.value);
+                ps.setInt(5, r.balance);
+                ps.setInt(6, r.counter);
+                ps.setLong(7, r.time());
+                ps.setString(8, hexNoSpace(Arrays.copyOfRange(r.timeAndNonce, 4, 12)));
+                ps.setString(9, hexNoSpace(r.signature));
+                ps.setString(10, service);
                 ps.executeUpdate();
             }
-            try (PreparedStatement up = conn.prepareStatement(
-                    "UPDATE the SET bo_dem_cuoi = ? WHERE ma_sv = ? AND trang_thai = 'ACTIVE'")) {
+            try (PreparedStatement up = conn.prepareStatement("UPDATE the SET bo_dem_cuoi = ? WHERE id = ?")) {
                 up.setInt(1, r.counter);
-                up.setString(2, maSv);
+                up.setInt(2, theId);
                 up.executeUpdate();
             }
             conn.commit();
@@ -385,6 +394,40 @@ public class CardRepository {
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getInt(1) : 0;
             }
+        }
+    }
+
+    /** Mã dòng `the` đang ACTIVE của sinh viên (mỗi sinh viên tối đa một), -1 nếu không có. */
+    public int activeCardId(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+                "SELECT id FROM the WHERE ma_sv = ? AND trang_thai = 'ACTIVE'")) {
+            ps.setString(1, maSv);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : -1;
+            }
+        }
+    }
+
+    /** Bộ đếm đã ghi sổ của một thẻ (một dòng `the`). */
+    public int lastCounterOfCard(int theId) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement("SELECT bo_dem_cuoi FROM the WHERE id = ?")) {
+            ps.setInt(1, theId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        }
+    }
+
+    /** Lịch sử biên nhận của thẻ đang ACTIVE (không lẫn biên nhận của thẻ cũ đã thu hồi), mới nhất trước. */
+    public List<TxRow> historyOfActiveCard(String maSv, int limit) throws SQLException {
+        String sql = "SELECT g.ma_sv, s.ho_ten, g.loai, g.dich_vu, g.gia_tri, g.so_du_sau, g.bo_dem, g.thoi_gian"
+                + " FROM giao_dich g JOIN sinh_vien s ON s.ma_sv = g.ma_sv"
+                + " WHERE g.the_id = (SELECT t.id FROM the t WHERE t.ma_sv = ? AND t.trang_thai = 'ACTIVE')"
+                + " ORDER BY g.thoi_gian DESC, g.id DESC";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, maSv);
+            ps.setMaxRows(limit);
+            return readTx(ps);
         }
     }
 

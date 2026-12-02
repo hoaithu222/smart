@@ -182,7 +182,7 @@ Chạy: `code\host\chay-phan-mem.cmd` (tự biên dịch rồi chạy; gõ `.\ch
 | Phần mềm: "Không tạo được kết nối thẻ" / không thấy đầu đọc | `SCardSvr` tắt, `card.reader` sai, JCIDE chưa Run | `Start-Service SCardSvr`; kiểm `card.reader`; Run lại |
 | Cả PyApduTool và phần mềm cùng báo lỗi chia sẻ | hai chương trình cùng giữ thẻ | **Rút thẻ** trong phần mềm hoặc Disconnect trong PyApduTool |
 | Phần mềm: chip đỏ "Không xác thực được" | thẻ vừa Run lại (khóa RSA mới) trong khi CSDL còn khóa thẻ cũ; hoặc thẻ phát hành ngoài phần mềm | phát hành lại trên phần mềm (khóa cũ thành `REVOKED`). Đây cũng là cách chặn thẻ giả (Lần 2 bước 10) |
-| "Lỗi CSDL: Violation of UNIQUE KEY constraint `uq_giao_dich_sv_bo_dem`" khi nạp/trả | **phát hành lại thẻ cho mã SV đã có giao dịch**: bộ đếm thẻ mới bắt đầu từ 0 nhưng sổ `giao_dich` đã có `(ma_sv, bo_dem)` cũ; thẻ **đã** nạp/trả nhưng CSDL không ghi (chênh sổ) | dùng mã SV chưa có giao dịch cho thẻ mới. Lỗi thiết kế đã ghi ở [kiem-tra-02-12.md](kiem-tra-02-12.md) (R-06), chưa sửa |
+| "Lỗi CSDL: Violation of UNIQUE KEY constraint `uq_giao_dich_sv_bo_dem`" khi nạp/trả | chỉ gặp ở **bản phần mềm cũ** (trước 02/12 tối): phát hành lại thẻ cho mã SV đã có giao dịch thì bộ đếm thẻ mới (từ 0) đụng `(ma_sv, bo_dem)` cũ, thẻ đã nạp/trả mà CSDL không ghi | đã sửa (R-06, [kiem-tra-02-12.md](kiem-tra-02-12.md)): `giao_dich` có `the_id`, `UNIQUE(the_id, bo_dem)`; chạy bản mới thì CSDL cũ **tự nâng cấp** khi mở phần mềm (nên sao lưu trước: `BACKUP DATABASE the_sinh_vien TO DISK = ...`). Kiểm: `.\code\run-ledger-test.cmd` (SQLite) hoặc `... sqlserver` |
 | Build ra 46 cảnh báo `unmappable character` | dự án để encoding `windows-1252` | `_Encoding` UTF-8 (script `jcide-thesinhvien.ps1` đã đặt) |
 | `Login failed for user 'sa'` | sai mật khẩu hoặc chưa bật Mixed Mode | sửa `db.password`; Mixed Mode + khởi động lại dịch vụ |
 | `Cannot open server`/`connect timed out` với `localhost\SQLEXPRESS` | SQL Browser hoặc TCP/IP tắt | mục 3.2, bước 3–4 |
@@ -200,10 +200,10 @@ Quay bằng công cụ trong [cong-cu/quay/](cong-cu/quay/) (chỉ ghi cửa s�
 |---|---|---|
 | [cau-hinh.mp4](video/cau-hinh.mp4) | kiểm môi trường, dịch vụ, cấu hình, tạo dự án JCIDE, bật PC/SC, build, Run, kiểm thẻ ảo, mở phần mềm | 3 phút, 16 MB |
 | [lan1.mp4](video/lan1.mp4) | 13 bước Lần 1 + chạy kịch bản APDU 38 lệnh (38 đạt) | 8 phút, 42 MB |
-| [lan2.mp4](video/lan2.mp4) | 12 bước Lần 2: AES, RSA, thẻ giả, thu hồi khóa, soi EEPROM bằng SimTest | 8 phút, 43 MB |
-| [lan3.mp4](video/lan3.mp4) | Lần 3: ví, điểm danh, đối soát CSDL, `SELECT` bảng `the` và `giao_dich`, khóa/mở khóa thẻ, thống kê, giao diện tối | 5 phút, 28 MB |
-| [bao-cao-day-du.mp4](video/bao-cao-day-du.mp4) | gộp cả bốn, có thẻ tiêu đề mỗi phần (bitrate 250 kbps, 1280×918 để nhẹ file) | 24 phút, 78 MB |
+| [lan2.mp4](video/lan2.mp4) | 12 bước Lần 2: AES, RSA, thẻ giả, thu hồi khóa, **bước 11b: thẻ phát hành lại nạp được (R-06 đã sửa)**, soi EEPROM bằng SimTest, chạy LedgerTest | 8 phút, 41 MB |
+| [lan3.mp4](video/lan3.mp4) | Lần 3: phát hành lại cho sinh viên đã có lịch sử, ví, điểm danh, đối soát CSDL, `SELECT` bảng `the` và `giao_dich`, khóa/mở khóa thẻ, thống kê, giao diện tối | 5 phút, 27 MB |
+| [bao-cao-day-du.mp4](video/bao-cao-day-du.mp4) | gộp cả bốn, có thẻ tiêu đề mỗi phần (bitrate 250 kbps, 1280×918 để nhẹ file) | 24 phút, 76 MB |
 
-Ghi chú về nội dung: Lần 3 quay trên thẻ của sinh viên **CT070351** (không phải CT070254) vì phát hành lại cùng mã SV làm nạp/trả không ghi được sổ (R-06, mục 6); bước đổi PIN/sửa thông tin của Lần 3 không quay lại vì đã có ở Lần 1 và Lần 2. Phần `SELECT` dùng `sqlcmd` vì SSMS không được mở trong lần quay này. Dữ liệu mẫu: ngày sinh, số điện thoại, email là giá trị giả; đã bỏ các khung hình có dữ liệu thật khỏi video.
+Ghi chú về nội dung: Lần 2 và Lần 3 đã **quay lại sau khi sửa R-06** (lần quay đầu phải né lỗi bằng mã SV khác); Lần 3 quay trên CT070351, đã có lịch sử từ trước, phát hành lại bằng nút "Lấy từ CSDL (phát hành lại)". Bước đổi PIN/sửa thông tin của Lần 3 không quay lại vì đã có ở Lần 1 và Lần 2. Phần `SELECT` dùng `sqlcmd` vì SSMS không được mở trong lần quay này. Dữ liệu mẫu: ngày sinh, số điện thoại, email là giá trị giả; đã bỏ các khung hình có dữ liệu thật khỏi video.
 
 Quay lại: `.\bao-cao\cong-cu\quay\quay.ps1 bat-dau <tên>` → thao tác (đổi chú thích bằng `quay.ps1 chu "…"`, mở console có hiệu ứng gõ bằng `quay.ps1 lenh …`) → `quay.ps1 ket-thuc <tên>`; gộp: `quay.ps1 tong …`. Lưu ý: khung hình có dữ liệu cá nhân thì xóa khỏi `build\video\<tên>\khung` và dòng tương ứng ở `thoi-gian.txt` rồi chạy lại `ghep.ps1`.

@@ -263,7 +263,7 @@ Thẻ ký 4 loại thông điệp. Mã: `authCard` [514–527](../../code/applet
 | **Lid + mã SV** | Gắn chữ ký với đúng sinh viên; có độ dài để không ghép nhầm ranh giới |
 | **Số tiền / mã phòng** | Nội dung nghiệp vụ; sửa là chữ ký sai |
 | **Số dư sau** | Thẻ cam kết trạng thái ví sau giao dịch; đối soát được |
-| **Bộ đếm** | Thứ tự, chống ghi lại biên nhận cũ (`bo_dem > bo_dem_cuoi`, `UNIQUE(ma_sv, bo_dem)`) |
+| **Bộ đếm** | Thứ tự, chống ghi lại biên nhận cũ (`bo_dem > bo_dem_cuoi`, `UNIQUE(the_id, bo_dem)`) |
 | **Thời gian** | Ghi sổ (do máy tính gửi; thẻ không có đồng hồ nên **không** dùng làm điều kiện bảo mật) |
 | **Nonce** 8 byte do máy tính sinh | Mỗi biên nhận duy nhất; thẻ không đoán trước để ký sẵn |
 
@@ -278,7 +278,7 @@ Thẻ ký **sau** `commitTransaction`: chữ ký luôn nói về trạng thái �
 2. loại ∈ {1, 2, 3}                                          sai → BAD_TYPE
 3. SHA1withRSA.verify(khóa, thông điệp dựng lại, chữ ký)     sai → BAD_SIGNATURE
 4. bộ đếm > bo_dem_cuoi                                      sai → REPLAY
-5. INSERT giao_dich + UPDATE bo_dem_cuoi  (một giao dịch CSDL; UNIQUE(ma_sv, bo_dem) chặn trùng)
+5. INSERT giao_dich + UPDATE bo_dem_cuoi  (một giao dịch CSDL; UNIQUE(the_id, bo_dem) chặn trùng)
 ```
 
 | Tấn công | Bị chặn ở | Kết quả |

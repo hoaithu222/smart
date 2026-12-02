@@ -117,7 +117,7 @@ public class WalletPage extends Page {
         Task.run(this, "Đang đọc ví…", () -> {
             CardClient c = ctx.session.client;
             String id = ctx.session.cardId();
-            return new Object[] {c.balance(), c.log(), ctx.repo.history(id, 100), ctx.repo.lastCounter(id)};
+            return new Object[] {c.balance(), c.log(), ctx.repo.historyOfActiveCard(id, 100), ctx.repo.lastCounter(id)};
         }, o -> {
             int[] b = (int[]) o[0];
             @SuppressWarnings("unchecked")

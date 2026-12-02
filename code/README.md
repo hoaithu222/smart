@@ -37,8 +37,10 @@ code/
 │               WalletPage, CashierPage, AttendancePage, SecurityPage, StatsPage
 ├── applet/build-cap.cmd                   ← build CAP bằng bộ chuyển đổi Java Card 2.2.2 + Off-card Verifier
 ├── test/src/SimTest.java                  ← 49 kịch bản (applet + host + CSDL); -Dtest.config=… thì chạy trên SQL Server thật
+├── test/src/LedgerTest.java               ← 18 kiểm tra sổ giao dịch theo từng thẻ (R-06) + nâng cấp CSDL cũ; SQLite hoặc SQL Server thật
 ├── test/src/sinhvien/ui/UiShots.java      ← chạy luồng qua giao diện + chụp ảnh màn hình
 ├── run-test.cmd                           ← SimTest + UiShots (SQLite, không cần cài gì)
+├── run-ledger-test.cmd                    ← LedgerTest (SQLite); thêm tham số sqlserver để chạy trên SQL Server thật (database the_so_gd_test)
 └── run-test-sqlserver.cmd                 ← SimTest trên SQL Server thật (database the_sinh_vien_test)
 ```
 

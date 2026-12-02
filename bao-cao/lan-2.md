@@ -143,7 +143,7 @@ Phần mềm (recordReceipt):
 
 - **PIN**: nằm trong chính lệnh `51/52`, không dựa vào phiên trước (mỗi giao dịch đều nhập PIN).
 - **RSA**: thẻ ký biên nhận; phần mềm kiểm bằng khóa CSDL trước khi ghi sổ.
-- **Chống lặp**: bộ đếm tăng mỗi giao dịch + `UNIQUE(ma_sv, bo_dem)` + nonce + thời gian.
+- **Chống lặp**: bộ đếm tăng mỗi giao dịch + `UNIQUE(the_id, bo_dem)` + nonce + thời gian.
 - Điểm danh `CHECK_IN 60` cũng ký như vậy nhưng **không cần PIN** (chứng minh có thẻ thật tại máy).
 
 ### 4.4 Vì sao SHA-1 trong chữ ký
@@ -223,7 +223,7 @@ Bước 10 chưa thử trên JCIDE; trên lý thuyết đúng vì `CardSession.r
 27. **Chữ ký số làm thế nào?** Băm thông điệp, mã bản băm bằng khóa bí mật (PKCS#1 v1.5). Kiểm: dùng khóa công khai, so bản băm. [05-36]
 28. **Sao dùng SHA-1 cho chữ ký?** Java Card 2.2.2 chỉ có `ALG_RSA_SHA_PKCS1` (SHA-1) / MD5 cho RSA. Giới hạn nền tảng.
 29. ★ **"Mỗi lần nạp/thanh toán xác thực PIN và dùng RSA" làm thế nào?** PIN trong chính lệnh `51/52`; thẻ ký biên nhận; phần mềm kiểm chữ ký + bộ đếm trước khi ghi sổ. [05-46]
-30. **Chống phát lại thế nào?** Challenge mới mỗi lần; biên nhận có nonce, thời gian, bộ đếm; CSDL `UNIQUE(ma_sv, bo_dem)` và `bo_dem > bo_dem_cuoi`. [05-47]
+30. **Chống phát lại thế nào?** Challenge mới mỗi lần; biên nhận có nonce, thời gian, bộ đếm; CSDL `UNIQUE(the_id, bo_dem)` và `bo_dem > bo_dem_cuoi`. [05-47]
 31. **Sửa số tiền trên biên nhận thì sao?** Chữ ký không khớp → `BAD_SIGNATURE`, không ghi sổ (SimTest có kịch bản).
 32. **Chữ ký xác thực có bị dùng làm biên nhận giả không?** Trước 24/11 có (loại `41`, F-10); đã sửa: phần mềm chỉ nhận loại 1, 2, 3. [05-72]
 33. **Phát hành lại thẻ thì khóa cũ thế nào?** Bảng `the` chuyển dòng cũ sang `REVOKED`; thẻ cũ không còn xác thực được.

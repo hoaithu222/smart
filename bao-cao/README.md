@@ -48,10 +48,10 @@ Tổng 10 điểm = Word 0,5 + thuyết trình 0,5 + Project 5 + **trả lời c
 | Thay đổi mã PIN, mã hóa mã PIN (0,5) | 1–2 | `CHANGE_PIN 22`; PIN lưu `SHA-256('P'‖salt‖PIN)` | dòng 387–441, 749–773 | có | **Đạt 02/12** (đổi PIN, khóa 3 lần, mở bằng PUK) |
 | Tạo được cặp khóa RSA (0,5) | 2 | `rsaPair.genKeyPair()` trên thẻ, 1024 bit | dòng 212–216, 480 | có | **Đạt 02/12** (modulus 128 byte, ký ~40 ms) |
 | Xác thực được theo chức năng (0,5) | 2–3 | `AUTH_CARD 32` + chữ ký biên nhận nạp/trả/điểm danh | dòng 514–527, 627–685, 731–746 | DeepTest2: 1 302 biên nhận kiểm chữ ký | **Đạt 02/12** (nạp, trả, điểm danh, thẻ giả bị chặn) |
-| Có CSDL (0,5) | 3 | SQL Server 2022 Express, 5 bảng, tự tạo | `schema-sqlserver.sql`, `DatabaseBootstrap` | `run-test-sqlserver.cmd` 52/52 (23/11) | **Chạy 02/12** cùng JCIDE; phát hiện R-06 |
+| Có CSDL (0,5) | 3 | SQL Server 2022 Express, 5 bảng, tự tạo | `schema-sqlserver.sql`, `DatabaseBootstrap` | `run-test-sqlserver.cmd` 52/52 (23/11) | **Chạy 02/12** cùng JCIDE; phát hiện và **sửa** R-06 ([LedgerTest](../code/test/src/LedgerTest.java) 18/18) |
 | Có demo chức năng (0,5) | 3 | Kịch bản 16 bước [th8 mục 6](../th/th8-ket-noi-phan-mem-csdl.md#6-kịch-bản-demo-quay-video) | — | — | **Đã quay thử 02/12** (3 video theo lần + video gộp); chưa phải bản nộp |
 
-Kết luận: **mã đủ cho cả ba đợt và đã chạy thật trên JCIDE 7.3.0.0 + SQL Server ngày 02/12** (kết quả [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)). Còn thiếu: Word, slide, chốt phân công, quay lại video bản nộp, sửa R-06.
+Kết luận: **mã đủ cho cả ba đợt và đã chạy thật trên JCIDE 7.3.0.0 + SQL Server ngày 02/12** (kết quả [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)). Còn thiếu: Word, slide, chốt phân công, quay video bản nộp (bản quay thử đã có).
 
 ## 3. Hiện trạng chung (kiểm 02/12/2026)
 
@@ -66,13 +66,13 @@ Kết luận: **mã đủ cho cả ba đợt và đã chạy thật trên JCIDE 
 | Applet đề tài `StudentCard` trên JCIDE 7.3.0.0 | **build 0 lỗi 0 cảnh báo; Run đạt; 38/38** | 02/12 tối, dự án `TheSinhVien` ([cai-dat-cau-hinh.md](cai-dat-cau-hinh.md)) |
 | Phần mềm nối JCIDE (`card.mode=pcsc`) + SQL Server `SQLEXPRESS` | **đạt cả Lần 1, 2, 3** | `app.local.properties` đã đặt `card.mode=pcsc` (bản cũ: jcardsim); video ở [video/](video/) |
 | Máy chạy hôm nay: JCIDE | **JCKit 7.3.0.0**, có PyApduTool, `C:\workspace` có 19 dự án (18 bài thực hành + `TheSinhVien`) | cùng bản với tài liệu của cô |
-| Lỗi mới tìm | R-06 (phát hành lại cùng mã SV làm sổ nạp/trả không ghi được), R-07 (nhắc đăng ký JCIDE) | [kiem-tra-02-12.md mục 4](kiem-tra-02-12.md#4-rủi-ro-mới-tìm-hôm-nay) |
+| Lỗi mới tìm | R-06 (phát hành lại cùng mã SV làm sổ nạp/trả không ghi được): **đã sửa 02/12**; R-07 (nhắc đăng ký JCIDE): chưa xử lý | [kiem-tra-02-12.md mục 4](kiem-tra-02-12.md#4-rủi-ro-mới-tìm-hôm-nay) |
 
 ## 4. Việc còn lại theo đợt
 
 Cột "Đề xuất làm" theo phân công **chưa chốt** ở [06 mục 3](../06-ap-dung-kinh-nghiem-phan-cong.md#3-phân-công-đề-xuất-nhóm-chốt-lại); nhóm sửa lại cho đúng thực tế.
 
-**Cập nhật 02/12 tối:** việc **1, 2, 3, 6, 7 đã làm xong** trên JCIDE 7.3.0.0 (kết quả ở [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)); việc 4 chụp ảnh lấy từ video được; việc 8 đã quay thử ([video/](video/)), nhóm quay lại bản nộp sau khi sửa R-06. Việc còn lại thật sự: 5, 9, 10, sửa R-06 và quyết định về đăng ký JCIDE (R-07).
+**Cập nhật 02/12 tối:** việc **1, 2, 3, 6, 7 đã làm xong** trên JCIDE 7.3.0.0 (kết quả ở [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)); việc 4 chụp ảnh lấy từ video được; việc 8 đã quay thử ([video/](video/); Lần 2 và Lần 3 đã quay lại sau khi sửa R-06). R-06 **đã sửa** (sổ giao dịch theo từng thẻ, kiểm thử [LedgerTest](../code/test/src/LedgerTest.java) 18/18). Việc còn lại thật sự: 5, 9, 10 và quyết định về đăng ký JCIDE (R-07).
 
 | # | Việc | Đợt | Đề xuất làm | Hướng dẫn |
 |---|---|---|---|---|

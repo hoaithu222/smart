@@ -169,7 +169,7 @@ Vì sao không dùng thẳng KEK_pin để mã dữ liệu?
 | Rút thẻ giữa lúc đổi PIN | `dekByPin` + `pin.update` trong một giao dịch |
 | Rút thẻ giữa lúc ghi một khối dữ liệu | `Util.arrayCopy` vào mảng bền là nguyên tử; độ dài `objLen` chỉ cập nhật **sau** khi dữ liệu đã ghi |
 | Thẻ trừ tiền xong nhưng máy tính chưa nhận được biên nhận | Lần sau cắm thẻ: đọc `GET_LOG`, so bộ đếm với `bo_dem_cuoi` trong CSDL; trang Ví hiện chip "Thẻ có N giao dịch chưa ghi sổ". Chỉ **phát hiện**, không tự khôi phục: nhật ký thẻ không có chữ ký nên không đưa vào CSDL được (F-08) |
-| Gửi lại biên nhận cũ vào CSDL | `bo_dem` phải > `bo_dem_cuoi`, thêm `UNIQUE(ma_sv, bo_dem)` → REPLAY |
+| Gửi lại biên nhận cũ vào CSDL | `bo_dem` phải > `bo_dem_cuoi`, thêm `UNIQUE(the_id, bo_dem)` → REPLAY |
 | Sửa số tiền trên biên nhận | Chữ ký sai → BAD_SIGNATURE |
 | Dò PIN | 3 lần sai khóa PIN; PUK 5 lần sai chuyển thẻ sang LOCKED. Admin mở khóa bằng `SET_LOCK 00` (PUK về 5 lần), **dữ liệu, số dư, khóa RSA còn nguyên** – đúng yêu cầu của cô: mở khóa không được làm mất dữ liệu |
 
@@ -228,7 +228,7 @@ Hai giới hạn của **trình giả lập** (không phải lỗi applet): jCar
 |---|---|---|
 | `sinh_vien` | Hồ sơ gốc của trường (để phát hành lại thẻ), kèm ảnh `VARBINARY(MAX)` | Cột chữ `NVARCHAR` cho tiếng Việt. CSDL nằm ở máy chủ có phân quyền; mã hóa trên thẻ là để bảo vệ khi **mất thẻ** |
 | `the` | Mỗi lần phát hành 1 dòng: khóa công khai (hex), trạng thái, lý do khóa, `bo_dem_cuoi` | Phát hành lại → dòng cũ `REVOKED`; báo mất → `LOCKED` |
-| `giao_dich` | Biên nhận nạp / trả / điểm danh đã kiểm chữ ký | `UNIQUE(ma_sv, bo_dem)` |
+| `giao_dich` | Biên nhận nạp / trả / điểm danh đã kiểm chữ ký, gắn với dòng `the` đã ký (`the_id`) | `UNIQUE(the_id, bo_dem)`: bộ đếm là của **từng thẻ**, thẻ phát hành lại cho cùng mã SV chạy lại từ 0 (R-06, sửa 02/12) |
 | `nguoi_dung` | Tài khoản đăng nhập phần mềm theo vai trò | Mật khẩu băm + salt |
 | `phong` | Mã phòng điểm danh | |
 

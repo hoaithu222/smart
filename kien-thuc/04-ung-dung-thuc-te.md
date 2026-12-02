@@ -28,7 +28,7 @@
 | Xác thực dữ liệu ngoại tuyến (SDA / DDA / CDA) | SDA: ngân hàng ký sẵn dữ liệu thẻ (chép được). **DDA/CDA**: chip **ký số ngẫu nhiên của máy POS** bằng khóa bí mật riêng của thẻ → thẻ chép dữ liệu không có khóa bí mật thì không qua | `AUTH_CARD`: thẻ ký challenge của máy tính |
 | Chuỗi chứng thư | CA của tổ chức thẻ → chứng thư ngân hàng phát hành → khóa công khai của thẻ; máy POS cài sẵn khóa CA | Đề tài thay chuỗi này bằng **bảng `the`** trong CSDL |
 | Mật mã ứng dụng (ARQC) | Chip tính một **MAC đối xứng** trên số tiền, ngày, số ngẫu nhiên, **bộ đếm ATC** bằng khóa chỉ chip và ngân hàng biết; ngân hàng kiểm khi duyệt trực tuyến | Biên nhận có chữ ký (đề tài dùng **chữ ký**, không phải MAC, nên còn chống chối bỏ) |
-| Bộ đếm giao dịch ATC | Tăng mỗi giao dịch, nằm trong phần được bảo vệ | `txCounter`, `bo_dem_cuoi`, `UNIQUE(ma_sv, bo_dem)` |
+| Bộ đếm giao dịch ATC | Tăng mỗi giao dịch, nằm trong phần được bảo vệ | `txCounter`, `bo_dem_cuoi`, `UNIQUE(the_id, bo_dem)` |
 | Xác minh chủ thẻ (CVM) | PIN kiểm **ngoại tuyến trong chip** (có bộ đếm số lần sai) hoặc trực tuyến ở ngân hàng | `OwnerPIN`, sai 3 lần khóa |
 
 **Bài học cho đề tài**: (1) "thẻ ký số ngẫu nhiên do máy đưa" là đúng thứ chống chép thẻ; (2) **bộ đếm** trong phần được ký là cách chuẩn chống phát lại; (3) EMV dùng chuỗi chứng thư thay cho tin CSDL; (4) Việt Nam đã chuyển thẻ ngân hàng sang thẻ chip, thẻ nội địa theo chuẩn VCCS dựa trên EMV.

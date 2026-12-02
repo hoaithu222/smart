@@ -49,11 +49,47 @@ public final class DatabaseBootstrap {
         if (in == null) {
             throw new IOException("Không tìm thấy sinhvien/host/" + script + " trong classpath");
         }
+        boolean chuyenSqlite = product.contains("sqlite") && sqliteGiaoDichCu(repo);
+        if (chuyenSqlite) {
+            // CSDL cũ: giao_dich chưa có the_id, UNIQUE (ma_sv, bo_dem). Đổi tên bảng cũ, để schema tạo bảng mới rồi chép sang.
+            try (Statement st = repo.connection().createStatement()) {
+                st.execute("DROP INDEX IF EXISTS idx_giao_dich_sv");
+                st.execute("ALTER TABLE giao_dich RENAME TO giao_dich_cu");
+            }
+        }
         repo.runScript(in);
+        if (chuyenSqlite) {
+            try (Statement st = repo.connection().createStatement()) {
+                // biên nhận cũ gắn với thẻ phát hành trước thời điểm ghi (không có thì thẻ đầu tiên của sinh viên)
+                st.execute("INSERT INTO giao_dich (id, ma_sv, the_id, loai, gia_tri, so_du_sau, bo_dem, thoi_gian, nonce,"
+                        + " chu_ky, dich_vu, ghi_luc) SELECT g.id, g.ma_sv,"
+                        + " COALESCE((SELECT MAX(t.id) FROM the t WHERE t.ma_sv = g.ma_sv AND t.ngay_phat_hanh <= g.ghi_luc),"
+                        + " (SELECT MIN(t2.id) FROM the t2 WHERE t2.ma_sv = g.ma_sv), 0),"
+                        + " g.loai, g.gia_tri, g.so_du_sau, g.bo_dem, g.thoi_gian, g.nonce, g.chu_ky, g.dich_vu, g.ghi_luc"
+                        + " FROM giao_dich_cu g");
+                st.execute("DROP TABLE giao_dich_cu");
+            }
+        }
         if (product.contains("sql server")) {
             tuneSqlServer(repo);
         }
         return repo;
+    }
+
+    /** SQLite: bảng giao_dich đã có nhưng chưa có cột the_id (bản trước khi sửa R-06). */
+    private static boolean sqliteGiaoDichCu(CardRepository repo) throws SQLException {
+        boolean coBang = false;
+        boolean coCot = false;
+        try (Statement st = repo.connection().createStatement();
+             java.sql.ResultSet rs = st.executeQuery("PRAGMA table_info(giao_dich)")) {
+            while (rs.next()) {
+                coBang = true;
+                if ("the_id".equalsIgnoreCase(rs.getString("name"))) {
+                    coCot = true;
+                }
+            }
+        }
+        return coBang && !coCot;
     }
 
     /**

@@ -37,7 +37,7 @@
 |---|---|---|---|
 | Mở khóa PIN bằng PUK / admin | 7 | PUK riêng (5 lần thử), **mở xong dữ liệu vẫn còn** nhờ DEK bọc 2 lần | F4, [03 mục 5.2](03-thiet-ke.md#52-khóa-dữ-liệu-aes-sinh-từ-pin-dek--kek) |
 | Trường quan trọng chỉ admin sửa | 7 | Tách 2 đối tượng INFO (admin) và CONTACT (sinh viên), **thẻ tự chặn** chứ không chỉ chặn trên giao diện | F6, lệnh `40` |
-| Bộ đếm chống lặp | 7, 14, 4 | `txCounter` trong thẻ + cột `bo_dem_cuoi` + `UNIQUE(ma_sv, bo_dem)` trong CSDL | F8, F9 |
+| Bộ đếm chống lặp | 7, 14, 4 | `txCounter` trong thẻ + cột `bo_dem_cuoi` + `UNIQUE(the_id, bo_dem)` trong CSDL | F8, F9 |
 | Bộ đệm vòng nhật ký trên EEPROM | 9 | 10 bản ghi × 12 byte, ghi trong giao dịch nguyên tử | lệnh `53`, [th3](th/th3-giao-dich.md) |
 | Ký dữ liệu có timestamp + nonce chống phát lại | 9, 4 | Biên nhận ký `[loại, mã SV, giá trị, số dư, bộ đếm, thời gian, nonce]` | F8, F9 |
 | Chữ ký số kiểm ở phía phần mềm | 14 | Phần mềm kiểm chữ ký bằng khóa công khai **trong CSDL** (không tin khóa thẻ tự đưa) | `CardRepository.recordReceipt` |
