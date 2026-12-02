@@ -1,6 +1,6 @@
 # Lần 2 (14/12/2026): mã hóa thông tin bằng AES, xác thực thẻ bằng RSA
 
-> Soạn 02/12/2026. Mã đã có đủ trong [StudentCard.java](../code/applet/src/sinhvien/StudentCard.java); kiểm thử trên giả lập đạt (SimTest 49/49, DeepTest 167/0, DeepTest2 31/0 + 4 200 thao tác). **Chưa chạy applet đề tài trên JCIDE**: thẻ ảo JCIDE 7.3 đã chạy được SHA-256, AES, RSA-1024 ở bài thực hành 6 (29/11), nhưng `StudentCard` dùng thêm khóa AES **tạm** và RSA **CRT** nên vẫn phải thử (mục 6).
+> Soạn 02/12/2026. Mã đã có đủ trong [StudentCard.java](../code/applet/src/sinhvien/StudentCard.java); kiểm thử trên giả lập đạt (SimTest 49/49, DeepTest 167/0, DeepTest2 31/0 + 4 200 thao tác). **Đã chạy applet đề tài trên JCIDE 7.3.0.0 ngày 02/12 tối**: AES khóa tạm, RSA-1024 (CRT), ảnh nhiều khối, xác thực challenge–response, biên nhận có chữ ký, thẻ giả bị chặn đều chạy đúng; đo ký RSA ~40 ms ([kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide), video [lan2.mp4](video/lan2.mp4)). Mục 6 dưới đây giữ nguyên để làm lại trên máy khác.
 
 ## 1. Yêu cầu
 

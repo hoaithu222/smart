@@ -49,7 +49,11 @@ Chưa chạy lại hôm nay: `UiShots` (sẽ ghi đè 14 ảnh trong `code\test\
 | R-03 | Phần mềm bắt xác thực RSA (cần CSDL) trước khi cho nhập PIN | Demo Lần 1 vẫn cần SQL Server/SQLite và khóa đã lưu | Đã ghi ở lan-1 mục 3.3 |
 | R-04 | Bộ JCIDE máy này (Classic 2016) khác 7.3.0.0 của cô | Menu, đường dẫn khác; chưa ai Run thẻ ảo bản này | Ưu tiên máy có JCKit 7.3.0.0 |
 | R-05 | `ALG_RSA_CRT`, `TYPE_AES_TRANSIENT_DESELECT` chưa thử trên JCIDE (bài 6 dùng `ALG_RSA`, `TYPE_AES`) | Có `try/catch` lùi, nhưng chưa biết nhánh nào chạy | lan-2 mục 6 |
+| R-06 | **Phát hành lại thẻ cho mã SV đã có giao dịch làm sổ lệch thẻ.** Thẻ mới có bộ đếm 0, nhưng `giao_dich` có `UNIQUE (ma_sv, bo_dem)` và đã chứa `(CT070254, 1)` của thẻ cũ. Chạy thật trên JCIDE 02/12 tối: nạp 500 → thẻ **đã nạp** nhưng phần mềm báo `Lỗi CSDL: Violation of UNIQUE KEY constraint 'uq_giao_dich_sv_bo_dem'`, không ghi sổ | Thẻ và CSDL chênh nhau; màn Ví & lịch sử sẽ báo "Thẻ có N giao dịch chưa ghi sổ". Chỉ xảy ra khi thẻ mới phát hành lại cho **cùng** mã SV (thay thẻ mất) | Chưa sửa. Hướng sửa: ràng buộc `UNIQUE (ma_sv, the_id, bo_dem)` (thêm cột khóa thẻ/`the.id` vào `giao_dich`), hoặc khi phát hành lại đặt bộ đếm thẻ mới bắt đầu từ `bo_dem_cuoi` của thẻ cũ. Bài test `run-test-sqlserver` không có kịch bản "phát hành lại rồi nạp" nên không thấy. Demo né bằng mã SV chưa có giao dịch |
+| R-07 | JCIDE 7.3.0.0 hiện hộp **"JCIDE Register"** có đếm ngược (còn 27 ngày vào 02/12/2026), nói đăng ký bản *express* miễn phí | Chưa biết hết hạn có khóa Build/Run không. Nhóm chưa đăng ký (việc của người dùng) | Hỏi cô cách đăng ký; kiểm tra lại trước ngày báo cáo; đóng hộp bằng X |
 | SIM-03 | jCardSim 2.2.2 dùng **chung một môi trường thẻ** cho mọi `SimCardChannel` trong cùng tiến trình Java: tạo thẻ thứ hai thì thẻ thứ nhất bị ghi đè | Kiểm thử "hai thẻ" trên giả lập cho kết quả sai | Mỗi thẻ một tiến trình, hoặc dùng khóa RSA của JDK làm "thẻ giả" ([dang-ky-xac-thuc mục 5](thuc-hanh/dang-ky-xac-thuc.md#5-thực-nghiệm-chạy-02122026)) |
+
+**Cập nhật tối 02/12 sau khi chạy thật trên JCIDE 7.3.0.0 (mục 6):** R-01 **xong** (dự án đặt encoding UTF-8, 0 cảnh báo). R-02 **không xảy ra** với ảnh 2,3–2,4 KB (chưa thử ảnh sát 7,6 KB). R-04: máy dùng để chạy hôm nay là JCKit **7.3.0.0**, không còn là bản Classic. R-05: `ALG_RSA_CRT` và khóa AES tạm chạy được (phát hành, ký, đọc/ghi đều đúng). R-03 vẫn đúng (phần mềm cần CSDL ngay từ Lần 1). R-06, R-07 là phát hiện mới.
 
 Điểm yếu đã biết từ trước (F-03, F-04, F-06–F-09, F-11–F-14, SIM-01, SIM-02): xem [03 mục 5.6](../03-thiet-ke.md#56-giới-hạn-nói-thẳng-khi-bị-hỏi); hôm nay chạy lại vẫn đúng như mô tả.
 
@@ -63,12 +67,19 @@ Chưa chạy lại hôm nay: `UiShots` (sẽ ghi đè 14 ảnh trong `code\test\
 
 ## 6. Nhật ký chạy trên JCIDE
 
+Chạy ngày 02/12/2026 tối trên JCKit **7.3.0.0** (JCIDE 7.3.0.0), SQL Server 2022 Express thật, phần mềm `card.mode=pcsc`, `T=0`. Dự án tạo bằng [cong-cu/jcide-thesinhvien.ps1](cong-cu/jcide-thesinhvien.ps1). Quay lại trong [video/](video/); cách cài và cấu hình: [cai-dat-cau-hinh.md](cai-dat-cau-hinh.md).
+
 | Ngày | Máy / bản JCIDE | Việc | Kết quả | Ghi chú |
 |---|---|---|---|---|
-| | | Build `StudentCard` | | số cảnh báo, dòng "conversion completed…" |
-| | | Run với tham số `38 37 36 35 34 33 32 31` | | |
-| | | `lan1-jcide.apdu` | / 38 | |
-| | | Phần mềm `pcsc`: phát hành, đọc, đổi PIN, khóa PIN, PUK | | |
-| | | Phát hành có ảnh ~5 KB, đọc lại | | kiểm R-02 |
-| | | Thời gian sinh RSA / ký | | |
-| | | Rút thẻ (Shift+F5 rồi Run lại?) → phiên PIN mất | | SIM-02 |
+| 02/12 | JCKit 7.3.0.0 | Build `StudentCard` | **0 lỗi, 0 cảnh báo** | `conversion completed with 0 errors and 0 warnings`. Encoding UTF-8 nên hết 46 cảnh báo `unmappable character` (R-01 xong) |
+| 02/12 | JCKit 7.3.0.0 | Run với tham số `38 37 36 35 34 33 32 31` | thẻ ảo chạy, thẻ trắng | `B0 10` → `00 03 05 00 00 00 00 00 00 00 00 90 00` đúng như lan-1 mục 3.4 |
+| 02/12 | JCKit 7.3.0.0 | `lan1-jcide.apdu` | **38 / 38** | `1 kịch bản: 38 đạt, 0 sai` trên thẻ thật của JCIDE (2 lần: ngoài video và trong [lan1.mp4](video/lan1.mp4)) |
+| 02/12 | JCKit 7.3.0.0 | Nối `javax.smartcardio` | `connect("T=0")` được, `connect("T=1")` lỗi, `"*"` ra `T=0` | `card.protocol=T=0` trong `app.properties` đúng; ATR `3B D0 11 00 C0 FF B1 20 9F 1F 07 E8` |
+| 02/12 | JCKit 7.3.0.0 | Phần mềm `pcsc`: phát hành, đọc, sửa quê quán, đổi PIN, khóa PIN 3 lần, mở bằng PUK | **đạt cả 13 bước** [lan-1 mục 5](lan-1.md#5-kịch-bản-demo-trên-phần-mềm) | xem [lan1.mp4](video/lan1.mp4); Nhật ký APDU che PIN (`B0 21 … **`) |
+| 02/12 | JCKit 7.3.0.0 | Phát hành có ảnh (JPEG 2 417 byte, 11 khối APDU 240 B), đọc lại | **đạt**, ảnh giải mã đúng | R-02 **không xảy ra** trên thẻ ảo JCIDE 7.3 (bộ đệm APDU đủ); đã thử ảnh 2 357 và 2 417 byte, chưa thử gần 7,6 KB |
+| 02/12 | JCKit 7.3.0.0 | `ALG_RSA_CRT`, `TYPE_AES_TRANSIENT_DESELECT` (R-05) | chạy được | phát hành thành công, `GET_PUBKEY` trả modulus 128 byte, đọc/ghi AES đúng; chưa tách xem applet đang ở nhánh chính hay nhánh lùi |
+| 02/12 | JCKit 7.3.0.0 | Thời gian ký RSA | ~**39–40 ms** (màn Bảo mật thẻ: "Thẻ ký mất 39 ms") | sinh khóa RSA-1024: chưa đo riêng; cả phát hành 7 bước xong trong 12 giây |
+| 02/12 | JCKit 7.3.0.0 | Rút thẻ → phiên PIN mất (SIM-02) | **đạt** | `kiem-the-ao.cmd … B041020000` trên thẻ đã phát hành trả `69 82`; trong phần mềm sau Rút thẻ phải nhập PIN lại |
+| 02/12 | JCKit 7.3.0.0 | Lần 2: xác thực RSA, challenge khác mỗi lần, biên nhận, thẻ giả, thu hồi khóa | **đạt cả 12 bước** | [lan2.mp4](video/lan2.mp4). Thẻ giả (INIT_CARD ngoài phần mềm, cùng mã SV) → chip đỏ "Không xác thực được"; phát hành lại → khóa cũ `REVOKED`, mới `ACTIVE` |
+| 02/12 | JCKit 7.3.0.0 | Lần 3: ví (nạp, trả, "Số dư không đủ" `6A 85`), điểm danh, đối soát CSDL, khóa thẻ `64 00`, mở khóa, thống kê, giao diện tối | **đạt** | [lan3.mp4](video/lan3.mp4). Phát hiện R-06 khi nạp sau phát hành lại cùng mã SV |
+| 02/12 | — | `kiem-tra-moi-truong.ps1` | trước Run: 27 đạt, 1 cảnh báo, 0 lỗi; sau Run: **28 đạt, 0 cảnh báo, 0 lỗi** | script đã sửa cho JCKit 7.3.0.0 (đường dẫn `SDK\Tools\…`, nhận thẻ ảo qua tiến trình `jcvm_Default` thay cho cổng), instance có tên + SQL Browser, PyApduTool, NetBeans trong `Program Files`, SSMS 22, `sqlcmd`. Trước khi sửa script báo 6 LỖI giả vì đòi bộ Classic và cổng 1433 |

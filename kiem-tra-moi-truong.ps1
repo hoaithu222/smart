@@ -44,23 +44,39 @@ else { Show 'LOI' 'java trong PATH' 'không có' }
 
 # ---------------------------------------------------------------- SQL Server
 Head 'SQL Server'
-$svc = Get-Service 'MSSQL$SQLEXPRESS' -ErrorAction SilentlyContinue
-if ($svc -and $svc.Status -eq 'Running') { Show 'DAT' 'Dịch vụ MSSQL$SQLEXPRESS' ('đang chạy, kiểu khởi động: ' + $svc.StartType) }
-elseif ($svc) { Show 'LOI' 'Dịch vụ MSSQL$SQLEXPRESS' ('đang ' + $svc.Status + ' - Start-Service ''MSSQL$SQLEXPRESS''') }
-else { Show 'LOI' 'SQL Server Express' 'chưa cài (cai-dat-may-moi.ps1)' }
-try {
-    $c = New-Object Net.Sockets.TcpClient; $c.Connect('localhost', 1433); $c.Close()
-    Show 'DAT' 'Cổng TCP 1433' 'mở trên localhost'
-} catch { Show 'LOI' 'Cổng TCP 1433' 'không kết nối được (TCP/IP chưa bật hoặc cổng khác)' }
-
 $cfgFile = Join-Path $host_dir 'app.local.properties'
+$cfgGoc = Join-Path $host_dir 'app.properties'
+# Địa chỉ lấy từ db.url đang dùng (app.local.properties trước, rồi app.properties):
+# "máy\tên-instance" (qua SQL Server Browser) hoặc "máy:cổng"
+$url = Prop $cfgFile 'db.url'; if (-not $url) { $url = Prop $cfgGoc 'db.url' }
+$srv = 'localhost,1433'; $inst = $null; $cong = 1433
+if ($url -match '^jdbc:sqlserver://([^\\:;]+)(?:\\+([^:;]+))?(?::(\d+))?') {
+    $may = $Matches[1]; $inst = $Matches[2]; if ($Matches[3]) { $cong = [int]$Matches[3] }
+    $srv = if ($inst) { "$may\$inst" } else { "$may,$cong" }
+}
+$svcTen = if ($inst) { 'MSSQL$' + $inst } else { 'MSSQLSERVER' }
+$svc = Get-Service $svcTen -ErrorAction SilentlyContinue
+if ($svc -and $svc.Status -eq 'Running') { Show 'DAT' "Dịch vụ $svcTen" ('đang chạy, kiểu khởi động: ' + $svc.StartType) }
+elseif ($svc) { Show 'LOI' "Dịch vụ $svcTen" ('đang ' + $svc.Status + " - Start-Service '$svcTen'") }
+else { Show 'LOI' 'SQL Server' 'chưa cài (cai-dat-may-moi.ps1)' }
+if ($inst) {
+    # instance có tên: kết nối qua SQL Server Browser (UDP 1434) nên dịch vụ này phải chạy
+    $br = Get-Service SQLBrowser -ErrorAction SilentlyContinue
+    if ($br -and $br.Status -eq 'Running') { Show 'DAT' 'Dịch vụ SQL Server Browser' ('đang chạy, kiểu khởi động: ' + $br.StartType) }
+    else { Show 'LOI' 'Dịch vụ SQL Server Browser' 'không chạy: db.url dùng tên instance nên cần dịch vụ này (Set-Service SQLBrowser -StartupType Automatic; Start-Service SQLBrowser)' }
+} else {
+    try { $c = New-Object Net.Sockets.TcpClient; $c.Connect($may, $cong); $c.Close(); Show 'DAT' "Cổng TCP $cong" "mở trên $may" }
+    catch { Show 'LOI' "Cổng TCP $cong" 'không kết nối được (TCP/IP chưa bật hoặc cổng khác)' }
+}
+Show 'DAT' 'Địa chỉ SQL Server theo db.url' $srv
+
 $pwd_sa = Prop $cfgFile 'db.password'
 $usr = Prop $cfgFile 'db.user'
 if (-not $pwd_sa) {
     Show 'CANH BAO' 'Đăng nhập SQL' 'chưa có code\host\app.local.properties với db.password (bỏ qua kiểm tra đăng nhập)'
 } else {
     try {
-        $cn = New-Object System.Data.SqlClient.SqlConnection ("Server=localhost,1433;Database=master;User Id=$usr;Password=$pwd_sa;Encrypt=False;Connect Timeout=8")
+        $cn = New-Object System.Data.SqlClient.SqlConnection ("Server=$srv;Database=master;User Id=$usr;Password=$pwd_sa;Encrypt=False;Connect Timeout=8")
         $cn.Open()
         $cmd = $cn.CreateCommand()
         $cmd.CommandText = "SELECT CAST(SERVERPROPERTY('ProductVersion') AS varchar(30)) + ' ' + CAST(SERVERPROPERTY('Edition') AS varchar(60))"
@@ -69,7 +85,9 @@ if (-not $pwd_sa) {
         $ac = $cmd.ExecuteScalar()
         if ($null -eq $ac) { Show 'CANH BAO' 'Database the_sinh_vien' 'chưa có (phần mềm tự tạo ở lần chạy đầu)' }
         else {
-            Show 'DAT' 'Database the_sinh_vien' 'có'
+            $cmd.CommandText = "SELECT COUNT(*) FROM the_sinh_vien.sys.tables"
+            $nb = $cmd.ExecuteScalar()
+            if ($nb -ge 5) { Show 'DAT' 'Database the_sinh_vien' "có, $nb bảng" } else { Show 'CANH BAO' 'Database the_sinh_vien' "có $nb bảng (cần 5: chạy phần mềm một lần để tự tạo)" }
             if ($ac -eq 1) { Show 'CANH BAO' 'AUTO_CLOSE' 'đang BẬT (chậm khi mở lại); chạy phần mềm một lần là tự tắt' }
             else { Show 'DAT' 'AUTO_CLOSE' 'đã tắt' }
         }
@@ -87,31 +105,34 @@ try {
     if ($rd) { foreach ($r in $rd) { Show 'DAT' 'Đầu đọc ảo' ($r.FriendlyName + ' [' + $r.Status + ']') } }
     else { Show 'CANH BAO' 'Đầu đọc ảo JAVACOS' 'chưa thấy: cài JCKit (hoặc driver SdtPcsc) rồi chạy lại' }
 } catch { Show 'CANH BAO' 'Đầu đọc ảo JAVACOS' 'không liệt kê được thiết bị Smart Card' }
-$busy = @()
-foreach ($p in 9025, 9550, 9035, 9551, 5000) {
-    if (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) { $busy += $p }
-}
-if ($busy.Count) { Show 'DAT' 'JCIDE đang chạy thẻ ảo?' ('cổng đang nghe: ' + ($busy -join ', ')) }
-else { Show 'CANH BAO' 'JCIDE chưa chạy thẻ ảo' 'cổng 9025/9550/9035/9551/5000 trống: cần Run trong JCIDE trước khi dùng card.mode=pcsc' }
+# JCIDE 7.x chạy thẻ ảo bằng tiến trình jcvm_Default (Run → có tiến trình, Shift+F5 → mất)
+$jcvm = Get-Process jcvm_Default -ErrorAction SilentlyContinue
+if ($jcvm) { Show 'DAT' 'JCIDE đang chạy thẻ ảo' ('tiến trình jcvm_Default, pid ' + (($jcvm | Select-Object -First 1).Id)) }
+else { Show 'CANH BAO' 'JCIDE chưa chạy thẻ ảo' 'không có tiến trình jcvm_Default: bình thường nếu chưa Run; cần Run trong JCIDE (đã bật Enable PCSC Interface) trước khi dùng card.mode=pcsc' }
 
 # ---------------------------------------------------------------- JCKit / JCIDE
 Head 'JavaCardKit / JCIDE'
 $kit = 'C:\JavaCardKit'
+$tools = "$kit\SDK\Tools"
+$jc222 = "$tools\ChipPack\JAVACOS\lib\java_card_kit\2_2_2"
 $items = @(
-  @('JCIDE.exe', "$kit\SDK\Tools\JCIDE\JCIDE.exe"),
-  @('JCOSPanel.exe', "$kit\SDK\Tools\jcpanel\JCOSPanel.exe"),
-  @('JDK cho JCIDE (liên kết tới JDK 8)', "$kit\JDK\bin\javac.exe"),
-  @('JCDK: api.jar', "$kit\JCDK\lib\api.jar"),
-  @('JCDK: converter.jar', "$kit\JCDK\lib\converter.jar"),
-  @('JCDK: api_export_files', "$kit\JCDK\api_export_files\javacard\framework\javacard\framework.exp")
+  @('JCIDE.exe', "$tools\JCIDE\JCIDE.exe"),
+  @('JCOSPanel.exe (bảng điều khiển thẻ ảo)', "$tools\jcpanel\JCOSPanel.exe"),
+  @('JDK đi kèm bộ kit (JCIDE dùng để biên dịch)', "$tools\jdk\bin\javac.exe"),
+  @('Java Card 2.2.2: api.jar', "$jc222\lib\api.jar"),
+  @('Java Card 2.2.2: export files (javacard.framework)', "$jc222\export_files\api_export_files\javacard\framework\javacard\framework.exp"),
+  @('PyApduTool (gửi APDU tay)', "$tools\PyApduTool\pyApdutool.exe")
 )
 foreach ($i in $items) {
-    if (Test-Path $i[1]) { Show 'DAT' $i[0] $i[1] } else { Show 'LOI' $i[0] ('thiếu ' + $i[1]) }
+    if (Test-Path $i[1]) { Show 'DAT' $i[0] $i[1] } else { Show 'LOI' $i[0] ('thiếu ' + $i[1] + ' - xem bao-cao\cai-dat-cau-hinh.md') }
 }
-if (Test-Path "$kit\SDK\Tools\JCIDE\JCIDE.exe") {
-    Show 'DAT' 'Phiên bản JCIDE' ((Get-Item "$kit\SDK\Tools\JCIDE\JCIDE.exe").VersionInfo.ProductVersion)
+if (Test-Path "$tools\JCIDE\JCIDE.exe") {
+    $pv = (Get-Item "$tools\JCIDE\JCIDE.exe").VersionInfo.ProductVersion
+    if ($pv -match '^7\.') { Show 'DAT' 'Phiên bản JCIDE' $pv } else { Show 'CANH BAO' 'Phiên bản JCIDE' "$pv (hướng dẫn viết cho 7.3.0.0; menu có thể khác)" }
 }
-Show 'CANH BAO' 'PyApduTool' 'không thấy trong C:\JavaCardKit (bộ 1.0.5.39); gửi APDU tay bằng JCIDE hoặc khung Nhật ký APDU của phần mềm'
+if (Test-Path "$tools\jdk\bin\javac.exe") {
+    Show 'DAT' 'Phiên bản JDK của bộ kit' ((& "$tools\jdk\bin\javac.exe" -version 2>&1) -join ' ')
+}
 
 # ---------------------------------------------------------------- Phần mềm
 Head 'Phần mềm máy tính (code\host)'
@@ -124,8 +145,12 @@ if (Test-Path $cfgFile) {
     Show 'DAT' 'app.local.properties' ("card.mode=$mode, db.user=$usr")
     if ($mode -eq 'jcardsim') { Show 'CANH BAO' 'Chế độ thẻ' 'đang jcardsim (thẻ giả lập trong phần mềm). Báo cáo cần pcsc sau khi JCIDE Run thẻ ảo' }
 } else { Show 'CANH BAO' 'app.local.properties' 'chưa có, phần mềm dùng app.properties (card.mode=pcsc, cần mật khẩu SQL)' }
-$nb = 'C:\Tools\netbeans-32\bin\netbeans64.exe'
-if (Test-Path $nb) { Show 'DAT' 'Apache NetBeans 32' $nb } else { Show 'CANH BAO' 'Apache NetBeans' 'chưa cài (không bắt buộc: chay-phan-mem.cmd chạy không cần NetBeans)' }
+$nb = @('C:\Program Files\Apache NetBeans\bin\netbeans64.exe', 'C:\Tools\netbeans-32\bin\netbeans64.exe') | Where-Object { Test-Path $_ } | Select-Object -First 1
+if ($nb) { Show 'DAT' 'Apache NetBeans' $nb } else { Show 'CANH BAO' 'Apache NetBeans' 'chưa cài (không bắt buộc: chay-phan-mem.cmd chạy không cần NetBeans)' }
+$ssms = Get-ChildItem 'C:\Program Files (x86)\Microsoft SQL Server Management Studio*\Common7\IDE\Ssms.exe', 'C:\Program Files\Microsoft SQL Server Management Studio*\Common7\IDE\Ssms.exe', 'C:\Program Files\Microsoft SQL Server Management Studio*\Release\Common7\IDE\Ssms.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($ssms) { Show 'DAT' 'SQL Server Management Studio' $ssms.FullName } else { Show 'CANH BAO' 'SQL Server Management Studio' 'chưa cài (cần để quay bước SELECT * FROM the; hoặc dùng sqlcmd)' }
+$sqlcmd = Get-Command sqlcmd -ErrorAction SilentlyContinue
+if ($sqlcmd) { Show 'DAT' 'sqlcmd' $sqlcmd.Source } else { Show 'CANH BAO' 'sqlcmd' 'không có trong PATH' }
 
 # ---------------------------------------------------------------- Kiểm thử (tùy chọn)
 if ($ChayKiemThu) {

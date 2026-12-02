@@ -12,7 +12,10 @@
 | [lan-2.md](lan-2.md) | **Lần 2**: AES (DEK/KEK), RSA (sinh khóa, xác thực thẻ, chữ ký biên nhận), cách chứng minh, câu hỏi | Người phụ trách applet bảo mật |
 | [lan-3.md](lan-3.md) | **Lần 3 + nộp bản mềm**: phần mềm + CSDL, đủ chức năng, Word ≥ 30 trang, slide, video, phân công, điểm dự kiến, câu hỏi | Cả nhóm |
 | [luong.md](luong.md) | **Luồng chi tiết**: đường đi một APDU, máy trạng thái, phiên PIN, từng luồng nghiệp vụ tới mức byte và dòng mã | Ai cũng phải hiểu (vấn đáp hỏi bất kỳ ai) |
-| [kiem-tra-02-12.md](kiem-tra-02-12.md) | Biên bản kiểm tra ngày 02/12: đã chạy gì, kết quả, chỗ notes cũ lỗi thời, rủi ro mới tìm | Người giữ notes |
+| [cai-dat-cau-hinh.md](cai-dat-cau-hinh.md) | **Cài đặt và cấu hình**: phần mềm cần có, link tải đã kiểm, cài từng bước, cấu hình JCIDE + phần mềm + SQL Server, kiểm tra, lỗi thường gặp, danh sách video | Ai cài máy mới |
+| [video/](video/) | Video chạy báo cáo: `cau-hinh`, `lan1`, `lan2`, `lan3`, và `bao-cao-day-du` (gộp). Quay bằng [cong-cu/quay/](cong-cu/quay/) | Cả nhóm |
+| [cong-cu/](cong-cu/) | Công cụ: tạo dự án JCIDE `TheSinhVien`, kiểm thẻ ảo, chạy SimTest không ghi đè, quay/ghép video | Người demo |
+| [kiem-tra-02-12.md](kiem-tra-02-12.md) | Biên bản kiểm tra ngày 02/12: đã chạy gì, kết quả, chỗ notes cũ lỗi thời, rủi ro mới tìm, **nhật ký chạy JCIDE** | Người giữ notes |
 | [kich-ban/lan1-jcide.apdu](kich-ban/lan1-jcide.apdu) | 38 lệnh APDU của Lần 1 kèm kết quả mong đợi, chạy được bằng công cụ `thuc-hanh` trên JCIDE | Người demo |
 | [thuc-hanh/](thuc-hanh/README.md) | **TH1 → TH6 áp vào đề tài**: cốt lõi từng bài, các loại khái niệm, quy tắc chọn (bền/tạm, giao dịch, AID, tường lửa, băm/mã hóa), dòng mã đề tài, câu hỏi nhiều tầng | Cả nhóm (vấn đáp) |
 
@@ -38,17 +41,17 @@ Tổng 10 điểm = Word 0,5 + thuyết trình 0,5 + Project 5 + **trả lời c
 
 | Tiêu chí (điểm) | Đợt chấm | Đáp ứng bằng | Mã | Kiểm thử | Trên JCIDE |
 |---|---|---|---|---|---|
-| Giao diện đẹp (0,5) | 1, 3 | Swing + FlatLaf, 10 màn hình, sáng/tối, Nhật ký APDU | `code/host/src/sinhvien/ui/` | UiShots 8/8 (23/11) | Chưa |
-| Khởi tạo thẻ (0,5) | 1 | Tham số `install` (PIN quản trị) + `INIT_CARD 30` | `StudentCard` dòng 138–238, 447–493 | SimTest 49/49 + kịch bản Lần 1 38/38 (02/12) | Chưa |
-| Thay đổi thông tin cá nhân (0,5) | 1–3 | `WRITE_OBJ 40` (CONTACT: sinh viên; INFO/ảnh: quản trị) | dòng 553–583 | có | Chưa |
-| Mã hóa được thông tin (1) | 2 | AES-128-CBC trên thẻ, DEK bọc bằng KEK(PIN) | dòng 466–474, 578–582, 784–804 | SimTest soi EEPROM; DeepTest đối chiếu AES bằng JDK | Chưa |
-| Thay đổi mã PIN, mã hóa mã PIN (0,5) | 1–2 | `CHANGE_PIN 22`; PIN lưu `SHA-256('P'‖salt‖PIN)` | dòng 387–441, 749–773 | có | Chưa |
-| Tạo được cặp khóa RSA (0,5) | 2 | `rsaPair.genKeyPair()` trên thẻ, 1024 bit | dòng 212–216, 480 | có | Chưa |
-| Xác thực được theo chức năng (0,5) | 2–3 | `AUTH_CARD 32` + chữ ký biên nhận nạp/trả/điểm danh | dòng 514–527, 627–685, 731–746 | DeepTest2: 1 302 biên nhận kiểm chữ ký | Chưa |
-| Có CSDL (0,5) | 3 | SQL Server 2022 Express, 5 bảng, tự tạo | `schema-sqlserver.sql`, `DatabaseBootstrap` | `run-test-sqlserver.cmd` 52/52 (23/11) | — |
-| Có demo chức năng (0,5) | 3 | Kịch bản 16 bước [th8 mục 6](../th/th8-ket-noi-phan-mem-csdl.md#6-kịch-bản-demo-quay-video) | — | — | Chưa quay video |
+| Giao diện đẹp (0,5) | 1, 3 | Swing + FlatLaf, 10 màn hình, sáng/tối, Nhật ký APDU | `code/host/src/sinhvien/ui/` | UiShots 8/8 (23/11) | **Chạy 02/12** ([lan1.mp4](video/lan1.mp4), [lan3.mp4](video/lan3.mp4)) |
+| Khởi tạo thẻ (0,5) | 1 | Tham số `install` (PIN quản trị) + `INIT_CARD 30` | `StudentCard` dòng 138–238, 447–493 | SimTest 49/49 + kịch bản Lần 1 38/38 (02/12) | **Đạt 02/12**: 38/38 trên thẻ ảo JCIDE |
+| Thay đổi thông tin cá nhân (0,5) | 1–3 | `WRITE_OBJ 40` (CONTACT: sinh viên; INFO/ảnh: quản trị) | dòng 553–583 | có | **Đạt 02/12** (sửa quê quán, đọc lại) |
+| Mã hóa được thông tin (1) | 2 | AES-128-CBC trên thẻ, DEK bọc bằng KEK(PIN) | dòng 466–474, 578–582, 784–804 | SimTest soi EEPROM; DeepTest đối chiếu AES bằng JDK | **Đạt 02/12** (đọc cần PIN, không PIN → `69 82`); EEPROM vẫn chỉ soi được bằng SimTest |
+| Thay đổi mã PIN, mã hóa mã PIN (0,5) | 1–2 | `CHANGE_PIN 22`; PIN lưu `SHA-256('P'‖salt‖PIN)` | dòng 387–441, 749–773 | có | **Đạt 02/12** (đổi PIN, khóa 3 lần, mở bằng PUK) |
+| Tạo được cặp khóa RSA (0,5) | 2 | `rsaPair.genKeyPair()` trên thẻ, 1024 bit | dòng 212–216, 480 | có | **Đạt 02/12** (modulus 128 byte, ký ~40 ms) |
+| Xác thực được theo chức năng (0,5) | 2–3 | `AUTH_CARD 32` + chữ ký biên nhận nạp/trả/điểm danh | dòng 514–527, 627–685, 731–746 | DeepTest2: 1 302 biên nhận kiểm chữ ký | **Đạt 02/12** (nạp, trả, điểm danh, thẻ giả bị chặn) |
+| Có CSDL (0,5) | 3 | SQL Server 2022 Express, 5 bảng, tự tạo | `schema-sqlserver.sql`, `DatabaseBootstrap` | `run-test-sqlserver.cmd` 52/52 (23/11) | **Chạy 02/12** cùng JCIDE; phát hiện R-06 |
+| Có demo chức năng (0,5) | 3 | Kịch bản 16 bước [th8 mục 6](../th/th8-ket-noi-phan-mem-csdl.md#6-kịch-bản-demo-quay-video) | — | — | **Đã quay thử 02/12** (3 video theo lần + video gộp); chưa phải bản nộp |
 
-Kết luận: **mã đã đủ cho cả ba đợt**, nhưng **chưa có bước nào của applet đề tài chạy trên JCIDE**. Thứ thiếu lớn nhất là chứng minh trên môi trường của cô, video, Word, slide, và chốt phân công.
+Kết luận: **mã đủ cho cả ba đợt và đã chạy thật trên JCIDE 7.3.0.0 + SQL Server ngày 02/12** (kết quả [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)). Còn thiếu: Word, slide, chốt phân công, quay lại video bản nộp, sửa R-06.
 
 ## 3. Hiện trạng chung (kiểm 02/12/2026)
 
@@ -57,17 +60,19 @@ Kết luận: **mã đã đủ cho cả ba đợt**, nhưng **chưa có bước 
 | `SimTest` (49 kịch bản applet + phần mềm + CSDL SQLite) | **49/49** | chạy lại hôm nay |
 | `DeepTest` (fuzz 4 400 APDU, đối chiếu AES/SHA-256 bằng JDK) | **167 đúng / 0 sai**, 11 điểm yếu đã biết | chạy lại hôm nay |
 | `DeepTest2` (4 200 thao tác ngẫu nhiên so với mô hình viết riêng) | **31 đúng / 0 sai, 0 lệch**, 5 điểm yếu đã biết | chạy lại hôm nay |
-| Kịch bản Lần 1 ([kich-ban/lan1-jcide.apdu](kich-ban/lan1-jcide.apdu)) | **38/38** trên thẻ giả lập | viết mới hôm nay |
+| Kịch bản Lần 1 ([kich-ban/lan1-jcide.apdu](kich-ban/lan1-jcide.apdu)) | **38/38** trên thẻ giả lập **và 38/38 trên thẻ ảo JCIDE 7.3.0.0** | JCIDE: chạy 02/12 tối |
 | `run-test-sqlserver.cmd` trên SQL Server thật | 52/52 | ngày 23/11, chưa chạy lại |
-| Bài thực hành TH1–TH7 + Kết nối trên **JCIDE 7.3.0.0** | 129/129 lệnh, mật mã 27/27 | ngày 29/11, **trên máy khác**, không phải applet đề tài |
-| Applet đề tài `StudentCard` trên JCIDE | **chưa từng chạy** | việc số 1 |
-| Phần mềm nối JCIDE (`card.mode=pcsc`) | **chưa** | `app.local.properties` vẫn `jcardsim` |
-| Máy này: JCIDE | bộ JCKit Classic (`JCIDE.exe` 2.0.1.70, năm 2016), không có PyApduTool, không có `C:\workspace` | khác bản 7.3.0.0 của cô |
-| Máy này: SQL Server `SQLEXPRESS`, dịch vụ Smart Card | đang chạy | |
+| Bài thực hành TH1–TH7 + Kết nối trên **JCIDE 7.3.0.0** | 129/129 lệnh, mật mã 27/27 | ngày 29/11, không phải applet đề tài |
+| Applet đề tài `StudentCard` trên JCIDE 7.3.0.0 | **build 0 lỗi 0 cảnh báo; Run đạt; 38/38** | 02/12 tối, dự án `TheSinhVien` ([cai-dat-cau-hinh.md](cai-dat-cau-hinh.md)) |
+| Phần mềm nối JCIDE (`card.mode=pcsc`) + SQL Server `SQLEXPRESS` | **đạt cả Lần 1, 2, 3** | `app.local.properties` đã đặt `card.mode=pcsc` (bản cũ: jcardsim); video ở [video/](video/) |
+| Máy chạy hôm nay: JCIDE | **JCKit 7.3.0.0**, có PyApduTool, `C:\workspace` có 19 dự án (18 bài thực hành + `TheSinhVien`) | cùng bản với tài liệu của cô |
+| Lỗi mới tìm | R-06 (phát hành lại cùng mã SV làm sổ nạp/trả không ghi được), R-07 (nhắc đăng ký JCIDE) | [kiem-tra-02-12.md mục 4](kiem-tra-02-12.md#4-rủi-ro-mới-tìm-hôm-nay) |
 
 ## 4. Việc còn lại theo đợt
 
 Cột "Đề xuất làm" theo phân công **chưa chốt** ở [06 mục 3](../06-ap-dung-kinh-nghiem-phan-cong.md#3-phân-công-đề-xuất-nhóm-chốt-lại); nhóm sửa lại cho đúng thực tế.
+
+**Cập nhật 02/12 tối:** việc **1, 2, 3, 6, 7 đã làm xong** trên JCIDE 7.3.0.0 (kết quả ở [kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide)); việc 4 chụp ảnh lấy từ video được; việc 8 đã quay thử ([video/](video/)), nhóm quay lại bản nộp sau khi sửa R-06. Việc còn lại thật sự: 5, 9, 10, sửa R-06 và quyết định về đăng ký JCIDE (R-07).
 
 | # | Việc | Đợt | Đề xuất làm | Hướng dẫn |
 |---|---|---|---|---|

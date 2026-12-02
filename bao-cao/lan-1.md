@@ -1,6 +1,6 @@
 # Lần 1 (30/11/2026): giao diện, mô tả chức năng, PIN, lưu thông tin lên thẻ
 
-> Soạn 02/12/2026. Mọi kết quả APDU trong file đã **chạy thật trên thẻ giả lập** hôm nay ([kich-ban/lan1-jcide.apdu](kich-ban/lan1-jcide.apdu), 38/38). **Chưa chạy trên JCIDE**: đó là việc phải làm trước buổi báo cáo.
+> Soạn 02/12/2026. Mọi kết quả APDU trong file đã **chạy thật trên thẻ giả lập** hôm nay ([kich-ban/lan1-jcide.apdu](kich-ban/lan1-jcide.apdu), 38/38). **Đã chạy trên JCIDE 7.3.0.0 ngày 02/12 tối**: build 0 lỗi 0 cảnh báo, kịch bản 38/38 trên thẻ ảo, 13 bước demo trên phần mềm `pcsc` ([kiem-tra-02-12.md mục 6](kiem-tra-02-12.md#6-nhật-ký-chạy-trên-jcide), video [lan1.mp4](video/lan1.mp4)). Cài đặt từng bước: [cai-dat-cau-hinh.md](cai-dat-cau-hinh.md).
 > Số dòng mã trỏ vào [StudentCard.java](../code/applet/src/sinhvien/StudentCard.java) bản hiện tại (861 dòng).
 
 ## 1. Yêu cầu và cô sẽ nhìn vào đâu
@@ -53,7 +53,7 @@ Cô hỏi bất kỳ ai: mỗi người đọc hết [mục 7](#7-phân-tích-ch
 
 ### 3.1 JCIDE (applet đề tài)
 
-Chưa làm lần nào cho `StudentCard`. Bài thực hành đã chạy đạt trên JCIDE **7.3.0.0** ngày 29/11 nên quy trình dưới đây đã đúng với bản đó; máy này đang có bản Classic (`JCIDE.exe` 2.0.1.70), menu có thể khác.
+Đã làm cho `StudentCard` trên JCIDE **7.3.0.0** ngày 02/12 tối; các bước dưới đây đúng với bản đó. Nhanh nhất là chạy `.\bao-cao\cong-cu\jcide-thesinhvien.ps1 -Mo` (tạo dự án, đặt đúng AID, tham số cài đặt và encoding UTF-8), rồi làm bước 6, 5, 8 như dưới. Chi tiết cài đặt: [cai-dat-cau-hinh.md](cai-dat-cau-hinh.md).
 
 1. **Tạo project**: `File → New → Project`, tên `TheSinhVien`, thư mục `C:\workspace\TheSinhVien`.
 2. **Package** `sinhvien`, Package AID `4B 4D 41 53 56 01` ("KMASV" + 01).
@@ -92,7 +92,7 @@ card.protocol=T=0
 card.aid=4B 4D 41 53 56 01 01
 ```
 
-Hiện file đang `card.mode=jcardsim` (thẻ giả lập chạy trong phần mềm). `db.*` giữ nguyên (đã trỏ SQL Server `localhost:1433`, database `the_sinh_vien`).
+Trước 02/12 file để `card.mode=jcardsim` (thẻ giả lập chạy trong phần mềm); từ 02/12 máy chạy báo cáo đặt `pcsc`. `db.url` đã kiểm hai cách: `localhost\\SQLEXPRESS` (qua SQL Browser, máy chạy hôm nay) và `localhost:1433` (mặc định trong `app.properties`, cần đặt cổng cố định), xem [cai-dat-cau-hinh.md mục 3.2](cai-dat-cau-hinh.md#32-sql-server-express). `card.protocol=T=0` đã kiểm đúng.
 
 Chạy: `code\host\chay-phan-mem.cmd` (chỉ cần JDK), hoặc NetBeans theo [04 mục 4](../04-moi-truong-cau-hinh.md#4-cấu-hình-project-netbeans) (Main class `sinhvien.ui.App`, đối số `app.properties`, Encoding UTF-8, 4 jar trong `code\host\lib`).
 
