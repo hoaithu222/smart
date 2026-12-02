@@ -1,0 +1,78 @@
+# Bao cao Lan 1 - applet StudentCard tren the ao JCIDE (PC/SC).
+# Truoc khi chay: JCIDE Build + Run applet StudentCard, Instance AID 4B 4D 41 53 56 01 01,
+# Application Specific Parameters 38 37 36 35 34 33 32 31 (PIN quan tri 87654321). The phai TRANG (vua Run).
+# Chay tu thu muc thuc-hanh:  .\chay.cmd --pcsc=JAVACOS ..\bao-cao\kich-ban\lan1-jcide.apdu
+# Ket qua duoi day da chay dung tren the gia lap ngay 02/12/2026 (38/38). Chua chay tren JCIDE.
+
+## A. The trang va khoi tao the (phat hanh)
+/select 4B4D4153560101 => 90 00
+# GET_STATUS: BLANK, PIN con 3, PUK con 5, chua co ma SV
+B0 10 00 00 00 => 00 03 05 00 00 00 00 00 00 00 00 90 00
+# Nhap PIN khi the con trang: sai trang thai
+B0 21 00 00 06 31 32 33 34 35 36 => 69 85
+# Khoi tao khi chua dang nhap quan tri
+B0 30 00 00 19 08 43 54 30 37 30 32 35 34 06 31 32 33 34 35 36 08 31 32 33 34 35 36 37 38 => 69 82
+# PIN quan tri sai (87654320): con 4 lan
+B0 20 00 00 08 38 37 36 35 34 33 32 30 => 63 C4
+# PIN quan tri dung (87654321)
+B0 20 00 00 08 38 37 36 35 34 33 32 31 => 90 00
+# INIT_CARD: ma SV CT070254, PIN 123456, PUK 12345678 (the sinh cap khoa RSA, co the cham vai giay)
+B0 30 00 00 19 08 43 54 30 37 30 32 35 34 06 31 32 33 34 35 36 08 31 32 33 34 35 36 37 38 => 90 00
+# ACTIVE, PIN 3, PUK 5, co 01 = da dang nhap quan tri, ma SV
+B0 10 00 00 00 => 01 03 05 01 00 00 00 00 00 00 08 43 54 30 37 30 32 35 34 90 00
+# Khoi tao lan 2: bi chan
+B0 30 00 00 19 08 43 54 30 37 30 32 35 34 06 31 32 33 34 35 36 08 31 32 33 34 35 36 37 38 => 69 85
+
+## B. Kiem tra PIN
+# Doc thong tin khi chua nhap PIN
+B0 41 02 00 00 => 69 82
+# PIN sai: con 2 lan
+B0 21 00 00 06 30 30 30 30 30 30 => 63 C2
+# PIN dung: bo dem ve 3
+B0 21 00 00 06 31 32 33 34 35 36 => 90 00
+# co 03 = quan tri + PIN
+B0 10 00 00 00 => 01 03 05 03 00 00 00 00 00 00 08 43 54 30 37 30 32 35 34 90 00
+
+## C. Luu thong tin len the (the tu ma hoa AES)
+# INFO (quan tri): TLV 01=ma SV, 02=ho ten "Vu Thi Hoai Thu", dem 80 00.. cho du 32 byte
+B0 40 01 00 20 01 08 43 54 30 37 30 32 35 34 02 0F 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 80 00 00 00 00 => 90 00
+# CONTACT (sinh vien): TLV 11=que quan "Ha Noi", dem cho du 16 byte
+B0 40 02 00 10 11 06 48 61 20 4E 6F 69 80 00 00 00 00 00 00 00 => 90 00
+B0 41 01 00 00 => 01 08 43 54 30 37 30 32 35 34 02 0F 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 80 00 00 00 00 90 00
+B0 41 02 00 00 => 11 06 48 61 20 4E 6F 69 80 00 00 00 00 00 00 00 90 00
+# do dai INFO 0x0020, CONTACT 0x0010
+B0 10 00 00 00 => 01 03 05 03 00 20 00 10 00 00 08 43 54 30 37 30 32 35 34 90 00
+# Du lieu khong boi 16: sai do dai
+B0 40 02 00 0A 11 06 48 61 20 4E 6F 69 80 00 => 67 00
+# Khoi 1 khi chua co khoi 0 moi: khoi phai noi tiep
+B0 40 02 01 10 11 06 48 61 20 4E 6F 69 80 00 00 00 00 00 00 00 => 6B 00
+
+## D. Doi PIN 123456 -> 654321 (du lieu cu van doc duoc)
+B0 22 00 00 0E 06 31 32 33 34 35 36 06 36 35 34 33 32 31 => 90 00
+B0 21 00 00 06 31 32 33 34 35 36 => 63 C2
+B0 21 00 00 06 36 35 34 33 32 31 => 90 00
+B0 41 02 00 00 => 11 06 48 61 20 4E 6F 69 80 00 00 00 00 00 00 00 90 00
+
+## E. Gioi han so lan sai, khoa PIN, mo bang PUK (khong mat du lieu)
+B0 21 00 00 06 30 30 30 30 30 30 => 63 C2
+B0 21 00 00 06 30 30 30 30 30 30 => 63 C1
+B0 21 00 00 06 30 30 30 30 30 30 => 69 83
+# PIN dung nhung da khoa
+B0 21 00 00 06 36 35 34 33 32 31 => 69 83
+# PIN con 0 lan
+B0 10 00 00 00 => 01 00 05 01 00 20 00 10 00 00 08 43 54 30 37 30 32 35 34 90 00
+# PUK sai: con 4 lan
+B0 23 00 00 10 08 31 32 33 34 35 36 37 30 06 31 32 33 34 35 36 => 63 C4
+# PUK dung + PIN moi 123456
+B0 23 00 00 10 08 31 32 33 34 35 36 37 38 06 31 32 33 34 35 36 => 90 00
+# Mo khoa xong phai nhap PIN moi
+B0 41 02 00 00 => 69 82
+B0 21 00 00 06 31 32 33 34 35 36 => 90 00
+B0 41 01 00 00 => 01 08 43 54 30 37 30 32 35 34 02 0F 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 80 00 00 00 00 90 00
+
+## F. Ket thuc phien va lenh sai
+# Chon lai applet = deselect() roi select(): phien PIN mat
+/select 4B4D4153560101 => 90 00
+B0 41 02 00 00 => 69 82
+B0 99 00 00 00 => 6D 00
+00 10 00 00 00 => 6E 00
