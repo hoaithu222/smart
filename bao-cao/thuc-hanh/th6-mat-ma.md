@@ -82,6 +82,8 @@ Lưu kèm `băm(dữ liệu)` giúp phát hiện **hỏng ngẫu nhiên**, nhưn
 
 ## 3. Mật mã khóa bí mật: AES (slide 11–13)
 
+> Phân tích sâu có thực nghiệm (tốc độ AES/RSA, khóa từ PIN, 4 chế độ, đệm và "xóa số 0", trao đổi khóa): [aes-va-trao-doi-khoa.md](aes-va-trao-doi-khoa.md).
+
 ### 3.1 Tính chất
 
 Một khóa `K_S` cho cả mã hóa và giải mã (slide 11). Ứng dụng: **mã hóa dữ liệu** (slide 12). Ví dụ AES, DES.

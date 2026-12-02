@@ -49,6 +49,7 @@ Chưa chạy lại hôm nay: `UiShots` (sẽ ghi đè 14 ảnh trong `code\test\
 | R-03 | Phần mềm bắt xác thực RSA (cần CSDL) trước khi cho nhập PIN | Demo Lần 1 vẫn cần SQL Server/SQLite và khóa đã lưu | Đã ghi ở lan-1 mục 3.3 |
 | R-04 | Bộ JCIDE máy này (Classic 2016) khác 7.3.0.0 của cô | Menu, đường dẫn khác; chưa ai Run thẻ ảo bản này | Ưu tiên máy có JCKit 7.3.0.0 |
 | R-05 | `ALG_RSA_CRT`, `TYPE_AES_TRANSIENT_DESELECT` chưa thử trên JCIDE (bài 6 dùng `ALG_RSA`, `TYPE_AES`) | Có `try/catch` lùi, nhưng chưa biết nhánh nào chạy | lan-2 mục 6 |
+| SIM-03 | jCardSim 2.2.2 dùng **chung một môi trường thẻ** cho mọi `SimCardChannel` trong cùng tiến trình Java: tạo thẻ thứ hai thì thẻ thứ nhất bị ghi đè | Kiểm thử "hai thẻ" trên giả lập cho kết quả sai | Mỗi thẻ một tiến trình, hoặc dùng khóa RSA của JDK làm "thẻ giả" ([dang-ky-xac-thuc mục 5](thuc-hanh/dang-ky-xac-thuc.md#5-thực-nghiệm-chạy-02122026)) |
 
 Điểm yếu đã biết từ trước (F-03, F-04, F-06–F-09, F-11–F-14, SIM-01, SIM-02): xem [03 mục 5.6](../03-thiet-ke.md#56-giới-hạn-nói-thẳng-khi-bị-hỏi); hôm nay chạy lại vẫn đúng như mô tả.
 

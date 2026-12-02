@@ -11,6 +11,8 @@
 | TH4 | [th4-install-aid.md](th4-install-aid.md) | Vì sao tạo đối tượng lúc cài; tham số cài đặt; 3 loại AID; **bán applet cho nhiều đơn vị**, cài lại AID |
 | TH5 | [th5-chia-se-tuong-lua.md](th5-chia-se-tuong-lua.md) | Bối cảnh, tường lửa; **nhiều package nhiều applet** ai thấy ai; Shareable; vì sao đề tài một applet |
 | TH6 | [th6-mat-ma.md](th6-mat-ma.md) | Băm / AES / RSA / chữ ký / xác thực / số ngẫu nhiên; **lưu băm PIN chứ không mã hóa**; bất đối xứng, lộ khóa bí mật; bản đồ mật mã của đề tài |
+| TH6 (sâu) | [aes-va-trao-doi-khoa.md](aes-va-trao-doi-khoa.md) | **AES và trao đổi khóa**: vì sao RSA chậm (đo ≈ 2 500 lần), PIN 6 số thành khóa 16 byte (KDF, dò 0,25 giây vs 4,7 giờ), ECB/CBC/CTR/GCM và sửa 1 bit, **đệm và "xóa số 0"**, chat nhóm mã hóa đầu cuối, Diffie–Hellman, kẻ đứng giữa |
+| TH6 (sâu) | [dang-ky-xac-thuc.md](dang-ky-xac-thuc.md) | **Đăng ký lưu mã thẻ + khóa công khai, đăng nhập bằng thử thách – phản hồi**: từng bước theo mã thật, vì sao an toàn, 8 tình huống tấn công đã chạy, giới hạn (sửa CSDL, chuyển tiếp, chưa có kênh bảo mật), so với mật khẩu / MAC / FIDO2 |
 | TH6 (sâu) | [chu-ky-so.md](chu-ky-so.md) | **Chữ ký số theo hướng học thuật**: mô hình `(Gen, Sign, Vrfy)`, toán RSA + ví dụ số nhỏ, vì sao băm và đệm, cô ký văn bản gửi anh Dũng, **người khác thêm "d"**, **có chối bỏ được không**; đã chạy thật bằng Node, Java, OpenSSL |
 
 ## Một sợi chỉ nối 6 bài trong đề tài
