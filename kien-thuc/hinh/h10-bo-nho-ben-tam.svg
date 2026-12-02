@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="600" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 10. Dữ liệu của applet StudentCard nằm ở đâu, sống tới khi nào (TH2)</text>
+
+  <!-- EEPROM -->
+  <rect x="20" y="52" width="420" height="400" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="230" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">BỀN (EEPROM) — sống tới khi gỡ applet</text>
+  <g font-size="12" fill="#14532d">
+    <text x="36" y="106">• state (BLANK / ACTIVE / LOCKED)</text>
+    <text x="36" y="128">• cardId (mã SV, lưu RÕ để tự xưng)</text>
+    <text x="36" y="150">• salt 16 byte</text>
+    <text x="36" y="172">• pin / puk / admin (OwnerPIN): GIÁ TRỊ BĂM + BỘ ĐẾM SAI</text>
+    <text x="36" y="194">• dekByPin, dekByPuk (DEK đã bọc)</text>
+    <text x="36" y="216">• rsaPair (cặp khóa RSA)</text>
+    <text x="36" y="238">• infoData / contactData / photoData (BẢN MÃ)</text>
+    <text x="36" y="260">• objLen (độ dài) · objIv (IV gốc)</text>
+    <text x="36" y="282">• balance, txCounter, log, logHead, logCount</text>
+    <text x="36" y="304">• md, aesCbc, aesEcb, rsaSig, rng (đối tượng tạo 1 lần)</text>
+    <text x="36" y="338" font-weight="700">Vì sao bền? Phải còn sau khi rút thẻ.</text>
+    <text x="36" y="360">Bộ đếm sai PIN để RAM → rút thẻ là về 0 → dò PIN vô hạn.</text>
+    <text x="36" y="382">objLen để RAM → chọn lại applet: dữ liệu còn mà độ dài = 0.</text>
+    <text x="36" y="404">Nhiều trường phải đổi cùng nhau → bọc GIAO DỊCH (TH3).</text>
+    <text x="36" y="436" fill="#15803d">Ghi chậm, số lần ghi có hạn: không dùng làm vùng nháp.</text>
+  </g>
+
+  <!-- RAM reset -->
+  <rect x="460" y="52" width="245" height="250" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="582" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">TẠM · CLEAR_ON_RESET</text>
+  <g font-size="12" fill="#78350f">
+    <text x="474" y="106">• tmp 240 byte (vùng nháp:</text>
+    <text x="474" y="124">  đầu vào băm, KEK, IV,</text>
+    <text x="474" y="142">  dữ liệu cần ký)</text>
+    <text x="474" y="172" font-weight="700">Vì sao không DESELECT?</text>
+    <text x="474" y="192">Hàm tạo dùng tmp để băm PIN</text>
+    <text x="474" y="210">quản trị LÚC CÀI, khi applet</text>
+    <text x="474" y="228">chưa được chọn → mảng</text>
+    <text x="474" y="246">DESELECT sẽ bị chặn.</text>
+    <text x="474" y="274">Applet tự ghi 0 tmp sau</text>
+    <text x="474" y="292">mỗi thao tác nhạy cảm.</text>
+  </g>
+
+  <!-- RAM deselect -->
+  <rect x="720" y="52" width="240" height="250" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="840" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">TẠM · TRANSIENT_DESELECT</text>
+  <g font-size="12" fill="#7c2d12">
+    <text x="734" y="106">• dek (khóa AES phiên)</text>
+    <text x="734" y="124">• kek (khóa bọc, 1 lệnh)</text>
+    <text x="734" y="142">• cờ "đã xác thực" của</text>
+    <text x="734" y="160">  OwnerPIN (do JCRE giữ)</text>
+    <text x="734" y="190" font-weight="700">Vì sao tạm?</text>
+    <text x="734" y="210">Bí mật của PHIÊN: rút thẻ</text>
+    <text x="734" y="228">hay chọn applet khác thì</text>
+    <text x="734" y="246">phải mất quyền đọc dữ liệu.</text>
+    <text x="734" y="274">Khóa bền → nằm lại EEPROM</text>
+    <text x="734" y="292">→ mã hóa vô nghĩa.</text>
+  </g>
+
+  <!-- local/APDU -->
+  <rect x="460" y="314" width="500" height="138" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="710" y="338" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">RAM khác (không phải "đối tượng tạm")</text>
+  <g font-size="12" fill="#1e3a8a">
+    <text x="476" y="364">• Bộ đệm APDU (của JCRE, mảng toàn cục): nhận lệnh, mã/giải AES TẠI CHỖ,</text>
+    <text x="476" y="382">  chứa kết quả; lệnh sau ghi đè; KHÔNG được lưu tham chiếu vào trường.</text>
+    <text x="476" y="406">• Biến cục bộ, tham số (len, off, p…): ngăn xếp, mất khi hàm kết thúc;</text>
+    <text x="476" y="424">  KHÔNG bị abortTransaction hoàn tác.</text>
+    <text x="476" y="444">• Chỉ MẢNG mới tạm được; trường đơn (byte x) luôn bền.</text>
+  </g>
+
+  <!-- events table -->
+  <g font-size="13">
+    <rect x="20" y="466" width="940" height="30" fill="#1f2937"/>
+    <text x="40" y="486" fill="#ffffff" font-weight="700">Sự kiện</text>
+    <text x="300" y="486" fill="#ffffff" font-weight="700">BỀN</text>
+    <text x="470" y="486" fill="#ffffff" font-weight="700">CLEAR_ON_RESET</text>
+    <text x="700" y="486" fill="#ffffff" font-weight="700">TRANSIENT_DESELECT</text>
+    <rect x="20" y="496" width="940" height="30" fill="#f8fafc"/>
+    <text x="40" y="516">Chọn applet khác / chọn lại</text>
+    <text x="300" y="516" fill="#15803d">giữ</text>
+    <text x="470" y="516" fill="#15803d">giữ</text>
+    <text x="700" y="516" fill="#b91c1c">xóa (deselect còn gọi pin.reset, dek.clearKey)</text>
+    <rect x="20" y="526" width="940" height="30" fill="#ffffff"/>
+    <text x="40" y="546">Rút thẻ / reset / mất điện</text>
+    <text x="300" y="546" fill="#15803d">giữ</text>
+    <text x="470" y="546" fill="#b91c1c">xóa</text>
+    <text x="700" y="546" fill="#b91c1c">xóa</text>
+    <rect x="20" y="556" width="940" height="30" fill="#f8fafc"/>
+    <text x="40" y="576">abortTransaction / mất điện giữa giao dịch</text>
+    <text x="300" y="576" fill="#b45309">về giá trị cũ</text>
+    <text x="470" y="576">không bị hoàn tác</text>
+    <text x="700" y="576">không bị hoàn tác</text>
+  </g>
+</svg>

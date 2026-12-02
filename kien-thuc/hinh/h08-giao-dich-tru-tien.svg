@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="600" viewBox="0 0 980 600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="600" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 8. Thẻ trừ tiền (lệnh PAY) và chuyện gì xảy ra nếu rút thẻ ở từng thời điểm</text>
+
+  <!-- timeline boxes -->
+  <g font-size="12" fill="#111827">
+    <rect x="20" y="60" width="150" height="74" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="95" y="82" text-anchor="middle" font-weight="700">① Nhận lệnh</text>
+    <text x="95" y="100" text-anchor="middle">PIN + số tiền</text>
+    <text x="95" y="116" text-anchor="middle">+ thời gian + nonce</text>
+
+    <rect x="180" y="60" width="150" height="74" rx="8" fill="#fef9c3" stroke="#a16207"/>
+    <text x="255" y="82" text-anchor="middle" font-weight="700">② Kiểm PIN</text>
+    <text x="255" y="100" text-anchor="middle">OwnerPIN giảm bộ</text>
+    <text x="255" y="116" text-anchor="middle">đếm TRƯỚC khi so</text>
+
+    <rect x="340" y="60" width="150" height="74" rx="8" fill="#fef9c3" stroke="#a16207"/>
+    <text x="415" y="82" text-anchor="middle" font-weight="700">③ Kiểm tiền</text>
+    <text x="415" y="100" text-anchor="middle">1..30000? đủ số dư?</text>
+    <text x="415" y="116" text-anchor="middle">sai: 6A 83 / 6A 85</text>
+
+    <rect x="500" y="50" width="290" height="94" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="645" y="70" text-anchor="middle" font-weight="700" fill="#14532d">④ GIAO DỊCH (tất cả hoặc không)</text>
+    <text x="645" y="90" text-anchor="middle" font-family="Consolas, monospace" font-size="11">beginTransaction()</text>
+    <text x="645" y="105" text-anchor="middle" font-family="Consolas, monospace" font-size="11">số dư −= tiền; bộ đếm += 1; ghi nhật ký</text>
+    <text x="645" y="120" text-anchor="middle" font-family="Consolas, monospace" font-size="11">commitTransaction()</text>
+    <text x="645" y="136" text-anchor="middle" font-size="11" fill="#14532d">(dòng 659–663)</text>
+
+    <rect x="800" y="60" width="160" height="74" rx="8" fill="#fde68a" stroke="#b45309"/>
+    <text x="880" y="82" text-anchor="middle" font-weight="700">⑤ Ký biên nhận</text>
+    <text x="880" y="100" text-anchor="middle">RSA trên dữ liệu</text>
+    <text x="880" y="116" text-anchor="middle">đã ghi bền → gửi lên</text>
+  </g>
+  <rect x="20" y="146" width="470" height="22" rx="4" fill="#fef3c7"/>
+  <text x="255" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">KIỂM HẾT RỒI MỚI GHI: chưa đụng vào dữ liệu ví</text>
+
+  <!-- tear points -->
+  <g font-size="12">
+    <text x="175" y="200" text-anchor="middle" font-size="22">⚡</text>
+    <text x="175" y="222" text-anchor="middle" font-weight="700" fill="#b91c1c">A</text>
+    <text x="255" y="200" text-anchor="middle" font-size="22">⚡</text>
+    <text x="255" y="222" text-anchor="middle" font-weight="700" fill="#b91c1c">B</text>
+    <text x="645" y="200" text-anchor="middle" font-size="22">⚡</text>
+    <text x="645" y="222" text-anchor="middle" font-weight="700" fill="#b91c1c">C</text>
+    <text x="797" y="200" text-anchor="middle" font-size="22">⚡</text>
+    <text x="797" y="222" text-anchor="middle" font-weight="700" fill="#b91c1c">D</text>
+    <text x="955" y="200" text-anchor="middle" font-size="22">⚡</text>
+    <text x="955" y="222" text-anchor="middle" font-weight="700" fill="#b91c1c">E</text>
+  </g>
+
+  <!-- outcomes table -->
+  <g font-size="13">
+    <rect x="20" y="240" width="940" height="34" fill="#1f2937"/>
+    <text x="34" y="262" fill="#ffffff" font-weight="700">Rút thẻ lúc</text>
+    <text x="200" y="262" fill="#ffffff" font-weight="700">Trên thẻ</text>
+    <text x="560" y="262" fill="#ffffff" font-weight="700">Phần mềm / CSDL</text>
+    <text x="826" y="262" fill="#ffffff" font-weight="700">Lệch sổ?</text>
+
+    <rect x="20" y="274" width="940" height="46" fill="#f8fafc"/><text x="34" y="302" font-weight="700" fill="#b91c1c">A</text><text x="58" y="302" font-size="12" fill="#374151">trước ②</text><text x="200" y="302">không đổi gì</text><text x="560" y="302">không có phản hồi → báo lỗi</text><text x="826" y="302" font-size="12" fill="#15803d" font-weight="700">không</text>
+<rect x="20" y="320" width="940" height="46" fill="#ffffff"/><text x="34" y="348" font-weight="700" fill="#b91c1c">B</text><text x="58" y="348" font-size="12" fill="#374151">trong ②</text><text x="200" y="340">bộ đếm PIN có thể đã giảm 1 (bền, ngoài giao dịch);</text><text x="200" y="358">tiền chưa đổi</text><text x="560" y="348">báo lỗi; lần sau PIN đúng → bộ đếm về 3</text><text x="826" y="348" font-size="12" fill="#15803d" font-weight="700">không</text>
+<rect x="20" y="366" width="940" height="46" fill="#f8fafc"/><text x="34" y="394" font-weight="700" fill="#b91c1c">C</text><text x="58" y="394" font-size="12" fill="#374151">giữa ④</text><text x="200" y="386">giữa giao dịch: lần cấp điện sau JCRE HOÀN TÁC</text><text x="200" y="404">số dư, bộ đếm, nhật ký → như chưa trả</text><text x="560" y="394">không có biên nhận</text><text x="826" y="394" font-size="12" fill="#15803d" font-weight="700">không</text>
+<rect x="20" y="412" width="940" height="46" fill="#ffffff"/><text x="34" y="440" font-weight="700" fill="#b91c1c">D</text><text x="58" y="440" font-size="12" fill="#374151">sau ④, trước ⑤</text><text x="200" y="432">đã commit: tiền đã trừ, nhật ký có, bộ đếm tăng</text><text x="200" y="450">nhưng chưa ký / chưa gửi biên nhận</text><text x="560" y="432">không có biên nhận; màn Ví phát hiện</text><text x="560" y="450">"Thẻ có 1 giao dịch chưa ghi sổ" (F-08)</text><text x="826" y="440" font-size="12" fill="#b45309" font-weight="700">có, phát hiện được</text>
+<rect x="20" y="458" width="940" height="46" fill="#f8fafc"/><text x="34" y="486" font-weight="700" fill="#b91c1c">E</text><text x="58" y="486" font-size="12" fill="#374151">sau ⑤</text><text x="200" y="486">như D, biên nhận đã gửi</text><text x="560" y="478">kiểm chữ ký + bộ đếm → ghi giao_dich</text><text x="560" y="496">(chưa kịp ghi → ghi lại được)</text><text x="826" y="486" font-size="12" fill="#15803d" font-weight="700">không</text>
+  </g>
+
+  <rect x="20" y="518" width="940" height="66" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="490" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">Nếu BỎ giao dịch ở ④: rút thẻ ngay sau "số dư −= tiền" → tiền đã trừ, bộ đếm chưa tăng, không có nhật ký</text>
+  <text x="490" y="560" text-anchor="middle" font-size="13" fill="#7f1d1d">→ không còn bằng chứng nào cho lần trừ tiền đó. Chỉ bộ nhớ BỀN được hoàn tác; mảng tạm và biến cục bộ thì không (TH3).</text>
+  <text x="490" y="578" text-anchor="middle" font-size="12" fill="#475569">Mã: StudentCard.transfer 627–666, appendLog 710, signReceipt 731</text>
+</svg>

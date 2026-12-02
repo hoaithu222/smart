@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="r" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#374151"/></marker>
+  </defs>
+  <rect width="980" height="620" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 9. Chat nhóm mã hóa đầu cuối: khóa công khai để TRAO khóa, AES để mã tin nhắn</text>
+
+  <!-- Cô -->
+  <rect x="20" y="60" width="230" height="120" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="135" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#7c2d12">CÔ (người tạo nhóm)</text>
+  <text x="135" y="108" text-anchor="middle" font-size="12">① sinh khóa nhóm AES-128 K</text>
+  <text x="135" y="126" text-anchor="middle" font-size="11" font-family="Consolas, monospace">00A8E513BC52A63A…</text>
+  <text x="135" y="148" text-anchor="middle" font-size="12">② bọc K bằng khóa CÔNG KHAI</text>
+  <text x="135" y="166" text-anchor="middle" font-size="12">của TỪNG bạn (RSA-OAEP)</text>
+
+  <!-- server -->
+  <rect x="330" y="60" width="300" height="300" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="480" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">MÁY CHỦ CHAT (chỉ chuyển tiếp)</text>
+  <g font-size="12">
+    <rect x="350" y="100" width="260" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="480" y="121" text-anchor="middle">gói cho Ngọc: RSA(pk_Ngọc, K) 256 B</text>
+    <rect x="350" y="140" width="260" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="480" y="161" text-anchor="middle">gói cho Thảo: RSA(pk_Thảo, K) 256 B</text>
+    <rect x="350" y="180" width="260" height="32" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="480" y="201" text-anchor="middle">gói cho Thu: RSA(pk_Thu, K) 256 B</text>
+    <rect x="350" y="230" width="260" height="46" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="480" y="250" text-anchor="middle">tin nhắn: AES-GCM(K, "Chieu nay…")</text>
+    <text x="480" y="268" text-anchor="middle" font-size="11">36 byte, có thẻ xác thực chống sửa</text>
+    <text x="480" y="300" text-anchor="middle" font-size="12" fill="#334155">máy chủ thấy: khóa công khai, các gói,</text>
+    <text x="480" y="318" text-anchor="middle" font-size="12" fill="#334155">bản mã — KHÔNG có khóa bí mật nào</text>
+    <text x="480" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">→ không mở được K, không đọc được tin</text>
+  </g>
+
+  <!-- members -->
+  <g font-size="12">
+    <rect x="710" y="60" width="250" height="80" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <text x="835" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">NGỌC</text>
+    <text x="835" y="104" text-anchor="middle">③ mở gói của mình bằng khóa BÍ MẬT</text>
+    <text x="835" y="124" text-anchor="middle">→ ra đúng K ✔</text>
+    <rect x="710" y="150" width="250" height="80" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <text x="835" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">THẢO</text>
+    <text x="835" y="194" text-anchor="middle">mở gói của mình → K ✔</text>
+    <text x="835" y="214" text-anchor="middle" fill="#b91c1c">mở gói của Ngọc → KHÔNG được ✘</text>
+    <rect x="710" y="240" width="250" height="80" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <text x="835" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">THU</text>
+    <text x="835" y="284" text-anchor="middle">mở gói → K ✔</text>
+    <text x="835" y="304" text-anchor="middle">④ giải tin: "Chieu nay hop luc 3h"</text>
+  </g>
+  <line x1="250" y1="120" x2="328" y2="160" stroke="#374151" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="630" y1="116" x2="708" y2="100" stroke="#374151" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="630" y1="156" x2="708" y2="190" stroke="#374151" stroke-width="2" marker-end="url(#r)"/>
+  <line x1="630" y1="196" x2="708" y2="280" stroke="#374151" stroke-width="2" marker-end="url(#r)"/>
+
+  <!-- MITM -->
+  <rect x="20" y="390" width="940" height="140" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+  <text x="34" y="414" font-size="15" font-weight="700" fill="#7f1d1d">Kẻ đứng giữa CHỦ ĐỘNG: tráo khóa công khai của Ngọc bằng khóa của hắn (lúc trao khóa công khai)</text>
+  <g font-size="13" fill="#7f1d1d">
+    <text x="34" y="440">Cô tưởng là pk_Ngọc nên bọc K bằng pk_KẺ_GIAN → kẻ gian mở được K (đã chạy: true) → đọc được mọi tin nhắn.</text>
+    <text x="34" y="464">Chống: so "vân tay" (băm) khóa công khai qua kênh khác — Signal: safety number, WhatsApp: security code; HTTPS: chứng thư số.</text>
+    <text x="34" y="488" font-family="Consolas, monospace" font-size="12">vân tay khóa thật của Ngọc 63C941F3713942B7…   ≠   vân tay khóa kẻ gian 67BF9EA01B6AFF8D…</text>
+    <text x="34" y="514">Nghe trộm THỤ ĐỘNG thì vô ích; tấn công phải CHỦ ĐỘNG và chỉ thành công khi không ai kiểm khóa công khai.</text>
+  </g>
+
+  <rect x="20" y="542" width="940" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="490" y="564" text-anchor="middle" font-size="13" fill="#1f2937">Thêm: xóa một người khỏi nhóm → phải sinh khóa nhóm MỚI. Bọc bằng RSA không có bí mật chuyển tiếp (lộ khóa bí mật sau này → mở được gói cũ);</text>
+  <text x="490" y="584" text-anchor="middle" font-size="13" fill="#1f2937">Diffie–Hellman tạm thời (TLS 1.3, Signal) thì có. Đề tài không cần trao khóa (dữ liệu ở trên thẻ, một máy).</text>
+  <text x="490" y="600" text-anchor="middle" font-size="11" fill="#475569">Số liệu và khóa trong hình: chạy thật bằng Java 21 ngày 02/12/2026 (RSA-2048 OAEP, AES-GCM, X25519).</text>
+</svg>

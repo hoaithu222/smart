@@ -14,7 +14,7 @@
 | Dùng cho | **Dữ liệu** | **Trao khóa**, chữ ký, xác thực |
 | Khó khăn | Hai bên phải **có chung khóa** trước | Chậm, mã được ít byte mỗi lần |
 
-Hai loại bù cho nhau, nên mọi hệ thống thật (HTTPS, Zalo/Signal, thẻ ngân hàng) đều làm **mã lai**: dùng khóa công khai để **chuyển/thỏa thuận một khóa AES**, rồi dùng AES để mã dữ liệu. Trên thẻ còn chậm hơn PC nhiều (CPU 8 bit, có bộ đồng xử lý mật mã, bài 1 slide 19–20).
+Hai loại bù cho nhau, nên mọi hệ thống thật (HTTPS, Signal/WhatsApp, thẻ ngân hàng) đều làm **mã lai**: dùng khóa công khai để **chuyển/thỏa thuận một khóa AES**, rồi dùng AES để mã dữ liệu. Trên thẻ còn chậm hơn PC nhiều (CPU 8 bit, có bộ đồng xử lý mật mã, bài 1 slide 19–20).
 
 ## 2. AES làm gì với một khối
 
@@ -197,7 +197,7 @@ Vân tay khóa thật của Ngọc : 63C941F3713942B7...
 Vân tay khóa kẻ gian       : 67BF9EA01B6AFF8D...     ← khác: so vân tay qua kênh khác là phát hiện
 ```
 
-Cách chống: **xác thực khóa công khai**: chứng thư số (HTTPS), so "mã an toàn / vân tay" khi gặp trực tiếp (Signal, Zalo, Messenger), hoặc khóa công khai được ký bởi bên tin cậy. Đây cũng là lý do đề tài lấy khóa công khai của thẻ **lúc phát hành, tại chỗ** và tin CSDL chứ không tin thẻ tự đưa ([dang-ky-xac-thuc.md](dang-ky-xac-thuc.md)).
+Cách chống: **xác thực khóa công khai**: chứng thư số (HTTPS), so "mã an toàn / vân tay" khi gặp trực tiếp (Signal gọi là *safety number*, WhatsApp gọi là *security code*), hoặc khóa công khai được ký bởi bên tin cậy. Đây cũng là lý do đề tài lấy khóa công khai của thẻ **lúc phát hành, tại chỗ** và tin CSDL chứ không tin thẻ tự đưa ([dang-ky-xac-thuc.md](dang-ky-xac-thuc.md)).
 
 ### 6.5 Thêm cho chat nhóm **[Thêm]**
 

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#374151"/></marker>
+    <marker id="mr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="940" height="560" fill="#ffffff"/>
+  <text x="470" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 3. Máy trạng thái của thẻ và của PIN</text>
+
+  <!-- chưa có -->
+  <rect x="20" y="95" width="130" height="60" rx="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="85" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">(chưa có</text>
+  <text x="85" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">applet)</text>
+
+  <!-- BLANK -->
+  <rect x="215" y="90" width="150" height="70" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="290" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f">BLANK</text>
+  <text x="290" y="142" text-anchor="middle" font-size="12" fill="#78350f">state = 00 (thẻ trắng)</text>
+
+  <!-- ACTIVE big -->
+  <rect x="440" y="60" width="300" height="330" rx="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text x="590" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">ACTIVE (state = 01)</text>
+  <text x="590" y="108" text-anchor="middle" font-size="12" fill="#065f46">bên trong, PIN có trạng thái riêng:</text>
+
+  <rect x="470" y="122" width="240" height="52" rx="10" fill="#ffffff" stroke="#6b7280"/>
+  <text x="590" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#374151">Chưa xác thực</text>
+  <text x="590" y="163" text-anchor="middle" font-size="12" fill="#6b7280">đọc/ghi thông tin → 69 82</text>
+
+  <rect x="470" y="214" width="240" height="52" rx="10" fill="#d1fae5" stroke="#047857"/>
+  <text x="590" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Đã xác thực, DEK mở</text>
+  <text x="590" y="255" text-anchor="middle" font-size="12" fill="#065f46">cờ OwnerPIN + khóa DEK trong RAM</text>
+
+  <rect x="470" y="306" width="240" height="52" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="590" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">PIN bị khóa</text>
+  <text x="590" y="347" text-anchor="middle" font-size="12" fill="#7f1d1d">mọi VERIFY_PIN → 69 83</text>
+
+  <!-- arrows inside -->
+  <line x1="560" y1="174" x2="560" y2="212" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="552" y="198" text-anchor="end" font-size="11" fill="#374151">VERIFY_PIN đúng</text>
+  <line x1="620" y1="212" x2="620" y2="176" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="628" y="198" font-size="11" fill="#374151">bỏ chọn / rút thẻ</text>
+  <path d="M 470 148 C 410 200, 410 300, 468 330" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <text x="404" y="222" text-anchor="end" font-size="11" fill="#b91c1c">sai PIN lần 3</text>
+  <text x="404" y="237" text-anchor="end" font-size="11" fill="#b91c1c">(63 C2 → 63 C1 → 69 83)</text>
+  <path d="M 712 330 C 780 300, 780 180, 712 152" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#m)"/>
+  <text x="784" y="236" font-size="11" fill="#047857">UNBLOCK_PIN</text>
+  <text x="784" y="251" font-size="11" fill="#047857">(PUK đúng, PIN mới,</text>
+  <text x="784" y="266" font-size="11" fill="#047857">dữ liệu còn nguyên)</text>
+
+  <!-- LOCKED -->
+  <rect x="440" y="440" width="300" height="80" rx="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <text x="590" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#7f1d1d">LOCKED (state = 02)</text>
+  <text x="590" y="494" text-anchor="middle" font-size="12" fill="#7f1d1d">SELECT trả 64 00; chỉ còn GET_STATUS,</text>
+  <text x="590" y="510" text-anchor="middle" font-size="12" fill="#7f1d1d">VERIFY_ADMIN, UNBLOCK_ADMIN, SET_LOCK</text>
+
+  <!-- main transitions -->
+  <line x1="150" y1="125" x2="213" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="182" y="62" text-anchor="middle" font-size="12" fill="#374151">cài applet</text>
+  <text x="182" y="78" text-anchor="middle" font-size="11" fill="#374151">(tham số = PIN QT)</text>
+  <line x1="365" y1="125" x2="438" y2="125" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="402" y="200" text-anchor="middle" font-size="12" fill="#374151"/>
+  <text x="300" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#374151">INIT_CARD (cần PIN QT)</text>
+  <text x="300" y="204" text-anchor="middle" font-size="11" fill="#374151">ghi state = ACTIVE SAU CÙNG</text>
+  <line x1="560" y1="390" x2="560" y2="438" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <text x="552" y="410" text-anchor="end" font-size="11" fill="#b91c1c">SET_LOCK 01 (QT)</text>
+  <text x="552" y="425" text-anchor="end" font-size="11" fill="#b91c1c">hoặc PUK sai lần 5</text>
+  <line x1="640" y1="438" x2="640" y2="392" stroke="#047857" stroke-width="2" marker-end="url(#m)"/>
+  <text x="648" y="418" font-size="11" fill="#047857">SET_LOCK 00 (QT)</text>
+
+  <!-- notes -->
+  <rect x="20" y="262" width="380" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="288" font-size="14" font-weight="700" fill="#1f2937">Giới hạn số lần sai</text>
+  <text x="34" y="312" font-size="13" fill="#1f2937">• PIN sinh viên: 3 lần → PIN khóa</text>
+  <text x="34" y="334" font-size="13" fill="#1f2937">• PUK: 5 lần → thẻ LOCKED</text>
+  <text x="34" y="356" font-size="13" fill="#1f2937">• PIN quản trị: 5 lần → mở bằng PUK QT</text>
+  <text x="34" y="378" font-size="13" fill="#1f2937">• PUK quản trị: không đếm, dài ≥ 12 ký tự</text>
+  <text x="34" y="412" font-size="14" font-weight="700" fill="#1f2937">Vì sao bộ đếm phải BỀN và giảm TRƯỚC?</text>
+  <text x="34" y="436" font-size="13" fill="#1f2937">Nếu để RAM hoặc giảm sau khi so: kẻ gian</text>
+  <text x="34" y="456" font-size="13" fill="#1f2937">rút thẻ ngay khi biết sai → không bị đếm</text>
+  <text x="34" y="476" font-size="13" fill="#1f2937">→ thử PIN vô hạn. OwnerPIN làm sẵn việc này,</text>
+  <text x="34" y="496" font-size="13" fill="#1f2937">và bộ đếm không bị giao dịch hoàn tác.</text>
+  <text x="34" y="520" font-size="12" fill="#475569">Mã: StudentCard.java dòng 60–62, 765–781</text>
+</svg>

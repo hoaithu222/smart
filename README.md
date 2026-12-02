@@ -18,6 +18,7 @@
 | [code/](code/) | **Mã hoàn chỉnh**: applet `StudentCard.java` (JCIDE) + phần mềm Swing/FlatLaf 10 màn hình + SQL Server; `run-test.cmd` 49 kịch bản + 8 kiểm tra giao diện | Khi code / chạy demo |
 | [images/giao-dien/](images/giao-dien/) | 14 ảnh màn hình phần mềm (chụp tự động trên thẻ giả lập) | Đưa vào báo cáo |
 | [thuc-hanh/](thuc-hanh/README.md) | **Mã các bài thực hành TH1 → TH6, APDU mở rộng, Kết nối** + chạy thử trên thẻ giả lập, tạo file CAP; [hỏi đáp bài 4](thuc-hanh/TH4-cau-hoi-install.md) | Mỗi buổi thực hành |
+| [kien-thuc/](kien-thuc/README.md) | **Kiến thức nền + 10 hình minh họa** (02/12): chip, Java Card, mật mã, luồng toàn hệ thống, ứng dụng thực tế (EMV, SIM, căn cước, token chữ ký số, FIDO2…), sự cố có thật, mô hình đe dọa, mỗi ý nhiều góc nhìn, thuật ngữ | Học hiểu gốc, ôn vấn đáp |
 | [bao-cao/](bao-cao/README.md) | **Theo từng đợt báo cáo** (02/12): Lần 1/2/3 cần chuẩn bị, cấu hình, kịch bản trình bày + demo, câu hỏi; luồng chi tiết; biên bản kiểm tra; [TH1 → TH6 áp vào đề tài](bao-cao/thuc-hanh/README.md) | Trước mỗi buổi báo cáo |
 
 ### Lộ trình theo bài thực hành (thư mục `th/`)
