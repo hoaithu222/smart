@@ -1,6 +1,6 @@
 ﻿# Ghep cac khung hinh (thu muc khung\, thoi-gian.txt) thanh MP4 bang Windows.Media.Editing.
 # Thoi luong moi khung = khoang cach toi khung sau, bi chan tren: 3500 ms (khung thuong), 8000 ms (khung giu lau, chu thich bat dau bang *).
-param([string]$ThuMucRa, [string]$Ten, [int]$TranThuong = 3500, [int]$TranLau = 8000)
+param([string]$ThuMucRa, [string]$Ten, [int]$TranThuong = 3500, [int]$TranLau = 8000, [int]$Bitrate = 550000, [switch]$KhongTieng, [int]$Fps = 0)
 $ErrorActionPreference = 'Stop'
 $goc = $PSScriptRoot
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -32,7 +32,10 @@ $ra = Wait-Op ($thu.CreateFileAsync($Ten, [Windows.Storage.CreationCollisionOpti
 $hs = [Windows.Media.MediaProperties.MediaEncodingProfile]::CreateMp4([Windows.Media.MediaProperties.VideoEncodingQuality]::HD1080p)
 $hs.Video.Width = 1440
 $hs.Video.Height = 1032
-$hs.Video.Bitrate = 550000
+$hs.Video.Bitrate = $Bitrate
+# video chu thich khong co tieng: bo ranh am thanh (AAC im lang chiem ~190 kbps)
+if ($KhongTieng) { $hs.Audio = $null }
+if ($Fps) { $hs.Video.FrameRate.Numerator = $Fps; $hs.Video.FrameRate.Denominator = 1 }
 $viec = $ghep.RenderToFileAsync($ra, [Windows.Media.Editing.MediaTrimmingPreference]::Precise, $hs)
 $t = $mProg.MakeGenericMethod([Windows.Media.Transcoding.TranscodeFailureReason], [double]).Invoke($null, @($viec))
 $null = $t.Wait(-1)

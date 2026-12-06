@@ -42,6 +42,12 @@ public class CardRepository {
         public int soDu;          // số dư theo biên nhận gần nhất (nghìn đồng), -1 nếu chưa có
     }
 
+    /** Một dòng bảng the (một lần phát hành). Không có PIN/PUK: CSDL không lưu. */
+    public static class CardRow {
+        public int id;
+        public String maSv, trangThai, lyDoKhoa, ngayPhatHanh, modulusHex, exponentHex;
+    }
+
     public static class TxRow {
         public String maSv, hoTen, loai, dichVu;
         public int giaTri, soDuSau, boDem;
@@ -163,6 +169,26 @@ public class CardRepository {
             ps.setBytes(i, photo);
             ps.executeUpdate();
         }
+    }
+
+    /** Đã có hồ sơ mã này chưa (không phân biệt hoa thường: SQL Server coi "ct01" và "CT01" là một). */
+    public boolean studentExists(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM sinh_vien WHERE UPPER(ma_sv) = UPPER(?)")) {
+            ps.setString(1, maSv);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1) > 0;
+            }
+        }
+    }
+
+    /** Thêm sinh viên MỚI (chưa cấp thẻ). Trả false, không ghi gì, nếu mã đã có: không bao giờ đè hồ sơ cũ. */
+    public boolean insertStudent(Map<Integer, String> f, byte[] photo) throws SQLException {
+        if (studentExists(f.get(ProfileTlv.MA_SV))) {
+            return false;
+        }
+        upsertStudent(f, photo);
+        return true;
     }
 
     public void updateContact(String maSv, String queQuan, String sdt, String email) throws SQLException {
@@ -307,6 +333,42 @@ public class CardRepository {
                 return rs.next() ? rs.getString(1) : null;
             }
         }
+    }
+
+    /** Mọi lần phát hành của một sinh viên, mới nhất trước. */
+    public List<CardRow> cardsOf(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(CARD_COLUMNS + " WHERE ma_sv = ? ORDER BY id DESC")) {
+            ps.setString(1, maSv);
+            return readCards(ps);
+        }
+    }
+
+    /** Mọi dòng thẻ của toàn trường, mới nhất trước (dùng khi xuất file). */
+    public List<CardRow> allCards() throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(CARD_COLUMNS + " ORDER BY id DESC")) {
+            return readCards(ps);
+        }
+    }
+
+    private static final String CARD_COLUMNS =
+            "SELECT id, ma_sv, trang_thai, ly_do_khoa, ngay_phat_hanh, rsa_modulus, rsa_exponent FROM the";
+
+    private static List<CardRow> readCards(PreparedStatement ps) throws SQLException {
+        List<CardRow> out = new ArrayList<CardRow>();
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                CardRow c = new CardRow();
+                c.id = rs.getInt(1);
+                c.maSv = rs.getString(2);
+                c.trangThai = rs.getString(3);
+                c.lyDoKhoa = rs.getString(4);
+                c.ngayPhatHanh = rs.getString(5);
+                c.modulusHex = rs.getString(6);
+                c.exponentHex = rs.getString(7);
+                out.add(c);
+            }
+        }
+        return out;
     }
 
     /** Khóa (báo mất) / mở khóa trong CSDL - không cần có thẻ. */

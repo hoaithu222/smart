@@ -32,6 +32,7 @@ public class SimCardChannel implements ApduChannel {
 
     private final JavaxSmartCardInterface sim = new JavaxSmartCardInterface();
     private final AID aid;
+    private final byte[] installParams;
     private boolean inserted;
 
     public SimCardChannel(byte[] appletAid, String adminPin) {
@@ -59,8 +60,20 @@ public class SimCardChannel implements ApduChannel {
         params[p++] = 0;
         params[p++] = (byte) pin.length;
         System.arraycopy(pin, 0, params, p, pin.length);
-        sim.installApplet(aid, StudentCard.class, params, (short) 0, (byte) params.length);
+        installParams = params;
+        install();
+    }
+
+    private void install() {
+        sim.installApplet(aid, StudentCard.class, installParams, (short) 0, (byte) installParams.length);
         sim.installApplet(OTHER_AID, OtherApplet.class);
+    }
+
+    /** Lấy một thẻ trắng khác (xóa thẻ giả lập cũ, cài lại applet) - tương đương Stop rồi Run lại trong JCIDE. */
+    public void replaceWithBlankCard() {
+        inserted = false;
+        sim.resetRuntime();
+        install();
     }
 
     /** "Cắm thẻ": chọn applet thẻ sinh viên. Trả SW của lệnh SELECT (9000 / 6400). */

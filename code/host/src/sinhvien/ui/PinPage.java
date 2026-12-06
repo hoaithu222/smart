@@ -91,7 +91,7 @@ public class PinPage extends Page {
 
     public void onCardChanged() {
         CardClient.CardStatus st = ctx.session.status();
-        if (!ctx.session.isConnected() || st == null || st.state == 0) {
+        if (!ctx.session.isConnected() || st == null || st.state == 0 || st.pinTries < 0) {
             pinText.setText("—");
             pukText.setText("—");
             pinDots.set(-1);

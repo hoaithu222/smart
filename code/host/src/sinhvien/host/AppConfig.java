@@ -131,6 +131,14 @@ public final class AppConfig {
         return Integer.decode(get("app.checkin.room", "0x0203"));
     }
 
+    /**
+     * Thông tin liên hệ quản trị hiện thêm trong hộp thoại "thẻ bị khóa", ví dụ "Phòng A1-101, giờ hành chính".
+     * Trống = chỉ hiện câu "Liên hệ phòng Đào tạo / quản trị viên".
+     */
+    public String adminContact() {
+        return get("app.contact", "");
+    }
+
     // ---- Giao diện ----
     /** "light", "dark" hoặc "system" (không dùng FlatLaf). */
     public String uiTheme() {

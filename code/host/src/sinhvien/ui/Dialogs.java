@@ -28,6 +28,12 @@ public final class Dialogs {
                 JOptionPane.WARNING_MESSAGE) == JOptionPane.OK_OPTION;
     }
 
+    /** Chọn một trong vài phương án; trả chỉ số, -1 nếu đóng hộp thoại. Phương án cuối là mặc định (thường là Hủy). */
+    public static int choose(Component owner, String title, Object msg, String... options) {
+        return JOptionPane.showOptionDialog(owner, msg, title, JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE, null, options, options[options.length - 1]);
+    }
+
     public static String input(Component owner, String title, String msg) {
         return JOptionPane.showInputDialog(owner, msg, title, JOptionPane.QUESTION_MESSAGE);
     }

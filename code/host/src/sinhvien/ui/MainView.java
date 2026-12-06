@@ -49,6 +49,9 @@ public class MainView extends JPanel {
     private final JScrollPane logPane;
     private Page current;
     private Runnable onLogout;
+    private final CardNotice.Banner banner = new CardNotice.Banner(this::showCardNotice);
+    private String announced = "";   // lần cắm + tình trạng đã tự bật hộp thoại
+    private javax.swing.Timer popupTimer;
 
     public MainView(Page.Ctx ctx) {
         super(new BorderLayout());
@@ -77,7 +80,10 @@ public class MainView extends JPanel {
         ctx.session.log().addListener(line -> SwingUtilities.invokeLater(() -> appendLog(line)));
 
         JPanel center = new Ui.PageBg(new BorderLayout());
-        center.add(buildHeader(), BorderLayout.NORTH);
+        JPanel top = Ui.transparent(new BorderLayout());
+        top.add(buildHeader(), BorderLayout.NORTH);
+        top.add(banner, BorderLayout.SOUTH);   // thẻ khóa / không hợp lệ: thấy ở mọi màn hình
+        center.add(top, BorderLayout.NORTH);
         center.add(content, BorderLayout.CENTER);
         center.add(logPane, BorderLayout.SOUTH);
 
@@ -114,6 +120,7 @@ public class MainView extends JPanel {
         if ("ADMIN".equals(role)) {
             l.add(new DashboardPage(ctx));
             l.add(new IssueCardPage(ctx));
+            l.add(new BatchIssuePage(ctx));
             l.add(new StudentsPage(ctx));
             l.add(new MyInfoPage(ctx));
             l.add(new PinPage(ctx));
@@ -136,6 +143,77 @@ public class MainView extends JPanel {
             l.add(new SecurityPage(ctx));
         }
         return l;
+    }
+
+    /** Màn hình thuộc lớp cls, null nếu vai trò hiện tại không có. */
+    <T extends Page> T find(Class<T> cls) {
+        for (Page p : pages) {
+            if (cls.isInstance(p)) {
+                return cls.cast(p);
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------ cảnh báo thẻ
+
+    /** Mở lại hộp thoại chi tiết (nút trên dải đỏ hoặc bấm vào chip). */
+    void showCardNotice() {
+        sinhvien.host.CardCheck.Result r = ctx.session.notice();
+        if (r == null) {
+            return;
+        }
+        final StudentsPage students = find(StudentsPage.class);
+        CardNotice.showDialog(this, r, ctx.role(), ctx.cfg.adminContact(),
+                students == null ? null : () -> open(students));
+    }
+
+    private void updateNotice() {
+        sinhvien.host.CardCheck.Result r = ctx.session.notice();
+        banner.show(r);
+        chip.setCursor(r == null ? null : Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        chip.setToolTipText(r == null ? null : "Bấm để xem chi tiết");
+        revalidate();
+        if (r == null || !isShowing() || !claimPopup()) {
+            return;     // khung đã đóng (sau đăng xuất) hoặc đã báo rồi
+        }
+        if (popupTimer != null) {
+            popupTimer.stop();
+        }
+        popupTimer = new javax.swing.Timer(350, null);
+        popupTimer.addActionListener(e -> {
+            if (modalDialogOpen()) {
+                return;     // đợi hộp thoại khác (lỗi PIN, "Xong"…) đóng rồi mới hiện, không chồng lên nhau
+            }
+            popupTimer.stop();
+            if (isShowing()) {
+                showCardNotice();
+            }
+        });
+        popupTimer.start();
+    }
+
+    /** true đúng MỘT lần cho mỗi lần cắm thẻ + mỗi tình trạng cần cảnh báo: làm mới nhiều lần không bật lại. */
+    boolean claimPopup() {
+        sinhvien.host.CardCheck.Result r = ctx.session.notice();
+        if (r == null) {
+            return false;
+        }
+        String key = ctx.session.connectionSeq() + ":" + r.state;
+        if (key.equals(announced)) {
+            return false;
+        }
+        announced = key;
+        return true;
+    }
+
+    private static boolean modalDialogOpen() {
+        for (java.awt.Window w : java.awt.Window.getWindows()) {
+            if (w instanceof java.awt.Dialog && w.isShowing() && ((java.awt.Dialog) w).isModal()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void open(Page p) {
@@ -166,6 +244,7 @@ public class MainView extends JPanel {
         for (Page p : pages) {
             p.onCardChanged();
         }
+        updateNotice();
     }
 
     private void appendLog(String line) {
@@ -238,6 +317,11 @@ public class MainView extends JPanel {
                         current.onShow();
                     }
                 });
+            }
+        });
+        chip.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                showCardNotice();
             }
         });
         JLabel mode = Ui.muted(ctx.session.modeLabel());

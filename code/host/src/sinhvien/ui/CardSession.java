@@ -6,6 +6,7 @@ import java.beans.PropertyChangeSupport;
 import java.security.PublicKey;
 import sinhvien.host.ApduChannel;
 import sinhvien.host.AppConfig;
+import sinhvien.host.CardCheck;
 import sinhvien.host.CardClient;
 import sinhvien.host.CardRepository;
 import sinhvien.host.LoggingChannel;
@@ -21,6 +22,8 @@ import sinhvien.host.SimCardChannel;
 public class CardSession {
 
     public static final String PROP = "card";
+    /** Câu hướng dẫn dùng chung khi thẻ bị khóa / không hợp lệ. */
+    public static final String CONTACT_ADMIN = "Liên hệ phòng Đào tạo / quản trị viên.";
 
     private final AppConfig cfg;
     private final CardRepository repo;
@@ -35,6 +38,9 @@ public class CardSession {
     private boolean pinVerified;
     private CardClient.CardStatus status;
     private String dbStatus;
+    private CardCheck.Result condition;
+    private boolean lockedOnSelect;   // lệnh SELECT lúc cắm trả 6400
+    private int connectionSeq;        // tăng mỗi lần cắm thẻ (để hộp thoại cảnh báo chỉ tự bật một lần)
 
     public CardSession(AppConfig cfg, CardRepository repo) {
         this.cfg = cfg;
@@ -89,8 +95,23 @@ public class CardSession {
             }
         }
         connected = true;
+        connectionSeq++;
+        lockedOnSelect = sw == 0x6400;
         pinVerified = false;
+        genuine = false;
+        status = null;
+        dbStatus = null;
+        condition = null;
         refresh();
+    }
+
+    /** Chế độ giả lập: bỏ thẻ hiện tại, lấy một thẻ trắng khác (chưa cắm). */
+    public synchronized void newBlankSimCard() {
+        if (sim == null) {
+            throw new IllegalStateException("Chỉ dùng ở chế độ giả lập jCardSim");
+        }
+        disconnect();
+        sim.replaceWithBlankCard();
     }
 
     public synchronized void disconnect() {
@@ -104,12 +125,15 @@ public class CardSession {
         pinVerified = false;
         status = null;
         dbStatus = null;
+        condition = null;
+        lockedOnSelect = false;
         fire();
     }
 
-    /** Đọc lại trạng thái + xác thực RSA. Gọi sau mọi thao tác làm đổi thẻ. */
+    /** Đọc lại trạng thái + xác thực RSA + phân loại tình trạng. Gọi sau mọi thao tác làm đổi thẻ. */
     public synchronized void refresh() throws Exception {
-        status = client.status();
+        status = readStatus();   // lỗi đọc thẻ thì giữ nguyên cảnh báo đang hiện
+        condition = null;
         genuine = false;
         dbStatus = null;
         if (status.state == 1 && !status.cardId.isEmpty()) {
@@ -120,7 +144,35 @@ public class CardSession {
         if (!status.pinVerified) {
             pinVerified = false;
         }
+        condition = CardCheck.inspect(client, repo, status, genuine);
         fire();
+    }
+
+    /** Thẻ khóa vẫn trả GET_STATUS; phòng khi đầu đọc từ chối cả lệnh này sau SELECT 6400 thì vẫn báo "bị khóa". */
+    private CardClient.CardStatus readStatus() throws Exception {
+        try {
+            return client.status();
+        } catch (CardClient.CardSwException e) {
+            if (!lockedOnSelect) {
+                throw e;
+            }
+            CardClient.CardStatus s = new CardClient.CardStatus();
+            s.state = 2;
+            s.pinTries = -1;
+            s.pukTries = -1;
+            s.cardId = "";
+            return s;
+        }
+    }
+
+    /** Tình trạng cần cảnh báo (thẻ khóa / thu hồi / không hợp lệ / khóa PIN), null nếu không có gì. */
+    public CardCheck.Result notice() {
+        CardCheck.Result c = condition;
+        return connected && c != null && c.state.isProblem() ? c : null;
+    }
+
+    public int connectionSeq() {
+        return connectionSeq;
     }
 
     /** Làm mới nhưng nuốt lỗi (dùng sau thao tác đã báo lỗi riêng). */
@@ -173,14 +225,22 @@ public class CardSession {
             throw new Task.UserError("Thẻ trắng – cần phát hành trước (màn \"Phát hành thẻ\").");
         }
         if (status.state == 2) {
-            throw new Task.UserError("Thẻ đã bị khóa. Liên hệ phòng Đào tạo.");
+            throw new Task.UserError("Thẻ đã bị khóa. " + CONTACT_ADMIN);
+        }
+        if (conditionIs(CardCheck.State.REVOKED)) {
+            throw new Task.UserError("Thẻ cũ của " + status.cardId + " đã bị thu hồi (đã cấp thẻ mới). " + CONTACT_ADMIN);
         }
         if ("LOCKED".equals(dbStatus)) {
-            throw new Task.UserError("Thẻ " + status.cardId + " đã bị báo mất / khóa trong CSDL.");
+            throw new Task.UserError("Thẻ " + status.cardId + " đã bị báo mất / khóa trong CSDL. " + CONTACT_ADMIN);
         }
         if (!genuine) {
-            throw new Task.UserError("Không xác thực được thẻ bằng RSA: thẻ giả, hoặc thẻ chưa đăng ký / đã thu hồi trong CSDL.");
+            throw new Task.UserError("Không xác thực được thẻ bằng RSA: thẻ giả, hoặc thẻ chưa đăng ký / đã thu hồi trong CSDL. "
+                    + CONTACT_ADMIN);
         }
+    }
+
+    private boolean conditionIs(CardCheck.State s) {
+        return condition != null && condition.state == s;
     }
 
     // ------------------------------------------------------------ đọc trạng thái
@@ -214,8 +274,14 @@ public class CardSession {
         if (status.state == 2) {
             return status.cardId + " · Thẻ bị khóa";
         }
+        if (conditionIs(CardCheck.State.REVOKED)) {
+            return status.cardId + " · Thẻ cũ đã thu hồi";
+        }
         if ("LOCKED".equals(dbStatus)) {
             return status.cardId + " · Đã báo mất";
+        }
+        if (conditionIs(CardCheck.State.PIN_BLOCKED)) {
+            return status.cardId + " · PIN bị khóa";
         }
         if (!genuine) {
             return status.cardId + " · Không xác thực được";
@@ -227,7 +293,7 @@ public class CardSession {
         if (!connected || status == null) {
             return Theme.muted();
         }
-        if (status.state == 0) {
+        if (status.state == 0 || conditionIs(CardCheck.State.PIN_BLOCKED)) {
             return Theme.WARNING;
         }
         if (status.state == 2 || "LOCKED".equals(dbStatus) || !genuine) {

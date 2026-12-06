@@ -5,3 +5,7 @@ code/test/build/
 code/build/
 code/applet/build/
 bao-cao/build/
+# File xuất từ phần mềm (dữ liệu sinh viên, phiếu PIN/PUK) - không đưa lên git
+danh-sach-sinh-vien-*.csv
+ket-qua-cap-the-*.csv
+phieu-ban-giao-*.csv

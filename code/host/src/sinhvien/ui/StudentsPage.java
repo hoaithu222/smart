@@ -12,8 +12,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import sinhvien.host.CardIssuer;
 import sinhvien.host.CardRepository;
 import sinhvien.host.ProfileTlv;
 
@@ -42,6 +44,8 @@ public class StudentsPage extends Page {
         top.add(find, BorderLayout.EAST);
 
         Ui.widths(table, 90, 190, 60, 160, 110, 100);
+        // chọn nhiều dòng (Ctrl / Shift + bấm) để cấp thẻ hoặc xuất file cho một vài sinh viên
+        table.setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         table.getColumnModel().getColumn(4).setCellRenderer(new StatusRenderer());
         table.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -51,7 +55,27 @@ public class StudentsPage extends Page {
         JPanel listBody = Ui.transparent(new BorderLayout(0, 12));
         listBody.add(top, BorderLayout.NORTH);
         listBody.add(Ui.scroll(table), BorderLayout.CENTER);
-        Ui.RoundPanel list = Ui.card("Sinh viên & thẻ", "Trạng thái thẻ lấy từ bảng the (lần phát hành mới nhất)", listBody);
+        JButton add = Ui.button("Thêm sinh viên…", Ui.Kind.SUCCESS, Icons.of(Icons.Kind.PLUS, 16, Color.WHITE));
+        add.addActionListener(e -> {
+            if (StudentForm.ask(this, this.ctx) != null) {
+                search.setText("");
+                onShow();
+            }
+        });
+        JButton export = Ui.button("Xuất file thông tin (CSV)", Ui.Kind.DEFAULT, Icons.of(Icons.Kind.CHART, 16));
+        export.addActionListener(e -> ExportUi.exportStudents(this, this.ctx, selectedIds()));
+        JButton issueChosen = Ui.button("Cấp thẻ cho người đã chọn", Ui.Kind.PRIMARY, Icons.of(Icons.Kind.CARD, 16, Color.WHITE));
+        issueChosen.addActionListener(e -> toBatch(selectedIds()));
+        JButton issueNew = Ui.button("Cấp cho mọi người chưa có thẻ", Ui.Kind.DEFAULT, Icons.of(Icons.Kind.USERS, 16));
+        issueNew.addActionListener(e -> toBatch(null));
+        JPanel actions = Ui.transparent(new java.awt.GridLayout(2, 2, 8, 8));
+        actions.add(add);
+        actions.add(export);
+        actions.add(issueChosen);
+        actions.add(issueNew);
+        listBody.add(actions, BorderLayout.SOUTH);
+        Ui.RoundPanel list = Ui.card("Sinh viên & thẻ",
+                "Trạng thái thẻ lấy từ lần phát hành mới nhất · Ctrl / Shift + bấm để chọn nhiều người", listBody);
 
         // chi tiết + thao tác
         JButton lostDb = Ui.button("Báo mất (khóa trong CSDL)", Ui.Kind.DANGER, Icons.of(Icons.Kind.LOCK, 16, Color.WHITE));
@@ -108,13 +132,65 @@ public class StudentsPage extends Page {
         });
     }
 
-    private CardRepository.StudentRow selected() {
+    /** Dòng đầu trong các dòng đang chọn (dùng để hiện chi tiết). */
+    private CardRepository.StudentRow first() {
         int v = table.getSelectedRow();
         return v < 0 ? null : rows.get(table.convertRowIndexToModel(v));
     }
 
+    /** Cho thao tác trên đúng một người (báo mất, lịch sử…): đang chọn nhiều thì nhắc, không đoán. */
+    private CardRepository.StudentRow selected() {
+        if (table.getSelectedRowCount() > 1) {
+            Dialogs.error(this, "Thao tác này chỉ làm cho một sinh viên: hãy chọn đúng một dòng.");
+            return null;
+        }
+        return first();
+    }
+
+    private List<String> selectedIds() {
+        List<String> ids = new ArrayList<String>();
+        for (int v : table.getSelectedRows()) {
+            ids.add(rows.get(table.convertRowIndexToModel(v)).maSv);
+        }
+        return ids;
+    }
+
+    /** Sang màn cấp hàng loạt. ids = null: mọi sinh viên chưa có thẻ trong CSDL. */
+    private void toBatch(final List<String> ids) {
+        final MainView main = (MainView) SwingUtilities.getAncestorOfClass(MainView.class, this);
+        final BatchIssuePage batch = main == null ? null : main.find(BatchIssuePage.class);
+        if (batch == null) {
+            return;
+        }
+        if (ids != null && ids.isEmpty()) {
+            Dialogs.error(this, "Chọn ít nhất một sinh viên");
+            return;
+        }
+        Task.run(this, "Đang tải danh sách…", () -> {
+            if (ids != null) {
+                return ids;
+            }
+            List<String> without = new ArrayList<String>();
+            for (CardRepository.StudentRow r : ctx.repo.listStudents("")) {
+                if (!CardIssuer.hasCard(r.trangThaiThe)) {
+                    without.add(r.maSv);
+                }
+            }
+            return without;
+        }, chosen -> {
+            if (chosen.isEmpty()) {
+                Dialogs.info(this, "Không còn ai", "Mọi sinh viên trong danh sách đều đang có thẻ.");
+                return;
+            }
+            if (!batch.preselect(chosen)) {
+                Dialogs.error(this, "Đang có một đợt cấp thẻ chưa xong: làm tiếp hoặc hủy trước đã.");
+            }
+            main.open(batch);
+        });
+    }
+
     private void showDetail() {
-        final CardRepository.StudentRow r = selected();
+        final CardRepository.StudentRow r = first();
         if (r == null) {
             return;
         }

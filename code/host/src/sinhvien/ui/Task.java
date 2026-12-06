@@ -97,6 +97,9 @@ public final class Task {
             if (sw.sw == 0x6982 && session != null) {
                 session.markPinLost();
             }
+            if (sw.sw == 0x6400) {
+                return e.getMessage() + ". " + CardSession.CONTACT_ADMIN;
+            }
             return e.getMessage();
         }
         if (e instanceof UserError) {
