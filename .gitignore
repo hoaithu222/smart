@@ -9,3 +9,6 @@ bao-cao/build/
 danh-sach-sinh-vien-*.csv
 ket-qua-cap-the-*.csv
 phieu-ban-giao-*.csv
+# Video demo mới (06/12/2026): tạm không đưa lên GitHub vì nặng (~110 MB). File vẫn nằm trên máy.
+# Muốn đưa lên lại: xóa dòng dưới rồi git add bao-cao/video/moi
+bao-cao/video/moi/
