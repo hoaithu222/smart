@@ -42,10 +42,31 @@ public class CardRepository {
         public int soDu;          // số dư theo biên nhận gần nhất (nghìn đồng), -1 nếu chưa có
     }
 
-    /** Một dòng bảng the (một lần phát hành). Không có PIN/PUK: CSDL không lưu. */
+    /**
+     * Một dòng bảng the (một lần phát hành). Không có PIN/PUK/DEK/khóa khôi phục: CSDL không lưu bí mật nào của thẻ.
+     * Chỉ có khóa CÔNG KHAI RSA và các thông tin quản lý (số thẻ, nonce của escrow, số vòng KDF, kiểu PIN, ngày kích hoạt…).
+     */
     public static class CardRow {
         public int id;
         public String maSv, trangThai, lyDoKhoa, ngayPhatHanh, modulusHex, exponentHex;
+        /** Số thẻ KMA-yyyyMMdd-NNNNNN; null với thẻ phát hành trước khi có quy tắc. */
+        public String soThe;
+        /** Nonce ngẫu nhiên của escrow (không bí mật): khóa khôi phục = HMAC(khóa trường, số thẻ ‖ nonce). null: thẻ không có escrow. */
+        public String escrowNonce;
+        public int kdfIter;
+        /** DEFAULT / RANDOM / OWN: cách cấp PIN ban đầu. */
+        public String cheDoPin;
+        public String nguoiPhatHanh;
+        /** Thời điểm sinh viên đổi PIN lần đầu (kích hoạt); null: chưa. */
+        public String ngayKichHoat;
+        /** SHA-256 của modulus RSA (hex 64 ký tự): "vân tay" khóa công khai để đối chiếu bằng mắt. */
+        public String vanTayKhoa;
+    }
+
+    /** Thông tin quản lý ghi cùng lần phát hành (bảng the). */
+    public static class IssueMeta {
+        public String soThe, escrowNonce, cheDoPin, nguoiPhatHanh;
+        public int kdfIter;
     }
 
     public static class TxRow {
@@ -70,9 +91,19 @@ public class CardRepository {
     }
 
     private final Connection conn;
+    /** Khóa trường: khác null thì ảnh trong CSDL được mã hóa AES-GCM khi ghi và giải mã khi đọc. */
+    private SchoolKey schoolKey;
 
     public CardRepository(Connection conn) {
         this.conn = conn;
+    }
+
+    public void setSchoolKey(SchoolKey key) {
+        this.schoolKey = key;
+    }
+
+    public SchoolKey schoolKey() {
+        return schoolKey;
     }
 
     public Connection connection() {
@@ -136,15 +167,24 @@ public class CardRepository {
     /** Thêm mới hoặc cập nhật hồ sơ (UPDATE trước, không có dòng nào thì INSERT - chạy được mọi CSDL). */
     public void upsertStudent(Map<Integer, String> f, byte[] photo) throws SQLException {
         String maSv = f.get(ProfileTlv.MA_SV);
+        // Nhóm 1: cột trùng với thông tin trên thẻ (luôn ghi đè theo form)
         String[] cols = {"ho_ten", "ngay_sinh", "gioi_tinh", "que_quan", "lop", "khoa_nganh", "khoa_hoc",
             "han_the", "sdt", "email"};
         int[] tags = {ProfileTlv.HO_TEN, ProfileTlv.NGAY_SINH, ProfileTlv.GIOI_TINH, ProfileTlv.QUE_QUAN,
             ProfileTlv.LOP, ProfileTlv.KHOA_NGANH, ProfileTlv.KHOA_HOC, ProfileTlv.HAN_THE, ProfileTlv.SDT,
             ProfileTlv.EMAIL};
+        // Nhóm 2: cột CHỈ có ở CSDL (không bao giờ xuống thẻ). Form không có thì GIỮ giá trị cũ (COALESCE), để màn
+        // "sửa thông tin trên thẻ" không vô tình xóa số CCCD / địa chỉ thường trú mà thẻ không hề giữ.
+        String[] dbCols = {"so_cccd", "dia_chi_thuong_tru"};
+        int[] dbTags = ProfileTlv.DB_ONLY_TAGS;
         StringBuilder set = new StringBuilder();
         for (String c : cols) {
             set.append(c).append(" = ?, ");
         }
+        for (String c : dbCols) {
+            set.append(c).append(" = COALESCE(?, ").append(c).append("), ");
+        }
+        byte[] stored = schoolKey == null ? photo : schoolKey.encryptPhoto(maSv, photo);
         int updated;
         try (PreparedStatement ps = conn.prepareStatement(
                 "UPDATE sinh_vien SET " + set + "anh = ? WHERE ma_sv = ?")) {
@@ -152,7 +192,10 @@ public class CardRepository {
             for (int t : tags) {
                 ps.setString(i++, f.get(t));
             }
-            ps.setBytes(i++, photo);
+            for (int t : dbTags) {
+                ps.setString(i++, f.get(t));
+            }
+            ps.setBytes(i++, stored);
             ps.setString(i, maSv);
             updated = ps.executeUpdate();
         }
@@ -160,13 +203,16 @@ public class CardRepository {
             return;
         }
         try (PreparedStatement ps = conn.prepareStatement("INSERT INTO sinh_vien (ma_sv, " + String.join(", ", cols)
-                + ", anh) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")) {
+                + ", " + String.join(", ", dbCols) + ", anh) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")) {
             ps.setString(1, maSv);
             int i = 2;
             for (int t : tags) {
                 ps.setString(i++, f.get(t));
             }
-            ps.setBytes(i, photo);
+            for (int t : dbTags) {
+                ps.setString(i++, f.get(t));
+            }
+            ps.setBytes(i, stored);
             ps.executeUpdate();
         }
     }
@@ -202,10 +248,10 @@ public class CardRepository {
         }
     }
 
-    /** Hồ sơ theo TLV tag (ProfileTlv.*), null nếu không có. */
+    /** Hồ sơ theo TLV tag (ProfileTlv.*), gồm cả trường chỉ-ở-CSDL (CCCD, thường trú); null nếu không có. */
     public Map<Integer, String> findStudent(String maSv) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("SELECT ho_ten, ngay_sinh, gioi_tinh, que_quan, lop,"
-                + " khoa_nganh, khoa_hoc, han_the, sdt, email FROM sinh_vien WHERE ma_sv = ?")) {
+                + " khoa_nganh, khoa_hoc, han_the, sdt, email, so_cccd, dia_chi_thuong_tru FROM sinh_vien WHERE ma_sv = ?")) {
             ps.setString(1, maSv);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
@@ -215,7 +261,7 @@ public class CardRepository {
                 m.put(ProfileTlv.MA_SV, maSv);
                 int[] tags = {ProfileTlv.HO_TEN, ProfileTlv.NGAY_SINH, ProfileTlv.GIOI_TINH, ProfileTlv.QUE_QUAN,
                     ProfileTlv.LOP, ProfileTlv.KHOA_NGANH, ProfileTlv.KHOA_HOC, ProfileTlv.HAN_THE, ProfileTlv.SDT,
-                    ProfileTlv.EMAIL};
+                    ProfileTlv.EMAIL, ProfileTlv.CCCD, ProfileTlv.THUONG_TRU};
                 for (int i = 0; i < tags.length; i++) {
                     String v = rs.getString(i + 1);
                     if (v != null) {
@@ -227,7 +273,21 @@ public class CardRepository {
         }
     }
 
+    /** Ảnh gốc của sinh viên (đã giải mã nếu CSDL lưu mã hóa). Lỗi giải mã (sai khóa trường / dữ liệu bị sửa) ném SQLException. */
     public byte[] findPhoto(String maSv) throws SQLException {
+        byte[] raw = findPhotoRaw(maSv);
+        if (raw == null || schoolKey == null) {
+            return raw;
+        }
+        try {
+            return schoolKey.decryptPhoto(maSv, raw);
+        } catch (java.io.IOException e) {
+            throw new SQLException(e.getMessage(), e);
+        }
+    }
+
+    /** Byte ảnh đúng như đang nằm trong CSDL (có thể là bản mã). Dùng để kiểm chứng ảnh đã được mã hóa. */
+    public byte[] findPhotoRaw(String maSv) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("SELECT anh FROM sinh_vien WHERE ma_sv = ?")) {
             ps.setString(1, maSv);
             try (ResultSet rs = ps.executeQuery()) {
@@ -278,8 +338,17 @@ public class CardRepository {
 
     // ------------------------------------------------------------ thẻ
 
-    /** Ghi khóa công khai của thẻ vừa phát hành; thẻ cũ (nếu có) chuyển REVOKED. */
+    /** Ghi khóa công khai của thẻ vừa phát hành; thẻ cũ (nếu có) chuyển REVOKED. Không có thông tin quản lý đi kèm. */
     public void saveIssuedCard(String maSv, byte[] modulus, byte[] exponent) throws SQLException {
+        saveIssuedCard(maSv, modulus, exponent, null);
+    }
+
+    /**
+     * Ghi thẻ vừa phát hành: khóa công khai + số thẻ + nonce escrow + số vòng KDF + kiểu PIN + người phát hành + vân tay khóa.
+     * Thẻ cũ (nếu có) chuyển REVOKED trong CÙNG giao dịch: hoặc đổi hết, hoặc không đổi gì.
+     * Số thẻ trùng (hai máy cấp cùng lúc) vi phạm UNIQUE -> SQLException, giao dịch hoàn tác.
+     */
+    public void saveIssuedCard(String maSv, byte[] modulus, byte[] exponent, IssueMeta meta) throws SQLException {
         boolean oldAuto = conn.getAutoCommit();
         conn.setAutoCommit(false);
         try {
@@ -289,10 +358,21 @@ public class CardRepository {
                 old.executeUpdate();
             }
             try (PreparedStatement ps = conn.prepareStatement(
-                    "INSERT INTO the (ma_sv, rsa_modulus, rsa_exponent, trang_thai) VALUES (?,?,?,'ACTIVE')")) {
+                    "INSERT INTO the (ma_sv, rsa_modulus, rsa_exponent, trang_thai, so_the, escrow_nonce, kdf_iter,"
+                    + " che_do_pin, nguoi_phat_hanh, van_tay_khoa) VALUES (?,?,?,'ACTIVE',?,?,?,?,?,?)")) {
                 ps.setString(1, maSv);
                 ps.setString(2, hexNoSpace(modulus));
                 ps.setString(3, hexNoSpace(exponent));
+                ps.setString(4, meta == null ? null : meta.soThe);
+                ps.setString(5, meta == null ? null : meta.escrowNonce);
+                if (meta == null || meta.kdfIter == 0) {
+                    ps.setNull(6, java.sql.Types.INTEGER);
+                } else {
+                    ps.setInt(6, meta.kdfIter);
+                }
+                ps.setString(7, meta == null ? null : meta.cheDoPin);
+                ps.setString(8, meta == null ? null : meta.nguoiPhatHanh);
+                ps.setString(9, keyFingerprint(modulus));
                 ps.executeUpdate();
             }
             conn.commit();
@@ -335,6 +415,68 @@ public class CardRepository {
         }
     }
 
+    /** SHA-256 của modulus (bỏ byte 00 đầu nếu có), hex thường 64 ký tự: "vân tay" khóa công khai. */
+    public static String keyFingerprint(byte[] modulus) {
+        int skip = 0;
+        while (skip < modulus.length - 1 && modulus[skip] == 0) {
+            skip++;
+        }
+        try {
+            byte[] h = MessageDigest.getInstance("SHA-256").digest(Arrays.copyOfRange(modulus, skip, modulus.length));
+            return hexNoSpace(h).toLowerCase();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /**
+     * Số thẻ kế tiếp trong ngày: KMA-yyyyMMdd-NNNNNN với NNNNNN = số lớn nhất đã cấp trong ngày + 1.
+     * Chỉ ĐỀ XUẤT số; chỗ chặn trùng thật sự là chỉ mục UNIQUE uq_the_so_the khi ghi ({@link #saveIssuedCard}).
+     */
+    public String nextCardNo(String unit, java.time.LocalDate date) throws SQLException {
+        String prefix = CardNumber.dayPrefix(unit, date);
+        try (PreparedStatement ps = conn.prepareStatement("SELECT MAX(so_the) FROM the WHERE so_the LIKE ?")) {
+            ps.setString(1, prefix + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                String max = rs.next() ? rs.getString(1) : null;
+                int seq = 1;
+                if (max != null && CardNumber.isValid(max)) {
+                    seq = CardNumber.seqOf(max) + 1;
+                }
+                return CardNumber.format(unit, date, seq);
+            }
+        }
+    }
+
+    /** Dòng thẻ ACTIVE của sinh viên, null nếu không có. */
+    public CardRow activeCard(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(CARD_COLUMNS + " WHERE ma_sv = ? AND trang_thai = 'ACTIVE'")) {
+            ps.setString(1, maSv);
+            List<CardRow> l = readCards(ps);
+            return l.isEmpty() ? null : l.get(0);
+        }
+    }
+
+    /** Ghi nhận sinh viên đã đổi PIN lần đầu (kích hoạt thẻ). Chỉ ghi lần đầu, các lần sau giữ nguyên. */
+    public void markActivated(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+                "UPDATE the SET ngay_kich_hoat = ? WHERE ma_sv = ? AND trang_thai = 'ACTIVE' AND ngay_kich_hoat IS NULL")) {
+            ps.setString(1, java.time.LocalDateTime.now().format(
+                    java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            ps.setString(2, maSv);
+            ps.executeUpdate();
+        }
+    }
+
+    /** Admin cấp lại PIN: thẻ về trạng thái "chưa kích hoạt" cho tới khi sinh viên đổi PIN tạm. */
+    public void markDeactivated(String maSv) throws SQLException {
+        try (PreparedStatement ps = conn.prepareStatement(
+                "UPDATE the SET ngay_kich_hoat = NULL WHERE ma_sv = ? AND trang_thai = 'ACTIVE'")) {
+            ps.setString(1, maSv);
+            ps.executeUpdate();
+        }
+    }
+
     /** Mọi lần phát hành của một sinh viên, mới nhất trước. */
     public List<CardRow> cardsOf(String maSv) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(CARD_COLUMNS + " WHERE ma_sv = ? ORDER BY id DESC")) {
@@ -351,7 +493,8 @@ public class CardRepository {
     }
 
     private static final String CARD_COLUMNS =
-            "SELECT id, ma_sv, trang_thai, ly_do_khoa, ngay_phat_hanh, rsa_modulus, rsa_exponent FROM the";
+            "SELECT id, ma_sv, trang_thai, ly_do_khoa, ngay_phat_hanh, rsa_modulus, rsa_exponent, so_the,"
+            + " escrow_nonce, kdf_iter, che_do_pin, nguoi_phat_hanh, ngay_kich_hoat, van_tay_khoa FROM the";
 
     private static List<CardRow> readCards(PreparedStatement ps) throws SQLException {
         List<CardRow> out = new ArrayList<CardRow>();
@@ -365,6 +508,13 @@ public class CardRepository {
                 c.ngayPhatHanh = rs.getString(5);
                 c.modulusHex = rs.getString(6);
                 c.exponentHex = rs.getString(7);
+                c.soThe = rs.getString(8);
+                c.escrowNonce = rs.getString(9);
+                c.kdfIter = rs.getInt(10);
+                c.cheDoPin = rs.getString(11);
+                c.nguoiPhatHanh = rs.getString(12);
+                c.ngayKichHoat = rs.getString(13);
+                c.vanTayKhoa = rs.getString(14);
                 out.add(c);
             }
         }

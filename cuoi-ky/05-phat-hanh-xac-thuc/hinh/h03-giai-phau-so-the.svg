@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="960" height="640" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 3. Giải phẫu số thẻ KMA-20261218-000001 (đơn vị – ngày cấp – số thứ tự)</text>
+<rect x="150" y="62" width="150" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+<text x="225" y="112" font-size="44" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e3a8a">KMA</text>
+<rect x="330" y="62" width="260" height="72" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="460" y="112" font-size="44" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">20261218</text>
+<rect x="620" y="62" width="190" height="72" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="715" y="112" font-size="44" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7c2d12">000001</text>
+<text x="315" y="112" font-size="44" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#334155">-</text>
+<text x="605" y="112" font-size="44" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#334155">-</text>
+<path d="M156,146 L156,154 L294,154 L294,146" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="225" y1="154" x2="170" y2="176" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="20" y="176" width="300" height="124" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" fill-opacity="0.55"/>
+<text x="170" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#1e3a8a">1 · Mã đơn vị cấp thẻ</text>
+<text x="32" y="220" font-size="12" fill="#1f2937">• cấu hình app.card.unit trong app.properties</text>
+<text x="32" y="238" font-size="12" fill="#1f2937">• 2–6 chữ IN HOA hoặc chữ số (A–Z, 0–9)</text>
+<text x="32" y="256" font-size="12" fill="#1f2937">• mặc định "KMA"; trường khác dùng "HVKT"…</text>
+<text x="32" y="274" font-size="12" fill="#1f2937">• regex FORMAT: ([A-Z0-9]{2,6})</text>
+<path d="M336,146 L336,154 L584,154 L584,146" fill="none" stroke="#15803d" stroke-width="2"/>
+<line x1="460" y1="154" x2="480" y2="176" stroke="#15803d" stroke-width="2"/>
+<rect x="330" y="176" width="300" height="124" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2" fill-opacity="0.55"/>
+<text x="480" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#14532d">2 · Ngày cấp thẻ yyyyMMdd</text>
+<text x="342" y="220" font-size="12" fill="#1f2937">• lấy ngày của máy lúc cấp (LocalDate.now())</text>
+<text x="342" y="238" font-size="12" fill="#1f2937">• 18/12/2026 → 20261218</text>
+<text x="342" y="256" font-size="12" fill="#1f2937">• phải là ngày có thật: isValid() parse lại</text>
+<text x="342" y="274" font-size="12" fill="#1f2937">• nên số thẻ "20261318" bị coi là sai</text>
+<path d="M626,146 L626,154 L804,154 L804,146" fill="none" stroke="#c2410c" stroke-width="2"/>
+<line x1="715" y1="154" x2="790" y2="176" stroke="#c2410c" stroke-width="2"/>
+<rect x="640" y="176" width="300" height="124" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2" fill-opacity="0.55"/>
+<text x="790" y="198" font-size="14" text-anchor="middle" font-weight="700" fill="#7c2d12">3 · Số thứ tự TRONG NGÀY</text>
+<text x="652" y="220" font-size="12" fill="#1f2937">• 6 chữ số, từ 000001 đến 999999</text>
+<text x="652" y="238" font-size="12" fill="#1f2937">• = số lớn nhất đã cấp hôm nay + 1</text>
+<text x="652" y="256" font-size="12" fill="#1f2937">• sang ngày mới → bắt đầu lại từ 000001</text>
+<text x="652" y="274" font-size="12" fill="#1f2937">• "000000" không hợp lệ</text>
+<text x="20" y="330" font-size="14" font-weight="700" fill="#1f2937">Máy chọn số kế tiếp thế nào? (CardRepository.nextCardNo → CardNumber.format)</text>
+<rect x="20" y="344" width="212" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<text x="126" y="374.81" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Tìm số lớn nhất hôm nay</text>
+<text x="126" y="391.175" font-size="11.5" text-anchor="middle" fill="#475569">SELECT MAX(so_the) FROM the</text>
+<text x="126" y="407.045" font-size="11.5" text-anchor="middle" fill="#475569">WHERE so_the LIKE 'KMA-20261218-%'</text>
+<circle cx="34" cy="344" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="34" y="348.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<line x1="234" y1="386" x2="250" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="252" y="344" width="212" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<text x="358" y="374.81" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Cộng thêm 1</text>
+<text x="358" y="391.175" font-size="11.5" text-anchor="middle" fill="#475569">tách 6 số cuối, +1</text>
+<text x="358" y="407.045" font-size="11.5" text-anchor="middle" fill="#475569">(chưa có thẻ nào hôm nay → 1)</text>
+<circle cx="266" cy="344" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="266" y="348.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<line x1="466" y1="386" x2="482" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="484" y="344" width="212" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<text x="590" y="374.81" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Ghép lại</text>
+<text x="590" y="391.175" font-size="11.5" text-anchor="middle" fill="#475569">format(đơn vị, ngày, số)</text>
+<text x="590" y="407.045" font-size="11.5" text-anchor="middle" fill="#475569">→ KMA-20261218-000002</text>
+<circle cx="498" cy="344" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="498" y="348.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<line x1="698" y1="386" x2="714" y2="386" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="716" y="344" width="212" height="84" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+<text x="822" y="374.81" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Ghi vào bảng the</text>
+<text x="822" y="391.175" font-size="11.5" text-anchor="middle" fill="#475569">INSERT … so_the …</text>
+<text x="822" y="407.045" font-size="11.5" text-anchor="middle" fill="#475569">UNIQUE uq_the_so_the chặn trùng</text>
+<circle cx="730" cy="344" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="730" y="348.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<text x="480" y="448" font-size="12" text-anchor="middle" fill="#7c2d12">Số kế tiếp chỉ được ĐỀ XUẤT; hai máy cấp cùng lúc có thể cùng đề xuất một số, bản ghi đến sau bị UNIQUE từ chối (cấp lại).</text>
+<rect x="20" y="470" width="440" height="112" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="240" y="505.525" font-size="15" text-anchor="middle" font-weight="700" fill="#831843">MÃ SINH VIÊN  CT070254</text>
+<text x="240" y="523.5999999999999" font-size="12.5" text-anchor="middle" fill="#831843">gắn với NGƯỜI, thuộc về sinh viên suốt đời</text>
+<text x="240" y="540.8499999999999" font-size="12.5" text-anchor="middle" fill="#831843">nhập tay, chỉ gồm chữ không dấu + số, 1–16 ký tự</text>
+<text x="240" y="558.0999999999999" font-size="12.5" text-anchor="middle" fill="#831843">cấp thẻ mới: GIỮ NGUYÊN</text>
+<rect x="500" y="470" width="440" height="112" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="720" y="505.525" font-size="15" text-anchor="middle" font-weight="700" fill="#7c2d12">SỐ THẺ  KMA-20261218-000001</text>
+<text x="720" y="523.5999999999999" font-size="12.5" text-anchor="middle" fill="#7c2d12">gắn với TẤM THẺ, máy tự cấp theo quy tắc</text>
+<text x="720" y="540.8499999999999" font-size="12.5" text-anchor="middle" fill="#7c2d12">lưu trên thẻ (GET_STATUS) và the.so_the (UNIQUE)</text>
+<text x="720" y="558.0999999999999" font-size="12.5" text-anchor="middle" fill="#7c2d12">cấp thẻ mới: ĐỔI sang số mới, thẻ cũ → REVOKED</text>
+<text x="480" y="530" font-size="30" text-anchor="middle" font-weight="700" fill="#334155">≠</text>
+<text x="480" y="604" font-size="12.5" text-anchor="middle" fill="#334155">Ví dụ cấp lại cho CT070254: …-000001 (REVOKED)  →  …-000003 (ACTIVE) – số 000002 đã cấp cho người khác ở giữa.</text>
+<text x="480" y="626" font-size="11" text-anchor="middle" fill="#64748b">Mã: CardNumber.java · CardRepository.nextCardNo/saveIssuedCard · AppConfig.cardUnit · schema: the.so_the VARCHAR(24) + uq_the_so_the · StudentCard CARD_NO_MAX = 24</text>
+</svg>

@@ -89,7 +89,7 @@ public class LoginDialog extends JDialog {
         t.setFont(Theme.font(Font.BOLD, 26));
         t.setForeground(Color.WHITE);
         p.add(t, BorderLayout.NORTH);
-        JLabel s = new JLabel("<html>PIN băm SHA-256 · Dữ liệu mã hóa AES-128 · Xác thực thẻ RSA<br>"
+        JLabel s = new JLabel("<html>PIN dẫn xuất PBKDF2 · Dữ liệu mã hóa AES-128 · Xác thực thẻ RSA<br>"
                 + "Nhóm 1 – L02 · Phát triển phần mềm trong thẻ thông minh</html>");
         s.setForeground(Theme.SIDEBAR_TEXT);
         s.setFont(Theme.font(Font.PLAIN, 13));

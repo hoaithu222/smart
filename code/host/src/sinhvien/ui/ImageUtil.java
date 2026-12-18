@@ -31,6 +31,7 @@ public final class ImageUtil {
         for (float q = 0.85f; q >= 0.15f; q -= 0.1f) {
             byte[] b = jpeg(dst, q);
             if (b.length <= cfg.photoMaxBytes()) {
+                sinhvien.host.PhotoCheck.verifyCardJpeg(b, cfg.photoMaxBytes());   // đọc lại được + đủ dấu kết thúc JPEG
                 return b;
             }
         }

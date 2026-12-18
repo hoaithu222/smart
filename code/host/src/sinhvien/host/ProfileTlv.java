@@ -24,6 +24,13 @@ public final class ProfileTlv {
     public static final int QUE_QUAN = 0x11;
     public static final int SDT = 0x12;
     public static final int EMAIL = 0x13;
+    // Trường CHỈ có trong CSDL, không bao giờ ghi lên thẻ (giống căn cước: chip giữ thông tin chung,
+    // hệ thống giữ thêm thông tin quản lý). Dùng chung khóa kiểu Map<Integer,String> với hai nhóm trên.
+    public static final int CCCD = 0x21;
+    public static final int THUONG_TRU = 0x22;
+
+    /** Các tag chỉ nằm ở CSDL. */
+    public static final int[] DB_ONLY_TAGS = {CCCD, THUONG_TRU};
 
     private ProfileTlv() {
     }

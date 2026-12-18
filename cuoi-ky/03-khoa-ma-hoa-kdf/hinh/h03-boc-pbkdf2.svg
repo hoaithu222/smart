@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker>
+    <marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="900" height="760" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 3. Bóc PBKDF2-HMAC-SHA256 từng vòng (đúng như hàm deriveDk)</text>
+
+  <!-- đầu vào -->
+  <rect x="20" y="52" width="250" height="62" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="145" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">P = PIN, dạng ASCII</text>
+  <text x="145" y="96" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#4c1d95">"111111" = 31 31 31 31 31 31</text>
+  <text x="145" y="110" text-anchor="middle" font-size="11" fill="#4c1d95">làm KHÓA của HMAC</text>
+  <rect x="290" y="52" width="590" height="62" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="585" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">S = salt_thẻ (16 B) ‖ vai trò (1 B) ‖ số thứ tự khối INT(1) (4 B) = 21 byte</text>
+  <text x="585" y="96" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#4c1d95">000102030405060708090a0b0c0d0e0f ‖ 4E ('N') ‖ 00000001</text>
+  <text x="585" y="110" text-anchor="middle" font-size="11" fill="#4c1d95">(ví dụ salt = 00..0F; thẻ thật có salt ngẫu nhiên riêng, sinh lúc cài applet)</text>
+
+  <!-- chuỗi U -->
+  <text x="20" y="146" font-size="13" font-weight="700" fill="#1f2937">Mỗi vòng: nối đuôi nhau, vòng sau cần kết quả vòng trước</text>
+  <rect x="20" y="156" width="160" height="58" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="100" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">U1 = HMAC(P, S)</text>
+  <text x="100" y="199" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#334155">f36d4c5a5d68…</text>
+  <line x1="180" y1="185" x2="223" y2="185" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="202" y="177" text-anchor="middle" font-size="10" fill="#475569">HMAC</text>
+  <rect x="225" y="156" width="160" height="58" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="305" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">U2 = HMAC(P, U1)</text>
+  <text x="305" y="199" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#334155">3c65e5ea7fff…</text>
+  <line x1="385" y1="185" x2="428" y2="185" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="407" y="177" text-anchor="middle" font-size="10" fill="#475569">HMAC</text>
+  <rect x="430" y="156" width="160" height="58" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="510" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">U3 = HMAC(P, U2)</text>
+  <text x="510" y="199" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#334155">2aefa0eca04e…</text>
+  <line x1="590" y1="185" x2="630" y2="185" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="668" y="192" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">· · ·</text>
+  <line x1="702" y1="185" x2="708" y2="185" stroke="#374151" stroke-width="2"/>
+  <line x1="702" y1="185" x2="708" y2="185" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="712" y="156" width="168" height="58" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="796" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f2937">U1000 = HMAC(P, U999)</text>
+  <text x="796" y="199" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#334155">6064205fbd03…</text>
+
+  <!-- xuống T -->
+  <line x1="100" y1="214" x2="100" y2="250" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <line x1="305" y1="214" x2="305" y2="250" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <line x1="510" y1="214" x2="510" y2="250" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <line x1="796" y1="214" x2="796" y2="250" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+  <text x="108" y="238" font-size="12" font-weight="700" fill="#b91c1c">⊕</text>
+  <text x="313" y="238" font-size="12" font-weight="700" fill="#b91c1c">⊕</text>
+  <text x="518" y="238" font-size="12" font-weight="700" fill="#b91c1c">⊕</text>
+  <text x="804" y="238" font-size="12" font-weight="700" fill="#b91c1c">⊕</text>
+  <rect x="20" y="252" width="860" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="450" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">T = U1 ⊕ U2 ⊕ U3 ⊕ … ⊕ U1000 (XOR từng byte, giữ trong kdf[KD_T])</text>
+  <text x="450" y="296" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#78350f">T1 = f36d4c5a… → T2 = cf08a9b0… → T3 = e5e7095c… → … → T1000 = 45d4554b…</text>
+  <text x="450" y="314" text-anchor="middle" font-size="11" fill="#78350f">(T2, T3 chính là DK nếu đặt số vòng = 2, = 3; khớp PBKDF2 của JDK từng byte)</text>
+
+  <line x1="450" y1="326" x2="450" y2="352" stroke="#374151" stroke-width="2.5" marker-end="url(#m)"/>
+  <rect x="150" y="354" width="600" height="52" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+  <text x="450" y="376" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">DK = T1000 (32 byte) = 45d4554bda933736fd538a79583bb57e…</text>
+  <text x="450" y="395" text-anchor="middle" font-size="12" fill="#78350f">→ H('P' ‖ DK) cho OwnerPIN   và   H('K' ‖ DK)[0..16] = KEK bọc DEK</text>
+
+  <!-- panel HMAC -->
+  <rect x="20" y="424" width="425" height="262" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="34" y="448" font-size="14" font-weight="700" fill="#1f2937">Bên trong MỘT lần HMAC (hàm hmac)</text>
+  <text x="34" y="470" font-size="12" font-family="Consolas, monospace" fill="#1f2937">HMAC(P,m) = H( (P⊕opad) ‖ H( (P⊕ipad) ‖ m ) )</text>
+  <text x="34" y="494" font-size="13" fill="#1f2937">① ipad = 64 byte 0x36, XOR PIN vào các byte đầu:</text>
+  <text x="34" y="512" font-size="12" font-family="Consolas, monospace" fill="#334155">07 07 07 07 07 07 36 36 36 … (64 byte)</text>
+  <text x="34" y="534" font-size="13" fill="#1f2937">② md.update(ipad); md.doFinal(m) → kết quả giữa 32 B</text>
+  <text x="34" y="554" font-size="13" fill="#1f2937">③ md.update(opad); md.doFinal(kết quả giữa) → U</text>
+  <text x="34" y="578" font-size="12.5" fill="#1f2937">PIN (≤ 16 B) ngắn hơn khối 64 B nên không cần băm khóa trước.</text>
+  <rect x="34" y="590" width="397" height="84" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <text x="46" y="610" font-size="12.5" font-weight="700" fill="#78350f">Chi phí 1 vòng trong applet</text>
+  <text x="46" y="629" font-size="12.5" fill="#1f2937">6 lệnh gọi md.* · 4 lần nén SHA-256 · 32 lượt XOR</text>
+  <text x="46" y="647" font-size="12.5" fill="#1f2937">1000 vòng = 6000 lệnh gọi md.* + 4000 lần nén</text>
+  <text x="46" y="665" font-size="12.5" font-weight="700" fill="#b91c1c">(chưa đo trên thẻ thật, chỉ đo trên jCardSim)</text>
+
+  <!-- panel kdf RAM -->
+  <rect x="465" y="424" width="415" height="262" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="479" y="448" font-size="14" font-weight="700" fill="#1f2937">Vùng làm việc kdf[256] (RAM, CLEAR_ON_RESET)</text>
+  <rect x="479" y="460" width="387" height="26" fill="#fef3c7" stroke="#b45309"/>
+  <text x="487" y="478" font-size="12" font-family="Consolas, monospace" fill="#78350f">0..63</text>
+  <text x="565" y="478" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_IPAD</text>
+  <text x="640" y="478" font-size="12" fill="#78350f">khóa XOR 0x36</text>
+  <rect x="479" y="486" width="387" height="26" fill="#fef3c7" stroke="#b45309"/>
+  <text x="487" y="504" font-size="12" font-family="Consolas, monospace" fill="#78350f">64..127</text>
+  <text x="565" y="504" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_OPAD</text>
+  <text x="640" y="504" font-size="12" fill="#78350f">khóa XOR 0x5C</text>
+  <rect x="479" y="512" width="387" height="26" fill="#fde68a" stroke="#b45309"/>
+  <text x="487" y="530" font-size="12" font-family="Consolas, monospace" fill="#78350f">128..159</text>
+  <text x="565" y="530" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_U</text>
+  <text x="640" y="530" font-size="12" fill="#78350f">U hiện tại (32 B)</text>
+  <rect x="479" y="538" width="387" height="26" fill="#fde68a" stroke="#b45309"/>
+  <text x="487" y="556" font-size="12" font-family="Consolas, monospace" fill="#78350f">160..191</text>
+  <text x="565" y="556" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_T</text>
+  <text x="640" y="556" font-size="12" fill="#78350f">tổng XOR (32 B)</text>
+  <rect x="479" y="564" width="387" height="26" fill="#fef3c7" stroke="#b45309"/>
+  <text x="487" y="582" font-size="12" font-family="Consolas, monospace" fill="#78350f">192..223</text>
+  <text x="565" y="582" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_IN</text>
+  <text x="640" y="582" font-size="12" fill="#78350f">salt‖vai trò‖00000001</text>
+  <rect x="479" y="590" width="387" height="26" fill="#fef3c7" stroke="#b45309"/>
+  <text x="487" y="608" font-size="12" font-family="Consolas, monospace" fill="#78350f">224..255</text>
+  <text x="565" y="608" font-size="12" font-weight="700" font-family="Consolas, monospace" fill="#78350f">KD_MID</text>
+  <text x="640" y="608" font-size="12" fill="#78350f">kết quả HMAC trong</text>
+  <text x="479" y="636" font-size="12.5" fill="#1f2937">Xong deriveDk: DK chép sang tmp[OFF_DK], rồi</text>
+  <text x="479" y="654" font-size="12.5" fill="#1f2937">arrayFillNonAtomic(kdf, 0, 256, 0): xóa sạch.</text>
+  <text x="479" y="674" font-size="12.5" fill="#1f2937">Người gọi PHẢI gọi wipeDk() để xóa DK trong tmp.</text>
+
+  <!-- kết luận -->
+  <rect x="20" y="700" width="860" height="46" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="450" y="720" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">Kẻ dò PIN phải làm đủ 1000 vòng cho MỖI PIN đoán, và không tính song song theo vòng được</text>
+  <text x="450" y="738" text-anchor="middle" font-size="12.5" fill="#7f1d1d">(U(i) cần U(i−1)). Đó là lý do "làm chậm kẻ dò" mà SHA-256 một lần không có.</text>
+</svg>

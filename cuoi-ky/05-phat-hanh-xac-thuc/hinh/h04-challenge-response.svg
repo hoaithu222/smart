@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="800" viewBox="0 0 960 800" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mc2410c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker></defs>
+<rect width="960" height="800" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 4. Xác thực thẻ thật bằng thử thách – phản hồi (AUTH_CARD), 6 bước</text>
+<line x1="140" y1="90" x2="140" y2="566" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="50" y="46" width="180" height="44" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="140" y="65.45" font-size="14" text-anchor="middle" font-weight="700" fill="#1e3a8a">THẺ</text>
+<text x="140" y="81.61999999999999" font-size="11" text-anchor="middle" fill="#1e3a8a">giữ khóa BÍ MẬT</text>
+<line x1="480" y1="90" x2="480" y2="566" stroke="#15803d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="390" y="46" width="180" height="44" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="480" y="65.45" font-size="14" text-anchor="middle" font-weight="700" fill="#14532d">PHẦN MỀM</text>
+<text x="480" y="81.61999999999999" font-size="11" text-anchor="middle" fill="#14532d">người kiểm tra</text>
+<line x1="820" y1="90" x2="820" y2="566" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="730" y="46" width="180" height="44" rx="9" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="820" y="65.45" font-size="14" text-anchor="middle" font-weight="700" fill="#7c2d12">CSDL (bảng the)</text>
+<text x="820" y="81.61999999999999" font-size="11" text-anchor="middle" fill="#7c2d12">giữ khóa CÔNG KHAI</text>
+<circle cx="24" cy="130" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="134.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<line x1="143" y1="130" x2="477" y2="130" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m1d4ed8)"/>
+<rect x="121.93999999999991" y="110" width="376.1200000000002" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="310" y="123" font-size="12" text-anchor="middle" fill="#1d4ed8">GET_STATUS → mã SV "CT070254" (danh tính TỰ XƯNG, chưa tin)</text>
+<circle cx="24" cy="190" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="194.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<line x1="483" y1="190" x2="817" y2="190" stroke="#c2410c" stroke-width="2" marker-end="url(#mc2410c)"/>
+<rect x="572.52" y="170" width="154.96000000000006" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="650" y="183" font-size="12" text-anchor="middle" fill="#c2410c">lấy khóa của dòng ACTIVE</text>
+<line x1="817" y1="216" x2="483" y2="216" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mc2410c)"/>
+<rect x="549.5400000000001" y="196" width="200.9199999999999" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="650" y="209" font-size="12" text-anchor="middle" fill="#c2410c">(n, e) – KHÔNG lấy từ thẻ đang cắm</text>
+<circle cx="24" cy="270" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="274.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<rect x="360" y="246" width="240" height="48" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="480" y="265.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#14532d">challenge = 16 byte SecureRandom</text>
+<text x="480" y="283.125" font-size="12.5" text-anchor="middle" fill="#14532d">MỚI mỗi lần xác thực</text>
+<circle cx="24" cy="340" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="344.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<line x1="477" y1="340" x2="143" y2="340" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m1d4ed8)"/>
+<rect x="193.82" y="320" width="232.36" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="310" y="333" font-size="12" text-anchor="middle" fill="#1d4ed8">AUTH_CARD  B0 32 00 00 10 &lt;challenge&gt;</text>
+<circle cx="24" cy="392" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="396.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+<rect x="46" y="366" width="300" height="56" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+<text x="196" y="389.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#78350f">thẻ KÝ bằng khóa BÍ MẬT</text>
+<text x="196" y="407.125" font-size="12.5" text-anchor="middle" fill="#78350f">σ = SHA1withRSA('A'‖Lid‖mã SV‖challenge)</text>
+<line x1="143" y1="452" x2="477" y2="452" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m1d4ed8)"/>
+<rect x="252.85999999999999" y="432" width="114.28000000000002" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="310" y="445" font-size="12" text-anchor="middle" fill="#1d4ed8">σ = chữ ký 128 byte</text>
+<circle cx="24" cy="512" r="12" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24" y="516.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">6</text>
+<rect x="320" y="488" width="320" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="480" y="511.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#14532d">verify( (n, e), thông điệp, σ )</text>
+<text x="480" y="529.125" font-size="12.5" text-anchor="middle" fill="#14532d">thông điệp dựng lại bằng mã SV lấy từ CSDL</text>
+<rect x="660" y="484" width="280" height="26" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="800" y="501.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#14532d">đúng → "Thẻ thật"</text>
+<rect x="660" y="518" width="280" height="26" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="800" y="535.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">sai → "thẻ giả": chặn mọi màn hình</text>
+<text x="20" y="592" font-size="13" font-weight="700" fill="#1f2937">Thông điệp thẻ ký và phần mềm kiểm – dựng GIỐNG HỆT nhau từng byte (CardCrypto.authMessage ↔ StudentCard.authCard): 26 byte ví dụ</text>
+<rect x="20" y="624" width="35.38461538461539" height="38" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="37.69230769230769" y="648" font-size="12" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#831843">41</text>
+<text x="37.69230769230769" y="618" font-size="11" text-anchor="middle" fill="#831843">'A'</text>
+<rect x="55.38461538461539" y="624" width="35.38461538461539" height="38" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="73.07692307692308" y="648" font-size="12" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#4c1d95">08</text>
+<text x="73.07692307692308" y="618" font-size="11" text-anchor="middle" fill="#4c1d95">Lid</text>
+<rect x="90.76923076923077" y="624" width="283.0769230769231" height="38" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="232.30769230769232" y="648" font-size="13" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#713f12">CT070254</text>
+<text x="232.30769230769232" y="618" font-size="11" text-anchor="middle" fill="#713f12">mã SV 8 byte</text>
+<rect x="373.84615384615387" y="624" width="566.1538461538462" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="656.9230769230769" y="648" font-size="13" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">challenge 16 byte ngẫu nhiên</text>
+<text x="656.9230769230769" y="618" font-size="11" text-anchor="middle" fill="#14532d">từ phần mềm</text>
+<text x="34" y="680" font-size="11" fill="#475569">tag 'A' = 0x41 tách miền với biên nhận (0x01/0x02/0x03)</text>
+<text x="480" y="680" font-size="11.5" fill="#475569">→ SHA-1 (20 B) → đệm PKCS#1 v1.5 → lũy thừa mod n 1024 bit → σ 128 B</text>
+<rect x="20" y="706" width="296" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="168" y="729.12" font-size="13" text-anchor="middle" font-weight="700" fill="#7f1d1d">Chống PHÁT LẠI (replay)</text>
+<text x="168" y="746.0100000000001" font-size="12" text-anchor="middle" fill="#7f1d1d">challenge mới mỗi lần: chữ ký cũ ghi</text>
+<text x="168" y="762.57" font-size="12" text-anchor="middle" fill="#7f1d1d">lại được cũng vô dụng ở lần sau</text>
+<rect x="332" y="706" width="296" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="480" y="729.12" font-size="13" text-anchor="middle" font-weight="700" fill="#1e3a8a">Chống THẺ GIẢ</text>
+<text x="480" y="746.0100000000001" font-size="12" text-anchor="middle" fill="#1e3a8a">thẻ giả không có khóa bí mật nên</text>
+<text x="480" y="762.57" font-size="12" text-anchor="middle" fill="#1e3a8a">không ký ra σ khớp với (n, e) trong CSDL</text>
+<rect x="644" y="706" width="296" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="792" y="729.12" font-size="13" text-anchor="middle" font-weight="700" fill="#7c2d12">Khóa lấy từ CSDL, không từ thẻ</text>
+<text x="792" y="746.0100000000001" font-size="12" text-anchor="middle" fill="#7c2d12">thẻ giả tự đưa "khóa" của nó cũng</text>
+<text x="792" y="762.57" font-size="12" text-anchor="middle" fill="#7c2d12">không lọt: CSDL mới là nơi đáng tin</text>
+</svg>

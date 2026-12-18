@@ -44,7 +44,7 @@ public class DeepTest {
     static final AID OTHER = new AID(new byte[] {0x11, 0x22, 0x33, 0x44, 0x55, 0x00}, (short) 0, (byte) 6);
     static final String ADMIN = "87654321", PIN = "123456", PUK = "12345678";
     static final String ADMIN_PUK = "876543210987";   // PUK quản trị: >= 12 ký tự (applet từ chối ngắn hơn)
-    static final int[] KNOWN = {0x10, 0x20, 0x21, 0x22, 0x23, 0x24, 0x30, 0x31, 0x32, 0x33, 0x40, 0x41, 0x50, 0x51, 0x52, 0x53, 0x60};
+    static final int[] KNOWN = {0x10, 0x20, 0x21, 0x22, 0x23, 0x24, 0x30, 0x31, 0x32, 0x33, 0x40, 0x41, 0x50, 0x51, 0x52, 0x53, 0x60, 0x25};
 
     public static class OtherApplet extends javacard.framework.Applet {
         public static void install(byte[] b, short o, byte l) {
@@ -277,6 +277,22 @@ public class DeepTest {
         md.update((byte) domain);
         md.update(salt);
         md.update(secret.getBytes(StandardCharsets.US_ASCII));
+        return md.digest();
+    }
+
+    /** PBKDF2-HMAC-SHA256 của JDK (cài đặt độc lập với applet): salt = salt thẻ ‖ byte vai trò, 1 khối 32 byte. */
+    static byte[] pbkdf2(String secret, byte[] salt, int role, int iter) throws Exception {
+        byte[] s = Arrays.copyOf(salt, salt.length + 1);
+        s[salt.length] = (byte) role;
+        javax.crypto.SecretKeyFactory f = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+        return f.generateSecret(new javax.crypto.spec.PBEKeySpec(secret.toCharArray(), s, iter, 256)).getEncoded();
+    }
+
+    /** SHA-256(domain ‖ DK). */
+    static byte[] hashDk(int domain, byte[] dk) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        md.update((byte) domain);
+        md.update(dk);
         return md.digest();
     }
 
@@ -571,18 +587,25 @@ public class DeepTest {
         byte[] salt = ((byte[]) field(ap, "salt")).clone();
         byte[] pinValue = (byte[]) field(field(ap, "pin"), "pinValue");
         byte[] pukValue = (byte[]) field(field(ap, "puk"), "pinValue");
-        check("OwnerPIN(PIN) = SHA-256('P' | salt | PIN) (tính độc lập bằng JDK)",
-                Arrays.equals(Arrays.copyOf(pinValue, 32), sha256(0x50, salt, PIN)));
-        check("OwnerPIN(PUK) = SHA-256('P' | salt | PUK)", Arrays.equals(Arrays.copyOf(pukValue, 32), sha256(0x50, salt, PUK)));
+        int iter = ((Short) field(ap, "kdfIter")).intValue();
+        check("Số vòng PBKDF2 trên thẻ = " + iter + " (mặc định 1000) và GET_STATUS báo đúng số đó", iter == 1000 && k.c.status().kdfIter == iter);
+        byte[] dkPin = pbkdf2(PIN, salt, 0x4E, iter);
+        byte[] dkPuk = pbkdf2(PUK, salt, 0x55, iter);
+        check("OwnerPIN(PIN) = SHA-256('P' ‖ PBKDF2(PIN, salt‖'N', " + iter + ")) (JDK PBKDF2WithHmacSHA256 tính độc lập)",
+                Arrays.equals(Arrays.copyOf(pinValue, 32), hashDk(0x50, dkPin)));
+        check("OwnerPIN(PUK) = SHA-256('P' ‖ PBKDF2(PUK, salt‖'U', " + iter + "))", Arrays.equals(Arrays.copyOf(pukValue, 32), hashDk(0x50, dkPuk)));
+        check("Cùng chuỗi PIN nhưng khác vai trò (N/U/A/B) cho DK khác nhau (tách miền bằng byte vai trò)",
+                !Arrays.equals(pbkdf2(PIN, salt, 0x4E, iter), pbkdf2(PIN, salt, 0x55, iter)) && !Arrays.equals(pbkdf2(PIN, salt, 0x41, iter), pbkdf2(PIN, salt, 0x42, iter)));
+        check("PBKDF2 1 vòng khác 1000 vòng (số vòng thật sự được áp dụng)", !Arrays.equals(pbkdf2(PIN, salt, 0x4E, 1), dkPin));
 
         byte[] dek = new byte[16];
         ((AESKey) field(ap, "dek")).getKey(dek, (short) 0);
-        byte[] kekPin = Arrays.copyOf(sha256(0x4B, salt, PIN), 16);
-        byte[] kekPuk = Arrays.copyOf(sha256(0x4B, salt, PUK), 16);
+        byte[] kekPin = Arrays.copyOf(hashDk(0x4B, dkPin), 16);
+        byte[] kekPuk = Arrays.copyOf(hashDk(0x4B, dkPuk), 16);
         byte[] wPin = (byte[]) field(ap, "dekByPin");
         byte[] wPuk = (byte[]) field(ap, "dekByPuk");
-        check("DEK bọc bằng KEK(PIN) = AES-ECB(SHA-256('K'|salt|PIN)[0..16], DEK)", Arrays.equals(aes("AES/ECB/NoPadding", Cipher.ENCRYPT_MODE, kekPin, null, dek), wPin));
-        check("DEK bọc bằng KEK(PUK) = AES-ECB(SHA-256('K'|salt|PUK)[0..16], DEK)", Arrays.equals(aes("AES/ECB/NoPadding", Cipher.ENCRYPT_MODE, kekPuk, null, dek), wPuk));
+        check("DEK bọc bằng KEK(PIN) = AES-ECB(SHA-256('K'‖DK_PIN)[0..16], DEK)", Arrays.equals(aes("AES/ECB/NoPadding", Cipher.ENCRYPT_MODE, kekPin, null, dek), wPin));
+        check("DEK bọc bằng KEK(PUK) = AES-ECB(SHA-256('K'‖DK_PUK)[0..16], DEK)", Arrays.equals(aes("AES/ECB/NoPadding", Cipher.ENCRYPT_MODE, kekPuk, null, dek), wPuk));
         check("KEK(PIN) khác giá trị kiểm tra PIN (tách miền băm 'K' / 'P')", !Arrays.equals(kekPin, Arrays.copyOf(pinValue, 16)));
 
         // giải mã EEPROM bằng AES/CBC của JDK, IV = IV gốc xor số khối ở byte cuối
@@ -740,7 +763,7 @@ public class DeepTest {
     /** 6. Vòng đời, trạng thái, mã lệnh. */
     static void secLifecycle() throws Exception {
         final Card b = new Card(ADMIN);
-        int[] needActive = {0x21, 0x22, 0x23, 0x31, 0x32, 0x40, 0x41, 0x50, 0x51, 0x52, 0x53, 0x60};
+        int[] needActive = {0x21, 0x22, 0x23, 0x25, 0x31, 0x32, 0x40, 0x41, 0x50, 0x51, 0x52, 0x53, 0x60};
         StringBuilder bad = new StringBuilder();
         for (int ins : needActive) {
             int sw = b.raw(ins, 0, 0, null);
@@ -748,7 +771,7 @@ public class DeepTest {
                 bad.append(String.format(" %02X->%s", ins, hx(sw)));
             }
         }
-        check("Thẻ BLANK: 12 lệnh cần thẻ ACTIVE đều trả 6985" + (bad.length() > 0 ? " (lệch:" + bad + ")" : ""), bad.length() == 0);
+        check("Thẻ BLANK: 13 lệnh cần thẻ ACTIVE đều trả 6985" + (bad.length() > 0 ? " (lệch:" + bad + ")" : ""), bad.length() == 0);
         check("Thẻ BLANK: SET_LOCK khi chưa admin -> 6982", b.raw(0x33, 1, 0, null) == 0x6982);
         b.c.verifyAdmin(ADMIN);
         check("Thẻ BLANK: SET_LOCK (đã admin) khi chưa phát hành -> 6985", b.raw(0x33, 1, 0, null) == 0x6985);

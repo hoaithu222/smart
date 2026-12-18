@@ -73,7 +73,41 @@ public final class DatabaseBootstrap {
         if (product.contains("sql server")) {
             tuneSqlServer(repo);
         }
+        if (product.contains("sqlite")) {
+            upgradeSqlite(repo);
+        }
+        // Khóa trường: tự sinh ở lần chạy đầu. Có khóa thì ảnh trong CSDL được mã hóa khi ghi, giải mã khi đọc.
+        repo.setSchoolKey(SchoolKey.loadOrCreate(new java.io.File(cfg.schoolKeyFile())));
         return repo;
+    }
+
+    /**
+     * SQLite không có "ADD COLUMN IF NOT EXISTS": CSDL tạo trước đợt 18/12 thiếu các cột mới thì thêm ở đây.
+     * CSDL mới tạo đã có đủ cột từ CREATE TABLE nên không làm gì.
+     */
+    static void upgradeSqlite(CardRepository repo) throws SQLException {
+        String[][] add = {
+            {"sinh_vien", "so_cccd", "VARCHAR(12)"}, {"sinh_vien", "dia_chi_thuong_tru", "VARCHAR(200)"},
+            {"sinh_vien", "ngay_tao", "TIMESTAMP"},
+            {"the", "so_the", "VARCHAR(24)"}, {"the", "escrow_nonce", "VARCHAR(32)"}, {"the", "kdf_iter", "INTEGER"},
+            {"the", "che_do_pin", "VARCHAR(8)"}, {"the", "nguoi_phat_hanh", "VARCHAR(50)"},
+            {"the", "ngay_kich_hoat", "TIMESTAMP"}, {"the", "van_tay_khoa", "VARCHAR(64)"}};
+        try (Statement st = repo.connection().createStatement()) {
+            for (String[] c : add) {
+                boolean has = false;
+                try (java.sql.ResultSet rs = st.executeQuery("PRAGMA table_info(" + c[0] + ")")) {
+                    while (rs.next()) {
+                        if (c[1].equalsIgnoreCase(rs.getString("name"))) {
+                            has = true;
+                        }
+                    }
+                }
+                if (!has) {
+                    st.execute("ALTER TABLE " + c[0] + " ADD COLUMN " + c[1] + " " + c[2]);
+                }
+            }
+            st.execute("CREATE UNIQUE INDEX IF NOT EXISTS uq_the_so_the ON the (so_the)");
+        }
     }
 
     /** SQLite: bảng giao_dich đã có nhưng chưa có cột the_id (bản trước khi sửa R-06). */

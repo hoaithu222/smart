@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="775" viewBox="0 0 900 775" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="mg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mo" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="775" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 7. Cây quyết định: thẻ báo gì thì làm gì, ai làm, dữ liệu còn không</text>
+<rect x="14" y="62" width="92" height="648" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text xml:space="preserve" x="60" y="366" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="700">Sinh viên</text>
+<text xml:space="preserve" x="60" y="385" font-size="13" fill="#1f2937" text-anchor="middle">đưa thẻ,</text>
+<text xml:space="preserve" x="60" y="404" font-size="13" fill="#1f2937" text-anchor="middle">phần mềm</text>
+<text xml:space="preserve" x="60" y="423" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="700">báo gì?</text>
+<line x1="106" y1="386" x2="122" y2="104" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="62" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="96" font-size="12.5" fill="#713f12" font-weight="700">6986 · "Thẻ chưa kích hoạt"</text>
+<text xml:space="preserve" x="134" y="115" font-size="12" fill="#713f12">thẻ mới phát, chưa đổi PIN đầu</text>
+<line x1="360" y1="104" x2="384" y2="104" stroke="#6d28d9" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="62" width="360" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="85" font-size="12.5" fill="#4c1d95" font-weight="700">Đổi PIN lần đầu (CHANGE_PIN, INS 0x22)</text>
+<text xml:space="preserve" x="396" y="104" font-size="11.8" fill="#4c1d95">Ai: sinh viên, hộp đổi PIN tự bật khi dùng thẻ</text>
+<text xml:space="preserve" x="396" y="123" font-size="11.8" fill="#4c1d95">Cần: PIN ban đầu + PIN mới qua 7 luật PinPolicy</text>
+<line x1="746" y1="104" x2="764" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="62" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="94" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="111" font-size="11.5" fill="#14532d" text-anchor="middle">chỉ bọc lại DEK</text>
+<text xml:space="preserve" x="116" y="108" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="198" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="156" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="190" font-size="12.5" fill="#713f12" font-weight="700">63Cx · "Sai mã, còn x lần thử"</text>
+<text xml:space="preserve" x="134" y="209" font-size="12" fill="#713f12">x = 2 hoặc 1, chưa bị khóa</text>
+<line x1="360" y1="198" x2="384" y2="198" stroke="#6d28d9" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="156" width="360" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="179" font-size="12.5" fill="#4c1d95" font-weight="700">Nhập lại cho đúng, đừng thử bừa</text>
+<text xml:space="preserve" x="396" y="198" font-size="11.8" fill="#4c1d95">Ai: sinh viên</text>
+<text xml:space="preserve" x="396" y="217" font-size="11.8" fill="#4c1d95">Cần: PIN đúng (gõ đúng thì đếm lại từ 3 lần)</text>
+<line x1="746" y1="198" x2="764" y2="198" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="156" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="188" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="205" font-size="11.5" fill="#14532d" text-anchor="middle">chưa đụng gì</text>
+<text xml:space="preserve" x="116" y="202" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="292" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="250" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="284" font-size="12.5" fill="#713f12" font-weight="700">6983 · "Mã đã bị khóa…"</text>
+<text xml:space="preserve" x="134" y="303" font-size="12" fill="#713f12">sai PIN 3 lần, còn nhớ PUK</text>
+<line x1="360" y1="292" x2="384" y2="292" stroke="#6d28d9" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="250" width="360" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="273" font-size="12.5" fill="#4c1d95" font-weight="700">Mở khóa và đặt PIN mới (UNBLOCK_PIN, 0x23)</text>
+<text xml:space="preserve" x="396" y="292" font-size="11.8" fill="#4c1d95">Ai: sinh viên, thẻ "Quên PIN – mở khóa bằng PUK"</text>
+<text xml:space="preserve" x="396" y="311" font-size="11.8" fill="#4c1d95">Cần: PUK 8 số + PIN mới hợp lệ</text>
+<line x1="746" y1="292" x2="764" y2="292" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="250" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="274" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="291" font-size="11.5" fill="#14532d" text-anchor="middle">mở DEK bằng</text>
+<text xml:space="preserve" x="826" y="308" font-size="11.5" fill="#14532d" text-anchor="middle">dekByPuk</text>
+<text xml:space="preserve" x="116" y="296" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="386" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="344" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="378" font-size="12.5" fill="#713f12" font-weight="700">Quên cả PIN lẫn PUK</text>
+<text xml:space="preserve" x="134" y="397" font-size="12" fill="#713f12">(hoặc đã gõ sai PUK 5 lần)</text>
+<line x1="360" y1="386" x2="384" y2="386" stroke="#1d4ed8" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="344" width="360" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="367" font-size="12.5" fill="#1e3a8a" font-weight="700">Admin cấp lại PIN (RESET_PIN_ESCROW, 0x25)</text>
+<text xml:space="preserve" x="396" y="386" font-size="11.8" fill="#1e3a8a">Ai: quản trị, máy tính (điện thoại không có)</text>
+<text xml:space="preserve" x="396" y="405" font-size="11.8" fill="#1e3a8a">Cần: PIN quản trị thẻ + escrow.key + nonce trong CSDL</text>
+<line x1="746" y1="386" x2="764" y2="386" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="344" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="368" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="385" font-size="11.5" fill="#14532d" text-anchor="middle">mở DEK bằng</text>
+<text xml:space="preserve" x="826" y="402" font-size="11.5" fill="#14532d" text-anchor="middle">dekByEsc</text>
+<text xml:space="preserve" x="116" y="390" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="480" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="438" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="472" font-size="12.5" fill="#713f12" font-weight="700">6400 · "Thẻ đã bị khóa"</text>
+<text xml:space="preserve" x="134" y="491" font-size="12" fill="#713f12">PUK sai 5 lần hoặc báo mất thẻ</text>
+<line x1="360" y1="480" x2="384" y2="480" stroke="#1d4ed8" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="438" width="360" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="461" font-size="12.5" fill="#1e3a8a" font-weight="700">Admin mở khóa thẻ (SET_LOCK P1=00, INS 0x33)</text>
+<text xml:space="preserve" x="396" y="480" font-size="11.8" fill="#1e3a8a">Ai: quản trị, nút "Mở khóa thẻ đang cắm"</text>
+<text xml:space="preserve" x="396" y="499" font-size="11.8" fill="#1e3a8a">Cần: PIN quản trị thẻ. PIN vẫn khóa: làm tiếp dòng ③ hoặc ④</text>
+<line x1="746" y1="480" x2="764" y2="480" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="438" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="462" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="479" font-size="11.5" fill="#14532d" text-anchor="middle">SET_LOCK không</text>
+<text xml:space="preserve" x="826" y="496" font-size="11.5" fill="#14532d" text-anchor="middle">đụng dữ liệu</text>
+<text xml:space="preserve" x="116" y="484" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="574" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="532" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="566" font-size="12.5" fill="#713f12" font-weight="700">6983 khi VERIFY_ADMIN</text>
+<text xml:space="preserve" x="134" y="585" font-size="12" fill="#713f12">PIN quản trị sai 5 lần</text>
+<line x1="360" y1="574" x2="384" y2="574" stroke="#1d4ed8" stroke-width="2" marker-end="url(#mb)"/>
+<rect x="386" y="532" width="360" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="547" font-size="12.5" fill="#1e3a8a" font-weight="700">Mở PIN quản trị (UNBLOCK_ADMIN, INS 0x24)</text>
+<text xml:space="preserve" x="396" y="563" font-size="11.8" fill="#1e3a8a">Ai: quản trị</text>
+<text xml:space="preserve" x="396" y="579" font-size="11.8" fill="#1e3a8a">Cần: PUK quản trị nạp lúc cài applet (không có PUK</text>
+<text xml:space="preserve" x="396" y="595" font-size="11.8" fill="#1e3a8a">quản trị thì thẻ trả 6985)</text>
+<line x1="746" y1="574" x2="764" y2="574" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="532" width="120" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="564" font-size="12.5" fill="#14532d" text-anchor="middle" font-weight="700">CÒN NGUYÊN</text>
+<text xml:space="preserve" x="826" y="581" font-size="11.5" fill="#14532d" text-anchor="middle">không đụng DEK</text>
+<text xml:space="preserve" x="116" y="578" font-size="12.5" fill="#1f2937"></text>
+<line x1="106" y1="386" x2="122" y2="668" stroke="#64748b" stroke-width="1.8" marker-end="url(#m)"/>
+<rect x="124" y="626" width="236" height="84" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="134" y="660" font-size="12.5" fill="#713f12" font-weight="700">Quên cả hai, thẻ KHÔNG có escrow</text>
+<text xml:space="preserve" x="134" y="679" font-size="12" fill="#713f12">cờ 0x08 của GET_STATUS tắt</text>
+<line x1="360" y1="668" x2="384" y2="668" stroke="#b91c1c" stroke-width="2" marker-end="url(#mr)"/>
+<rect x="386" y="626" width="360" height="84" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text xml:space="preserve" x="396" y="649" font-size="12.5" fill="#7f1d1d" font-weight="700">Không còn đường mở lại: phát hành thẻ mới</text>
+<text xml:space="preserve" x="396" y="668" font-size="11.8" fill="#7f1d1d">Ai: quầy phát hành</text>
+<text xml:space="preserve" x="396" y="687" font-size="11.8" fill="#7f1d1d">Vì: DEK chỉ có trong dekByPin và dekByPuk</text>
+<line x1="746" y1="668" x2="764" y2="668" stroke="#64748b" stroke-width="2" marker-end="url(#m)"/>
+<rect x="766" y="626" width="120" height="84" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text xml:space="preserve" x="826" y="650" font-size="12.5" fill="#7f1d1d" text-anchor="middle" font-weight="700">MẤT</text>
+<text xml:space="preserve" x="826" y="667" font-size="11.5" fill="#7f1d1d" text-anchor="middle">dữ liệu mã hóa</text>
+<text xml:space="preserve" x="826" y="684" font-size="11.5" fill="#7f1d1d" text-anchor="middle">trên thẻ cũ</text>
+<text xml:space="preserve" x="116" y="672" font-size="12.5" fill="#1f2937"></text>
+<text xml:space="preserve" x="132" y="77" font-size="12" fill="#a16207" font-weight="700">①</text>
+<text xml:space="preserve" x="132" y="171" font-size="12" fill="#a16207" font-weight="700">②</text>
+<text xml:space="preserve" x="132" y="265" font-size="12" fill="#a16207" font-weight="700">③</text>
+<text xml:space="preserve" x="132" y="359" font-size="12" fill="#a16207" font-weight="700">④</text>
+<text xml:space="preserve" x="132" y="453" font-size="12" fill="#a16207" font-weight="700">⑤</text>
+<text xml:space="preserve" x="132" y="547" font-size="12" fill="#a16207" font-weight="700">⑥</text>
+<text xml:space="preserve" x="132" y="641" font-size="12" fill="#a16207" font-weight="700">⑦</text>
+<rect x="14" y="730" width="18" height="18" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text xml:space="preserve" x="38" y="744" font-size="12" fill="#1f2937">thông báo trên màn hình / mã trạng thái thẻ</text>
+<rect x="306" y="730" width="18" height="18" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="330" y="744" font-size="12" fill="#1f2937">sinh viên tự làm</text>
+<rect x="462" y="730" width="18" height="18" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="486" y="744" font-size="12" fill="#1f2937">quản trị làm</text>
+<rect x="576" y="730" width="18" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text xml:space="preserve" x="600" y="744" font-size="12" fill="#1f2937">dữ liệu còn đọc được</text>
+<rect x="744" y="730" width="18" height="18" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text xml:space="preserve" x="768" y="744" font-size="12" fill="#1f2937">dữ liệu mất</text>
+</svg>

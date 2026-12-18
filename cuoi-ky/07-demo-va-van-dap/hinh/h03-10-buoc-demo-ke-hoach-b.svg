@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Hình 3. Mười bước demo (B1 đến B10) và kế hoạch B của từng bước</text>
+<rect x="20" y="52" width="158" height="78" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="99" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">B1 · Phân quyền</text>
+<text x="99" y="95.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e3a8a">3 vai trò + sinh viên</text>
+<text x="99" y="113.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e3a8a">ma trận Bảo mật thẻ</text>
+<line x1="99" y1="130" x2="99" y2="142" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="20" y="142" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="99" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="99" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">màn chậm: mở ảnh</text>
+<text x="99" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">dự phòng</text>
+<text x="99" y="204" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">09-bao-mat-the.png</text>
+<line x1="180" y1="91" x2="198" y2="91" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="200" y="52" width="158" height="78" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="279" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">B2 · Kiểm dữ liệu</text>
+<text x="279" y="95.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#831843">sai ngày, SĐT, CCCD</text>
+<text x="279" y="113.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#831843">ảnh giả: báo đủ lỗi</text>
+<line x1="279" y1="130" x2="279" y2="142" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="200" y="142" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="279" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="279" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">gõ sai: bấm Điền</text>
+<text x="279" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">dữ liệu mẫu làm lại</text>
+<text x="279" y="204" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">(đừng sửa từng ô)</text>
+<line x1="360" y1="91" x2="378" y2="91" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="380" y="52" width="158" height="78" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="459" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">B3 · Phát hành thẻ</text>
+<text x="459" y="95.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#14532d">PIN mặc định 111111</text>
+<text x="459" y="113.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#14532d">số thẻ KMA-…</text>
+<line x1="459" y1="130" x2="459" y2="142" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="380" y="142" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="459" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="459" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">PIN QT sai 5 lần:</text>
+<text x="459" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">đóng và mở lại app</text>
+<text x="459" y="204" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">(thẻ trắng mới)</text>
+<line x1="540" y1="91" x2="558" y2="91" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="560" y="52" width="158" height="78" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="639" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">B4 · Chưa đổi PIN</text>
+<text x="639" y="95.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">6986, rồi đổi PIN</text>
+<text x="639" y="113.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">lần đầu, dùng được</text>
+<line x1="639" y1="130" x2="639" y2="142" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="560" y="142" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="639" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="639" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">hết giờ: bỏ phần</text>
+<text x="639" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">thu ngân, làm từ</text>
+<text x="639" y="204" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">chế độ sinh viên</text>
+<line x1="720" y1="91" x2="738" y2="91" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="740" y="52" width="158" height="78" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="819" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">B5 · Sai PIN ×3</text>
+<text x="819" y="95.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">khóa 6983</text>
+<text x="819" y="113.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">mở bằng PUK</text>
+<line x1="819" y1="130" x2="819" y2="142" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="740" y="142" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="819" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="819" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">quên PUK 55667788:</text>
+<text x="819" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">coi là ví dụ rồi</text>
+<text x="819" y="204" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">sang bước 6</text>
+<rect x="20" y="288" width="158" height="78" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="99" y="313.5" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">B6 · Escrow</text>
+<text x="99" y="331.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">quên cả PUK, admin</text>
+<text x="99" y="349.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#713f12">cấp lại, ảnh nguyên</text>
+<line x1="99" y1="366" x2="99" y2="378" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="20" y="378" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="99" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="99" y="410" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">báo thiếu escrow.key:</text>
+<text x="99" y="425" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">chép bản sao lưu</text>
+<text x="99" y="440" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">cạnh file cấu hình</text>
+<line x1="180" y1="327" x2="198" y2="327" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="200" y="288" width="158" height="78" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="279" y="313.5" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">B7 · RSA, thẻ giả</text>
+<text x="279" y="331.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#4c1d95">challenge–response</text>
+<text x="279" y="349.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#4c1d95">sửa rsa_exponent</text>
+<line x1="279" y1="366" x2="279" y2="378" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="200" y="378" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="279" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="279" y="410" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">không có SQL: nói</text>
+<text x="279" y="425" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">bằng lời + ảnh, hoặc</text>
+<text x="279" y="440" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">dùng thẻ trắng khác</text>
+<line x1="360" y1="327" x2="378" y2="327" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="380" y="288" width="158" height="78" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="459" y="313.5" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">B8 · Nhiều thẻ</text>
+<text x="459" y="331.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#14532d">hàng loạt 2 thẻ</text>
+<text x="459" y="349.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#14532d">(2 SV thêm sẵn)</text>
+<line x1="459" y1="366" x2="459" y2="378" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="380" y="378" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="459" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="459" y="410" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">chậm: chỉ cấp 1 thẻ</text>
+<text x="459" y="425" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">JCIDE: Stop, Run</text>
+<text x="459" y="440" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">cho mỗi thẻ</text>
+<line x1="540" y1="327" x2="558" y2="327" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="560" y="288" width="158" height="78" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="639" y="313.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">B9 · Mở CSDL</text>
+<text x="639" y="331.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e293b">CCCD chỉ ở CSDL</text>
+<text x="639" y="349.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e293b">ảnh mã hóa SBC1</text>
+<line x1="639" y1="366" x2="639" y2="378" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="560" y="378" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="639" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="639" y="410" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">không mở được SQL:</text>
+<text x="639" y="425" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">màn Sinh viên &amp; thẻ</text>
+<text x="639" y="440" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">và nói bằng lời</text>
+<line x1="720" y1="327" x2="738" y2="327" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="740" y="288" width="158" height="78" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="819" y="313.5" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">B10 · Nhật ký APDU</text>
+<text x="819" y="331.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e293b">PIN bị che **</text>
+<text x="819" y="349.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#1e293b">&lt;&lt; 69 86, 63 C2…</text>
+<line x1="819" y1="366" x2="819" y2="378" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 3"/>
+<rect x="740" y="378" width="158" height="70" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="819" y="395" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Kế hoạch B</text>
+<text x="819" y="410" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">hết giờ: cắt bước</text>
+<text x="819" y="425" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">này đầu tiên, chỉ</text>
+<text x="819" y="440" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">nói một câu</text>
+<path d="M898 91 H890 V266 H99 V286" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="20" y="458" width="860" height="88" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="2"/>
+<text x="450" y="478" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">Sự cố chung (mọi bước)</text>
+<text x="450" y="497" text-anchor="middle" font-size="12.5" font-weight="400" fill="#7f1d1d">JCIDE không thấy thẻ: đổi card.mode=jcardsim trong app.local.properties, mở lại app (20 giây), làm lại từ B0.</text>
+<text x="450" y="516" text-anchor="middle" font-size="12.5" font-weight="400" fill="#7f1d1d">SQL Server báo lỗi: đổi db.url sang SQLite (jdbc:sqlite:the_sinh_vien_demo.db), cùng lược đồ, các bước y hệt.</text>
+<text x="450" y="535" text-anchor="middle" font-size="12.5" font-weight="400" fill="#7f1d1d">App treo: đóng và mở lại, hoặc chuyển máy dự phòng. Máy hỏng hẳn: trình bày bằng ảnh chụp dự phòng.</text>
+</svg>

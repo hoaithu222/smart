@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="672" viewBox="0 0 900 672" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="672" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 1. Bản đồ 8 thư mục của bộ tài liệu cuối kỳ</text>
+  <path d="M194,338 C234,338 226,93 268,93" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,161 268,161" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,229 268,229" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,297 268,297" fill="none" stroke="#6d28d9" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,365 268,365" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,433 268,433" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,501 268,501" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M194,338 C234,338 226,569 268,569" fill="none" stroke="#a16207" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="24" y="290" width="170" height="96" rx="14" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+  <text x="109" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81">cuoi-ky/</text>
+  <text x="109" y="346" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">README.md</text>
+  <text x="109" y="367" text-anchor="middle" font-size="12.5" fill="#312e81">trang chủ, bắt đầu ở đây</text>
+  <text x="30" y="412" font-size="12.5" fill="#475569">Đọc từ trên xuống:</text>
+  <text x="30" y="430" font-size="12.5" fill="#475569">nền tảng → mật mã →</text>
+  <text x="30" y="448" font-size="12.5" fill="#475569">quy trình → thi →</text>
+  <text x="30" y="466" font-size="12.5" fill="#475569">sửa code.</text>
+  <rect x="24" y="530" width="170" height="78" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="34" y="552" font-size="12.5" font-weight="700" fill="#334155">Có sẵn ngoài bộ này</text>
+  <text x="34" y="572" font-size="12.5" fill="#334155">kien-thuc/ (10 hình)</text>
+  <text x="34" y="590" font-size="12.5" fill="#334155">05-on-tap-van-dap.md</text>
+  <rect x="270" y="64" width="606" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="286" y="88" font-size="15.5" font-weight="700" fill="#1e3a8a">01-phan-quyen/</text>
+  <text x="286" y="108" font-size="13" fill="#1e3a8a">Ai làm được gì: 4 vai trò × 16 chức năng × 11 màn hình</text>
+  <rect x="776" y="78" width="86" height="30" rx="15" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="819" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">30 phút</text>
+  <rect x="270" y="132" width="606" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="286" y="156" font-size="15.5" font-weight="700" fill="#1e3a8a">02-du-lieu-the-va-csdl/</text>
+  <text x="286" y="176" font-size="13" fill="#1e3a8a">Dữ liệu nằm đâu: trên thẻ (mã hóa) và trong CSDL (CCCD, ảnh)</text>
+  <rect x="776" y="146" width="86" height="30" rx="15" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="819" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">45 phút</text>
+  <rect x="270" y="200" width="606" height="58" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="286" y="224" font-size="15.5" font-weight="700" fill="#4c1d95">03-khoa-ma-hoa-kdf/</text>
+  <text x="286" y="244" font-size="13" fill="#4c1d95">PIN → PBKDF2 → KEK → DEK → dữ liệu; escrow; AES, RSA</text>
+  <rect x="776" y="214" width="86" height="30" rx="15" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="819" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">60 phút</text>
+  <rect x="270" y="268" width="606" height="58" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="286" y="292" font-size="15.5" font-weight="700" fill="#4c1d95">04-pin-vong-doi/</text>
+  <text x="286" y="312" font-size="13" fill="#4c1d95">PIN mặc định, SW 6986, sai 3 lần, PUK, quên cả PUK</text>
+  <rect x="776" y="282" width="86" height="30" rx="15" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="819" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">45 phút</text>
+  <rect x="270" y="336" width="606" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="286" y="360" font-size="15.5" font-weight="700" fill="#14532d">05-phat-hanh-xac-thuc/</text>
+  <text x="286" y="380" font-size="13" fill="#14532d">Phát hành thẻ từng bước, số thẻ, RSA challenge–response</text>
+  <rect x="776" y="350" width="86" height="30" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="819" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">45 phút</text>
+  <rect x="270" y="404" width="606" height="58" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="286" y="428" font-size="15.5" font-weight="700" fill="#14532d">06-validate-anh/</text>
+  <text x="286" y="448" font-size="13" fill="#14532d">Kiểm ngày sinh, SĐT, CCCD, email và kiểm ảnh trước khi ghi</text>
+  <rect x="776" y="418" width="86" height="30" rx="15" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="819" y="438" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">30 phút</text>
+  <rect x="270" y="472" width="606" height="58" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="286" y="496" font-size="15.5" font-weight="700" fill="#831843">07-demo-va-van-dap/</text>
+  <text x="286" y="516" font-size="13" fill="#831843">Kịch bản demo 20 phút, 45 câu vấn đáp, quiz 40 câu</text>
+  <rect x="776" y="486" width="86" height="30" rx="15" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
+  <text x="819" y="506" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">2 giờ</text>
+  <rect x="270" y="540" width="606" height="58" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="286" y="564" font-size="15.5" font-weight="700" fill="#713f12">08-huong-dan-sua-code/</text>
+  <text x="286" y="584" font-size="13" fill="#713f12">Cô bảo sửa thì sửa ở đâu: bảng tra, quy trình, 6 bài mẫu</text>
+  <rect x="776" y="554" width="86" height="30" rx="15" fill="#ffffff" stroke="#a16207" stroke-width="1.5"/>
+  <text x="819" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">1,5 giờ</text>
+  <rect x="24" y="622" width="16" height="16" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="46" y="635" font-size="12.5" fill="#334155">Nền tảng (01–02)</text>
+  <rect x="176.8" y="622" width="16" height="16" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="198.8" y="635" font-size="12.5" fill="#334155">Mật mã và PIN (03–04)</text>
+  <rect x="363.6" y="622" width="16" height="16" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="385.6" y="635" font-size="12.5" fill="#334155">Quy trình (05–06)</text>
+  <rect x="523.2" y="622" width="16" height="16" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+  <text x="545.2" y="635" font-size="12.5" fill="#334155">Thi (07)</text>
+  <rect x="621.6" y="622" width="16" height="16" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+  <text x="643.6" y="635" font-size="12.5" fill="#334155">Sửa code (08)</text>
+  <text x="24" y="660" font-size="12.5" fill="#475569">Thời gian là ước lượng để ĐỌC kỹ một lần; chưa tính thời gian tập demo và luyện vấn đáp.</text>
+</svg>

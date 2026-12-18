@@ -47,7 +47,7 @@ public class CardSession {
         this.repo = repo;
         ApduChannel base;
         if ("jcardsim".equals(cfg.cardMode())) {
-            sim = new SimCardChannel(cfg.appletAid(), cfg.simAdminPin(), cfg.simAdminPuk());
+            sim = new SimCardChannel(cfg.appletAid(), cfg.simAdminPin(), cfg.simAdminPuk(), cfg.simKdfIter());
             pcsc = null;
             base = sim;
         } else {
@@ -200,6 +200,49 @@ public class CardSession {
         refreshQuietly();
     }
 
+    /**
+     * Đổi PIN. Nếu thẻ đang ở trạng thái "chưa đổi PIN" (PIN ban đầu/mặc định) thì đây chính là lần kích hoạt:
+     * thẻ mở khóa các chức năng, CSDL ghi ngày kích hoạt.
+     */
+    public void changePin(String oldPin, String newPin) throws Exception {
+        boolean first = status != null && status.pinMustChange;
+        String id = status == null ? null : status.cardId;
+        client.changePin(oldPin, newPin);
+        pinVerified = true;
+        if (first && id != null && !id.isEmpty()) {
+            try {
+                repo.markActivated(id);
+            } catch (java.sql.SQLException ignored) {
+                // sổ CSDL chỉ ghi vết, thẻ đã đổi PIN xong
+            }
+        }
+        refreshQuietly();
+    }
+
+    /**
+     * Quên PIN: mở khóa bằng PUK và đặt PIN mới. PIN mới do sinh viên tự đặt nên thẻ coi như đã kích hoạt:
+     * nếu trước đó thẻ còn cờ "chưa đổi PIN" thì CSDL ghi ngày kích hoạt (giống {@link #changePin}).
+     */
+    public void unblockPin(String puk, String newPin) throws Exception {
+        boolean first = status != null && status.pinMustChange;
+        String id = status == null ? null : status.cardId;
+        client.unblockPin(puk, newPin);
+        markPinLost();
+        if (first && id != null && !id.isEmpty()) {
+            try {
+                repo.markActivated(id);
+            } catch (java.sql.SQLException ignored) {
+                // sổ CSDL chỉ ghi vết, thẻ đã mở khóa xong
+            }
+        }
+        refreshQuietly();
+    }
+
+    /** true: thẻ còn PIN ban đầu, chưa đổi lần đầu - chưa dùng được chức năng nào. */
+    public boolean mustChangePin() {
+        return connected && status != null && status.state == 1 && status.pinMustChange;
+    }
+
     /** Thẻ báo 6982 (phiên PIN đã mất). */
     public void markPinLost() {
         pinVerified = false;
@@ -286,6 +329,9 @@ public class CardSession {
         if (!genuine) {
             return status.cardId + " · Không xác thực được";
         }
+        if (status.pinMustChange) {
+            return status.cardId + " · Thẻ thật · Chưa đổi PIN lần đầu";
+        }
         return status.cardId + " · Thẻ thật" + (pinVerified ? " · Đã nhập PIN" : "");
     }
 
@@ -299,6 +345,6 @@ public class CardSession {
         if (status.state == 2 || "LOCKED".equals(dbStatus) || !genuine) {
             return Theme.DANGER;
         }
-        return Theme.SUCCESS;
+        return status.pinMustChange ? Theme.WARNING : Theme.SUCCESS;
     }
 }

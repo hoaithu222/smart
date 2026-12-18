@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="886" viewBox="0 0 960 886" font-family="Segoe UI, Arial, sans-serif">
+<defs></defs>
+<rect width="960" height="886" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 7. Lỗi giữa chừng: thẻ và CSDL không bao giờ "lệch nhau trong im lặng"</text>
+<text x="30" y="62" font-size="13.5" font-weight="700" fill="#1e293b">Thứ tự các lệnh trong CardIssuer.issue (đường cấp hàng loạt)</text>
+<rect x="101" y="84" width="102" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="152" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">GET_STATUS</text>
+<text x="152" y="119.6" font-size="12" text-anchor="middle" fill="#1e293b">INS 10</text>
+<circle cx="152" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="152" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<rect x="204.5" y="84" width="102" height="46" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="255.5" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#831843">VERIFY_ADMIN</text>
+<text x="255.5" y="119.6" font-size="12" text-anchor="middle" fill="#831843">INS 20</text>
+<circle cx="255.5" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="255.5" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<rect x="308" y="84" width="102" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="359" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">INIT_CARD</text>
+<text x="359" y="119.6" font-size="12" text-anchor="middle" fill="#7f1d1d">INS 30</text>
+<circle cx="359" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="359" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<rect x="411.5" y="84" width="102" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="462.5" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#1e3a8a">GET_PUBKEY</text>
+<text x="462.5" y="119.6" font-size="12" text-anchor="middle" fill="#1e3a8a">INS 31</text>
+<circle cx="462.5" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="462.5" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<rect x="515" y="84" width="102" height="46" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="566" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#831843">VERIFY_PIN</text>
+<text x="566" y="119.6" font-size="12" text-anchor="middle" fill="#831843">INS 21</text>
+<circle cx="566" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="566" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<rect x="618.5" y="84" width="102" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="669.5" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#1e3a8a">WRITE_OBJ ×N</text>
+<text x="669.5" y="119.6" font-size="12" text-anchor="middle" fill="#1e3a8a">INS 40</text>
+<circle cx="669.5" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="669.5" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<rect x="722" y="84" width="102" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="773" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#1e3a8a">AUTH_CARD</text>
+<text x="773" y="119.6" font-size="12" text-anchor="middle" fill="#1e3a8a">INS 32</text>
+<circle cx="773" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="773" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<rect x="825.5" y="84" width="102" height="46" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<text x="876.5" y="103.03999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#7c2d12">ghi sổ CSDL</text>
+<text x="876.5" y="119.6" font-size="12" text-anchor="middle" fill="#7c2d12">giao dịch SQL</text>
+<circle cx="876.5" cy="78" r="11" fill="#334155" stroke="#ffffff" stroke-width="1.5"/>
+<text x="876.5" y="82.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">8</text>
+<text x="20" y="174" font-size="14" font-weight="700" fill="#1d4ed8">THẺ</text>
+<text x="20" y="192" font-size="12" fill="#475569">trên chip</text>
+<text x="20" y="246" font-size="14" font-weight="700" fill="#c2410c">CSDL</text>
+<text x="20" y="264" font-size="12" fill="#475569">bảng the</text>
+<rect x="102" y="150" width="307" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="255.5" y="175.04" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">BLANK</text>
+<text x="255.5" y="191.6" font-size="12" text-anchor="middle" fill="#1e293b">thẻ trắng, chưa có gì</text>
+<rect x="412.5" y="150" width="203.5" height="58" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="514.25" y="175.04" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">ACTIVE nhưng RỖNG</text>
+<text x="514.25" y="191.6" font-size="12" text-anchor="middle" fill="#713f12">chưa có INFO/ảnh</text>
+<rect x="619.5" y="150" width="100" height="58" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+<text x="669.5" y="175.04" font-size="12" text-anchor="middle" font-weight="700" fill="#78350f">đang ghi</text>
+<text x="669.5" y="191.6" font-size="12" text-anchor="middle" fill="#78350f">từng khối 240 B</text>
+<rect x="723" y="150" width="203.5" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="824.75" y="175.04" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">đủ dữ liệu</text>
+<text x="824.75" y="191.6" font-size="12" text-anchor="middle" fill="#14532d">đã qua AUTH_CARD</text>
+<rect x="102" y="222" width="721" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="462.5" y="255.32" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">KHÔNG ĐỔI (thẻ cũ của sinh viên, nếu có, vẫn ACTIVE)</text>
+<rect x="826.5" y="222" width="100" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="876.5" y="238.76" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">ACTIVE mới</text>
+<text x="876.5" y="255.32" font-size="12" text-anchor="middle" fill="#14532d">thẻ cũ REVOKED</text>
+<text x="876.5" y="271.87999999999994" font-size="12" text-anchor="middle" fill="#14532d">một giao dịch</text>
+<line x1="410" y1="134" x2="410" y2="218" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="825.5" y1="134" x2="825.5" y2="294" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<line x1="30" y1="314" x2="66" y2="314" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="74" y="318" font-size="12" fill="#7f1d1d">điểm KHÔNG QUAY LẠI của thẻ: INIT_CARD ghi state = ACTIVE ở dòng cuối cùng, từ đây thẻ hết là "thẻ trắng"</text>
+<line x1="30" y1="338" x2="66" y2="338" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="74" y="342" font-size="12" fill="#7c2d12">điểm GHI SỔ của CSDL: chỉ khi thẻ đã đủ dữ liệu VÀ đã ký đúng, mới INSERT dòng mới + REVOKED thẻ cũ trong một giao dịch</text>
+<rect x="30" y="368" width="180" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="120" y="385.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">Lỗi xảy ra ở</text>
+<rect x="214" y="368" width="150" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="289" y="385.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">Thẻ lúc đó</text>
+<rect x="368" y="368" width="150" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="443" y="385.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">CSDL lúc đó</text>
+<rect x="522" y="368" width="140" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="592" y="385.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">Phần mềm ghi nhận</text>
+<rect x="666" y="368" width="264" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="798" y="385.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">Làm gì tiếp</text>
+<rect x="30" y="398" width="180" height="76" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="423.76" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Bước 1–2</text>
+<text x="38" y="440.32" font-size="12" text-anchor="start" fill="#1e293b">thẻ không trắng,</text>
+<text x="38" y="456.88" font-size="12" text-anchor="start" fill="#1e293b">sai PIN quản trị</text>
+<rect x="214" y="398" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="222" y="432.03999999999996" font-size="12" text-anchor="start" fill="#1e293b">không đổi</text>
+<text x="222" y="448.59999999999997" font-size="12" text-anchor="start" fill="#1e293b">(vẫn là thẻ trắng)</text>
+<rect x="368" y="398" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="376" y="440.32" font-size="12" text-anchor="start" fill="#1e293b">không đổi</text>
+<rect x="522" y="398" width="140" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="530" y="423.76" font-size="12" text-anchor="start" fill="#14532d">NOT_BLANK hoặc</text>
+<text x="530" y="440.32" font-size="12" text-anchor="start" fill="#14532d">ADMIN_PIN</text>
+<text x="530" y="456.88" font-size="12" text-anchor="start" fill="#14532d">cardTouched = false</text>
+<rect x="666" y="398" width="264" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="674" y="423.76" font-size="12" text-anchor="start" fill="#1e293b">notStarted: giữ nguyên người, chờ thẻ trắng.</text>
+<text x="674" y="440.32" font-size="12" text-anchor="start" fill="#1e293b">Sai PIN quản trị thì KHÔNG tự thử lại</text>
+<text x="674" y="456.88" font-size="12" text-anchor="start" fill="#1e293b">(thẻ chỉ cho sai 5 lần).</text>
+<rect x="30" y="478" width="180" height="76" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="503.76" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Bước 3 · INIT_CARD</text>
+<text x="38" y="520.32" font-size="12" text-anchor="start" fill="#1e293b">bị từ chối, hoặc</text>
+<text x="38" y="536.88" font-size="12" text-anchor="start" fill="#1e293b">rút thẻ giữa lệnh</text>
+<rect x="214" y="478" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="222" y="503.76" font-size="12" text-anchor="start" fill="#1e293b">vẫn BLANK vì state</text>
+<text x="222" y="520.32" font-size="12" text-anchor="start" fill="#1e293b">= ACTIVE ghi sau cùng</text>
+<text x="222" y="536.88" font-size="12" text-anchor="start" fill="#1e293b">(kiểm hết rồi mới ghi)</text>
+<rect x="368" y="478" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="376" y="520.32" font-size="12" text-anchor="start" fill="#1e293b">không đổi</text>
+<rect x="522" y="478" width="140" height="76" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="530" y="503.76" font-size="12" text-anchor="start" fill="#14532d">cardTouched = false</text>
+<text x="530" y="520.32" font-size="12" text-anchor="start" fill="#14532d">nếu đọc lại vẫn thấy</text>
+<text x="530" y="536.88" font-size="12" text-anchor="start" fill="#14532d">thẻ trắng (stillBlank)</text>
+<rect x="666" y="478" width="264" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="674" y="512.04" font-size="12" text-anchor="start" fill="#1e293b">Thẻ dùng lại được ngay, thử lại cùng</text>
+<text x="674" y="528.6" font-size="12" text-anchor="start" fill="#1e293b">người với cùng thẻ trắng đó.</text>
+<rect x="30" y="558" width="180" height="76" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="575.48" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Bước 4–6</text>
+<text x="38" y="592.04" font-size="12" text-anchor="start" fill="#1e293b">rút thẻ / lỗi APDU</text>
+<text x="38" y="608.5999999999999" font-size="12" text-anchor="start" fill="#1e293b">sau INIT_CARD</text>
+<text x="38" y="625.1599999999999" font-size="12" text-anchor="start" fill="#1e293b">(test: cắt ở INS 0x40)</text>
+<rect x="214" y="558" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="222" y="583.76" font-size="12" text-anchor="start" fill="#1e293b">ACTIVE nhưng ghi dở:</text>
+<text x="222" y="600.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">thiếu INFO, CONTACT,</text>
+<text x="222" y="616.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">và ảnh</text>
+<rect x="368" y="558" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="376" y="592.0400000000001" font-size="12" text-anchor="start" fill="#1e293b">không đổi</text>
+<text x="376" y="608.6" font-size="12" text-anchor="start" fill="#1e293b">(thẻ cũ vẫn ACTIVE)</text>
+<rect x="522" y="558" width="140" height="76" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="530" y="592.0400000000001" font-size="12" text-anchor="start" fill="#7f1d1d">Problem.CARD</text>
+<text x="530" y="608.6" font-size="12" text-anchor="start" fill="#7f1d1d">cardTouched = true</text>
+<rect x="666" y="558" width="264" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="674" y="575.48" font-size="12" text-anchor="start" fill="#1e293b">failed(…, true): PHẢI rút và bỏ thẻ dở.</text>
+<text x="674" y="592.04" font-size="12" text-anchor="start" fill="#1e293b">Cắm lại: NOT_GENUINE nếu mã SV có dòng</text>
+<text x="674" y="608.5999999999999" font-size="12" text-anchor="start" fill="#1e293b">cũ, NOT_REGISTERED nếu chưa có dòng nào.</text>
+<text x="674" y="625.1599999999999" font-size="12" text-anchor="start" fill="#1e293b">Người khác cắm vào: NOT_BLANK.</text>
+<rect x="30" y="638" width="180" height="76" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="663.76" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Bước 7 · AUTH_CARD</text>
+<text x="38" y="680.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">chữ ký không khớp</text>
+<text x="38" y="696.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">khóa vừa đọc từ thẻ</text>
+<rect x="214" y="638" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="222" y="672.0400000000001" font-size="12" text-anchor="start" fill="#1e293b">ACTIVE, đủ dữ liệu</text>
+<text x="222" y="688.6" font-size="12" text-anchor="start" fill="#1e293b">nhưng không đáng tin</text>
+<rect x="368" y="638" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="376" y="672.0400000000001" font-size="12" text-anchor="start" fill="#1e293b">không đổi</text>
+<text x="376" y="688.6" font-size="12" text-anchor="start" fill="#1e293b">(chưa ghi sổ)</text>
+<rect x="522" y="638" width="140" height="76" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="530" y="672.0400000000001" font-size="12" text-anchor="start" fill="#7f1d1d">Problem.CARD</text>
+<text x="530" y="688.6" font-size="12" text-anchor="start" fill="#7f1d1d">cardTouched = true</text>
+<rect x="666" y="638" width="264" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="674" y="663.76" font-size="12" text-anchor="start" fill="#1e293b">Bỏ thẻ này (nghi thẻ giả hoặc chip lỗi),</text>
+<text x="674" y="680.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">cấp lại cho cùng người bằng thẻ khác.</text>
+<text x="674" y="696.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">CSDL chưa có gì cần dọn.</text>
+<rect x="30" y="718" width="180" height="76" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="743.76" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Bước 8 · ghi sổ</text>
+<text x="38" y="760.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">CSDL lỗi giữa giao dịch</text>
+<text x="38" y="776.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">(test: trigger giả lập)</text>
+<rect x="214" y="718" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="222" y="752.0400000000001" font-size="12" text-anchor="start" fill="#1e293b">ACTIVE, đủ dữ liệu,</text>
+<text x="222" y="768.6" font-size="12" text-anchor="start" fill="#1e293b">nhưng CSDL không biết</text>
+<rect x="368" y="718" width="150" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="376" y="743.76" font-size="12" text-anchor="start" fill="#1e293b">ROLLBACK: không có</text>
+<text x="376" y="760.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">dòng mới; thẻ cũ KHÔNG</text>
+<text x="376" y="776.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">bị REVOKED oan</text>
+<rect x="522" y="718" width="140" height="76" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="530" y="752.0400000000001" font-size="12" text-anchor="start" fill="#7f1d1d">Problem.DATABASE</text>
+<text x="530" y="768.6" font-size="12" text-anchor="start" fill="#7f1d1d">cardTouched = true</text>
+<rect x="666" y="718" width="264" height="76" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="674" y="743.76" font-size="12" text-anchor="start" fill="#1e293b">Bỏ thẻ này: khóa của nó không có trong</text>
+<text x="674" y="760.3199999999999" font-size="12" text-anchor="start" fill="#1e293b">CSDL nên chưa dùng được. Sửa CSDL rồi</text>
+<text x="674" y="776.8799999999999" font-size="12" text-anchor="start" fill="#1e293b">cấp lại bằng thẻ khác.</text>
+<rect x="30" y="802" width="900" height="46" rx="8" fill="#fffbeb" stroke="#a16207" stroke-width="1.5"/>
+<text x="44" y="821.0400000000001" font-size="12" text-anchor="start" font-weight="700" fill="#713f12">Màn "Phát hành" (một thẻ) đi hơi khác: hồ sơ sinh_vien được ghi TRƯỚC khi đụng thẻ, còn AUTH_CARD chạy SAU khi ghi sổ</text>
+<text x="44" y="837.6" font-size="12" text-anchor="start" fill="#713f12">(bằng khóa đọc lại từ CSDL); nếu không đạt thì báo "Phát hành xong nhưng xác thực RSA không đạt".</text>
+<text x="480" y="868" font-size="11" text-anchor="middle" fill="#64748b">Mã: StudentCard.initCard (dòng state = STATE_ACTIVE) · CardIssuer.issue/stillBlank/Problem · CardRepository.saveIssuedCard · test: BatchLockTest.failuresPartWay</text>
+</svg>

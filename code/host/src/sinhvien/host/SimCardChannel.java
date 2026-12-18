@@ -41,14 +41,30 @@ public class SimCardChannel implements ApduChannel {
 
     /** adminPuk (>= 12 ký tự) có thể null: khi đó thẻ không có đường khôi phục PIN quản trị bị khóa. */
     public SimCardChannel(byte[] appletAid, String adminPin, String adminPuk) {
+        this(appletAid, adminPin, adminPuk, null);
+    }
+
+    /**
+     * kdfIter (1..10000) có thể null = applet dùng mặc định 1000 vòng. Dữ liệu cài đặt:
+     * PIN quản trị [| 00 | PUK quản trị] [| 00 | số vòng PBKDF2 dạng chữ số]; không có PUK mà có số vòng thì "PIN 00 00 vòng".
+     */
+    public SimCardChannel(byte[] appletAid, String adminPin, String adminPuk, Integer kdfIter) {
         aid = new AID(appletAid, (short) 0, (byte) appletAid.length);
         byte[] pin = adminPin.getBytes(StandardCharsets.US_ASCII);
-        if (adminPuk != null) {
-            // dữ liệu = PIN | 00 | PUK quản trị
-            byte[] puk = adminPuk.getBytes(StandardCharsets.US_ASCII);
-            byte[] both = new byte[pin.length + 1 + puk.length];
-            System.arraycopy(pin, 0, both, 0, pin.length);
-            System.arraycopy(puk, 0, both, pin.length + 1, puk.length);
+        if (adminPuk != null || kdfIter != null) {
+            byte[] puk = adminPuk == null ? new byte[0] : adminPuk.getBytes(StandardCharsets.US_ASCII);
+            byte[] it = kdfIter == null ? new byte[0] : String.valueOf(kdfIter).getBytes(StandardCharsets.US_ASCII);
+            byte[] both = new byte[pin.length + 1 + puk.length + (it.length > 0 ? 1 + it.length : 0)];
+            int q = 0;
+            System.arraycopy(pin, 0, both, q, pin.length);
+            q += pin.length;
+            both[q++] = 0;
+            System.arraycopy(puk, 0, both, q, puk.length);
+            q += puk.length;
+            if (it.length > 0) {
+                both[q++] = 0;
+                System.arraycopy(it, 0, both, q, it.length);
+            }
             pin = both;
         }
         // Tham số cài đặt đúng định dạng TH4: [Li][AID][Lc=0][La][PIN quản trị (| 00 | PUK quản trị)]

@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="710" viewBox="0 0 900 710" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="710" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 3. Truy vết: yêu cầu của cô → code → test → tài liệu</text>
+  <rect x="12" y="52" width="876" height="34" rx="8" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="24" y="74" text-anchor="start" font-size="13" font-weight="700" fill="#312e81">Yêu cầu của cô</text>
+  <text x="296" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Code</text>
+  <text x="352" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Test</text>
+  <text x="420" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Tài liệu</text>
+  <text x="488" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Demo</text>
+  <text x="585" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Trạng thái</text>
+  <text x="662" y="74" text-anchor="start" font-size="13" font-weight="700" fill="#312e81">Ghi chú</text>
+  <rect x="12" y="96" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="102" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R1</text>
+  <text x="60" y="118" font-size="13" fill="#1f2937">Phân quyền, admin ở desktop</text>
+  <circle cx="296" cy="113" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="113" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="102" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">01</text>
+  <circle cx="488" cy="113" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="101" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="118" font-size="12" fill="#475569">Swing desktop; chưa có app mobile</text>
+  <rect x="18" y="136" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R2</text>
+  <text x="60" y="152" font-size="13" fill="#1f2937">Validate hồ sơ + ảnh</text>
+  <circle cx="296" cy="147" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="147" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="136" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">06</text>
+  <circle cx="488" cy="147" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="135" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="152" font-size="12" fill="#475569">25 + 9 mục kiểm dữ liệu, ảnh</text>
+  <rect x="12" y="164" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="170" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R3</text>
+  <text x="60" y="186" font-size="13" fill="#1f2937">PIN mặc định, đổi lần đầu</text>
+  <circle cx="296" cy="181" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="181" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="170" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">04</text>
+  <circle cx="488" cy="181" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="169" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="186" font-size="12" fill="#475569">mã 6986 đến khi đổi PIN</text>
+  <rect x="18" y="204" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R4</text>
+  <text x="60" y="220" font-size="13" fill="#1f2937">Ảnh + dữ liệu: thẻ và CSDL</text>
+  <circle cx="296" cy="215" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="215" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="204" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">02</text>
+  <circle cx="488" cy="215" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="203" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="220" font-size="12" fill="#475569">CCCD, thường trú chỉ ở CSDL</text>
+  <rect x="12" y="232" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="238" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R5</text>
+  <text x="60" y="254" font-size="13" fill="#1f2937">Ảnh mã hóa, DEK, escrow</text>
+  <circle cx="296" cy="249" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="249" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="238" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">03</text>
+  <circle cx="488" cy="249" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="237" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="254" font-size="12" fill="#475569">phải sao lưu escrow.key</text>
+  <rect x="18" y="272" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R6</text>
+  <text x="60" y="288" font-size="13" fill="#1f2937">KDF PBKDF2 có salt + vòng</text>
+  <circle cx="296" cy="283" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="283" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="272" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">03</text>
+  <circle cx="488" cy="283" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="488" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="520" y="271" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="288" font-size="12" fill="#475569">chạy trên thẻ, 1000 vòng</text>
+  <rect x="12" y="300" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="306" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R7</text>
+  <text x="60" y="322" font-size="13" fill="#1f2937">Số thẻ đơn vị-ngày-thứ tự</text>
+  <circle cx="296" cy="317" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="317" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="306" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">05</text>
+  <circle cx="488" cy="317" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="305" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="322" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="322" font-size="12" fill="#475569">KMA-yyyyMMdd-NNNNNN</text>
+  <rect x="18" y="340" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R8</text>
+  <text x="60" y="356" font-size="13" fill="#1f2937">Xác thực RSA, nhiều thẻ</text>
+  <circle cx="296" cy="351" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="351" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="340" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">05</text>
+  <circle cx="488" cy="351" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="488" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="520" y="339" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="356" font-size="12" fill="#475569">JCIDE thật: Stop/Run bằng tay</text>
+  <rect x="12" y="368" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="374" width="32" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R9</text>
+  <text x="60" y="390" font-size="13" fill="#1f2937">Sai PIN 3 lần là khóa</text>
+  <circle cx="296" cy="385" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="385" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="374" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">04</text>
+  <circle cx="488" cy="385" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="488" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="520" y="373" width="130" height="24" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="585" y="390" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <text x="662" y="390" font-size="12" fill="#475569">63C2 → 63C1 → 6983, PUK mở</text>
+  <rect x="18" y="408" width="40" height="22" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="38" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">R10</text>
+  <text x="68" y="424" font-size="13" fill="#1f2937">Báo cáo: demo, vấn đáp, quiz</text>
+  <circle cx="296" cy="419" r="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="296" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">–</text>
+  <circle cx="352" cy="419" r="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="352" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">–</text>
+  <rect x="397" y="408" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">07</text>
+  <circle cx="488" cy="419" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="488" y="424" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="520" y="407" width="130" height="24" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="585" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Một phần</text>
+  <text x="662" y="424" font-size="12" fill="#475569">tài liệu đủ; chưa tập bấm giờ</text>
+  <rect x="12" y="450" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="456" width="32" height="22" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="34" y="472" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">+</text>
+  <text x="60" y="472" font-size="13" fill="#1f2937">Demo nhiều trường hợp</text>
+  <circle cx="296" cy="467" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="472" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="467" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="352" y="472" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <rect x="397" y="456" width="46" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="420" y="472" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">07</text>
+  <circle cx="488" cy="467" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="488" y="472" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="520" y="455" width="130" height="24" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="585" y="472" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Một phần</text>
+  <text x="662" y="472" font-size="12" fill="#475569">cấp hàng loạt trên thẻ giả lập</text>
+  <rect x="18" y="490" width="32" height="22" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="34" y="506" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">+</text>
+  <text x="60" y="506" font-size="13" fill="#1f2937">Thống nhất chức năng nhóm</text>
+  <circle cx="296" cy="501" r="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="296" y="506" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">–</text>
+  <circle cx="352" cy="501" r="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="352" y="506" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">–</text>
+  <rect x="397" y="490" width="46" height="22" rx="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="420" y="506" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">—</text>
+  <circle cx="488" cy="501" r="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="488" y="506" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">–</text>
+  <rect x="520" y="489" width="130" height="24" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="585" y="506" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Chưa</text>
+  <text x="662" y="506" font-size="12" fill="#475569">mới có bản phân công đề xuất</text>
+  <rect x="12" y="518" width="876" height="34" fill="#f8fafc"/>
+  <rect x="18" y="524" width="32" height="22" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="34" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">+</text>
+  <text x="60" y="540" font-size="13" fill="#1f2937">Thống kê bảng điểm</text>
+  <circle cx="296" cy="535" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="296" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <circle cx="352" cy="535" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="352" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="397" y="524" width="46" height="22" rx="11" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="420" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">—</text>
+  <circle cx="488" cy="535" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="488" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="520" y="523" width="130" height="24" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="585" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Một phần</text>
+  <text x="662" y="540" font-size="12" fill="#475569">chỉ có thống kê nạp/chi</text>
+  <rect x="18" y="572" width="32" height="22" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+  <text x="34" y="588" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">JC</text>
+  <text x="60" y="588" font-size="13" fill="#1f2937">Chạy JCIDE / thẻ thật</text>
+  <circle cx="296" cy="583" r="11" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="296" y="588" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">✓</text>
+  <circle cx="352" cy="583" r="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="352" y="588" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">!</text>
+  <rect x="397" y="572" width="46" height="22" rx="11" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="420" y="588" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">—</text>
+  <circle cx="488" cy="583" r="11" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="488" y="588" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">✗</text>
+  <rect x="520" y="571" width="130" height="24" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="585" y="588" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Chưa</text>
+  <text x="662" y="588" font-size="12" fill="#475569">mới jCardSim + CAP + verifier</text>
+  <line x1="12" y1="610" x2="888" y2="610" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="28" cy="628" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="28" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">✓</text>
+  <text x="44" y="633" font-size="12.5" fill="#334155">có đủ</text>
+  <circle cx="111" cy="628" r="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="111" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">!</text>
+  <text x="127" y="633" font-size="12.5" fill="#334155">một phần / hạn chế</text>
+  <circle cx="280" cy="628" r="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="280" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">✗</text>
+  <text x="296" y="633" font-size="12.5" fill="#334155">chưa có</text>
+  <circle cx="376" cy="628" r="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="376" y="633" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">–</text>
+  <text x="392" y="633" font-size="12.5" fill="#334155">không áp dụng</text>
+  <text x="508" y="633" font-size="12.5" fill="#334155">Ô Tài liệu: số = thư mục 01–08</text>
+  <rect x="18" y="648" width="141" height="22" rx="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="88.5" y="663" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Đã làm + đã test</text>
+  <rect x="173" y="648" width="69" height="22" rx="11" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="207.5" y="663" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Đã làm</text>
+  <rect x="256" y="648" width="84" height="22" rx="11" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="298" y="663" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Một phần</text>
+  <rect x="354" y="648" width="55" height="22" rx="11" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="381.5" y="663" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">Chưa</text>
+  <text x="429" y="663" font-size="12.5" fill="#334155">+ = ý khác của cô · JC = việc thêm của nhóm</text>
+  <text x="18" y="690" font-size="12.5" fill="#64748b">Tên file code và tên test cụ thể nằm trong bảng truy vết ở mục 4 của README.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker>
+    <marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="900" height="570" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 1. Ẩn dụ: két sắt, chìa chính và các hộp đựng chìa</text>
+
+  <!-- ba hộp đựng chìa -->
+  <rect x="30" y="64" width="350" height="106" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="46" y="90" font-size="16" font-weight="700" fill="#713f12">① Hộp chìa số PIN</text>
+  <text x="46" y="112" font-size="13" fill="#713f12">Mở bằng PIN (6 số). Sai 3 lần thì hộp tự khóa.</text>
+  <text x="46" y="132" font-size="13" fill="#713f12">PIN KHÔNG mở két, chỉ mở hộp này.</text>
+  <rect x="46" y="142" width="116" height="22" rx="6" fill="#ffffff" stroke="#a16207"/>
+  <text x="104" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">dekByPin</text>
+
+  <rect x="30" y="186" width="350" height="106" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="46" y="212" font-size="16" font-weight="700" fill="#4c1d95">② Hộp chìa dự phòng PUK</text>
+  <text x="46" y="234" font-size="13" fill="#4c1d95">Mở bằng PUK (8 số, in trên phiếu giấy).</text>
+  <text x="46" y="254" font-size="13" fill="#4c1d95">Quên PIN thì dùng hộp này. Sai 5 lần khóa thẻ.</text>
+  <rect x="46" y="264" width="116" height="22" rx="6" fill="#ffffff" stroke="#6d28d9"/>
+  <text x="104" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">dekByPuk</text>
+
+  <rect x="30" y="308" width="350" height="106" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="46" y="334" font-size="16" font-weight="700" fill="#1e3a8a">③ Hộp niêm phong ở phòng bảo vệ trường</text>
+  <text x="46" y="356" font-size="13" fill="#1e3a8a">Mở bằng chìa riêng của từng thẻ (RK) do máy</text>
+  <text x="46" y="376" font-size="13" fill="#1e3a8a">trường giữ. Dùng khi quên cả PIN lẫn PUK.</text>
+  <rect x="46" y="386" width="116" height="22" rx="6" fill="#ffffff" stroke="#1d4ed8"/>
+  <text x="104" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">dekByEsc</text>
+
+  <!-- chìa chính -->
+  <rect x="448" y="168" width="150" height="130" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="523" y="196" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">CHÌA CHÍNH</text>
+  <text x="523" y="218" text-anchor="middle" font-size="18" font-weight="700" fill="#7f1d1d">DEK</text>
+  <text x="523" y="242" text-anchor="middle" font-size="12" fill="#7f1d1d">16 byte ngẫu nhiên,</text>
+  <text x="523" y="260" text-anchor="middle" font-size="12" fill="#7f1d1d">sinh ngay trên thẻ</text>
+  <text x="523" y="278" text-anchor="middle" font-size="12" fill="#7f1d1d">lúc phát hành</text>
+
+  <!-- mũi tên hộp -> chìa -->
+  <line x1="380" y1="117" x2="446" y2="196" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="380" y1="239" x2="446" y2="233" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="380" y1="361" x2="446" y2="270" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <text x="523" y="150" text-anchor="middle" font-size="12" fill="#374151">trong mỗi hộp có 1 bản sao chìa chính</text>
+
+  <!-- két sắt -->
+  <rect x="668" y="86" width="204" height="296" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="770" y="116" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">KÉT SẮT</text>
+  <text x="770" y="136" text-anchor="middle" font-size="12" fill="#1e3a8a">= dữ liệu đã mã hóa AES-128-CBC</text>
+  <rect x="690" y="150" width="160" height="40" rx="8" fill="#fce7f3" stroke="#be185d"/>
+  <text x="770" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">INFO · 480 byte</text>
+  <text x="770" y="184" text-anchor="middle" font-size="11" fill="#831843">họ tên, lớp, ngày sinh…</text>
+  <rect x="690" y="200" width="160" height="40" rx="8" fill="#fce7f3" stroke="#be185d"/>
+  <text x="770" y="218" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">CONTACT · 240 byte</text>
+  <text x="770" y="234" text-anchor="middle" font-size="11" fill="#831843">quê quán, SĐT, email</text>
+  <rect x="690" y="250" width="160" height="40" rx="8" fill="#fce7f3" stroke="#be185d"/>
+  <text x="770" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">PHOTO · 7 680 byte</text>
+  <text x="770" y="284" text-anchor="middle" font-size="11" fill="#831843">ảnh chân dung</text>
+  <circle cx="770" cy="332" r="22" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="770" cy="328" r="6" fill="#1d4ed8"/>
+  <path d="M 770 332 L 770 346" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="770" y="372" text-anchor="middle" font-size="11" fill="#1e3a8a">ổ khóa của két chỉ vừa DEK</text>
+
+  <line x1="598" y1="233" x2="666" y2="233" stroke="#b91c1c" stroke-width="3" marker-end="url(#mr)"/>
+  <text x="632" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">mở két</text>
+
+  <!-- hai khung kết luận -->
+  <rect x="30" y="440" width="415" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="46" y="466" font-size="15" font-weight="700" fill="#14532d">Thiết kế của nhóm: PIN mở hộp, hộp chứa chìa</text>
+  <text x="46" y="488" font-size="13" fill="#14532d">• Đổi PIN = thay ổ khóa hộp PIN. Két không bị động đến.</text>
+  <text x="46" y="508" font-size="13" fill="#14532d">• Quên PIN còn hộp PUK; quên cả hai còn hộp niêm phong.</text>
+  <text x="46" y="528" font-size="13" fill="#14532d">• Chìa chính DEK không bao giờ đổi, nên dữ liệu còn nguyên.</text>
+
+  <rect x="460" y="440" width="410" height="112" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="476" y="466" font-size="15" font-weight="700" fill="#7f1d1d">Cách ngây thơ: lấy thẳng PIN làm chìa két</text>
+  <text x="476" y="488" font-size="13" fill="#7f1d1d">• Đổi PIN = đổ hết két ra, xếp lại bằng chìa mới (8,4 KB).</text>
+  <text x="476" y="508" font-size="13" fill="#7f1d1d">• Chỉ có 1 chìa: quên PIN là mất hết, không có dự phòng.</text>
+  <text x="476" y="528" font-size="13" fill="#7f1d1d">• PIN 6 số chỉ ~20 bit: đoán ra PIN là mở được két.</text>
+</svg>

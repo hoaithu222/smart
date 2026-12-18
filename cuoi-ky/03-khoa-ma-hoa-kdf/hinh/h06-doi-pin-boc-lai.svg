@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker>
+    <marker id="mo" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#c2410c"/></marker>
+  </defs>
+  <rect width="900" height="720" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 6. Đổi PIN = bọc lại DEK, dữ liệu không đổi một byte</text>
+
+  <!-- tiêu đề cột -->
+  <text x="135" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">TRƯỚC (PIN cũ)</text>
+  <text x="450" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">CHANGE_PIN (lệnh B0 22) làm gì?</text>
+  <text x="765" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">SAU (PIN mới)</text>
+
+  <!-- cột trái -->
+  <rect x="20" y="82" width="230" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="135" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">OwnerPIN(pin)</text>
+  <text x="135" y="126" text-anchor="middle" font-size="12" fill="#7c2d12">H('P' ‖ DK_cũ)</text>
+  <text x="135" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">SẼ ĐỔI</text>
+  <rect x="20" y="164" width="230" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="135" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">dekByPin</text>
+  <text x="135" y="208" text-anchor="middle" font-size="12" fill="#7c2d12">AES-ECB(KEK_cũ, DEK)</text>
+  <text x="135" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">SẼ ĐỔI</text>
+  <rect x="20" y="246" width="230" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="135" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">dekByPuk · dekByEsc</text>
+  <text x="135" y="290" text-anchor="middle" font-size="12" fill="#14532d">bọc bằng PUK / RK</text>
+  <text x="135" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">GIỮ NGUYÊN</text>
+  <rect x="20" y="328" width="230" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="135" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">DEK (16 B)</text>
+  <text x="135" y="372" text-anchor="middle" font-size="12" fill="#7f1d1d">khóa thật của dữ liệu</text>
+  <text x="135" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">GIỮ NGUYÊN</text>
+  <rect x="20" y="410" width="230" height="70" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="135" y="434" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">INFO · CONTACT · PHOTO</text>
+  <text x="135" y="454" text-anchor="middle" font-size="12" fill="#831843">8 400 byte bản mã</text>
+  <text x="135" y="472" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">GIỮ NGUYÊN</text>
+
+  <!-- cột phải -->
+  <rect x="650" y="82" width="230" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="765" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">OwnerPIN(pin)</text>
+  <text x="765" y="126" text-anchor="middle" font-size="12" fill="#7c2d12">H('P' ‖ DK_mới)</text>
+  <text x="765" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">ĐÃ ĐỔI · đếm sai về 3</text>
+  <rect x="650" y="164" width="230" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="765" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">dekByPin</text>
+  <text x="765" y="208" text-anchor="middle" font-size="12" fill="#7c2d12">AES-ECB(KEK_mới, DEK)</text>
+  <text x="765" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">ĐÃ ĐỔI</text>
+  <rect x="650" y="246" width="230" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="765" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">dekByPuk · dekByEsc</text>
+  <text x="765" y="290" text-anchor="middle" font-size="12" fill="#14532d">y hệt như trước</text>
+  <text x="765" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">KHÔNG ĐỤNG</text>
+  <rect x="650" y="328" width="230" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="765" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">DEK (16 B)</text>
+  <text x="765" y="372" text-anchor="middle" font-size="12" fill="#7f1d1d">cùng giá trị</text>
+  <text x="765" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">KHÔNG ĐỔI</text>
+  <rect x="650" y="410" width="230" height="70" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="765" y="434" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">INFO · CONTACT · PHOTO</text>
+  <text x="765" y="454" text-anchor="middle" font-size="12" fill="#831843">cùng từng byte bản mã</text>
+  <text x="765" y="472" text-anchor="middle" font-size="11" font-weight="700" fill="#be185d">KHÔNG PHẢI MÃ LẠI</text>
+
+  <!-- cột giữa: các bước -->
+  <rect x="268" y="82" width="364" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="102" font-size="12.5" font-weight="700" fill="#1f2937">① checkSecret(pin, PIN cũ)  · PBKDF2 lần 1</text>
+  <text x="280" y="120" font-size="11.5" fill="#334155">sai → 63Cx / 6983, dừng; đúng → giữ DK trong RAM</text>
+  <rect x="268" y="136" width="364" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="156" font-size="12.5" font-weight="700" fill="#1f2937">② dkToKek → unwrapDek(dekByPin)</text>
+  <text x="280" y="174" font-size="11.5" fill="#334155">DEK mở trong RAM phiên (khóa dek)</text>
+  <rect x="268" y="190" width="364" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="210" font-size="12.5" font-weight="700" fill="#1f2937">③ Lần đầu: PIN mới = PIN cũ?</text>
+  <text x="280" y="228" font-size="11.5" fill="#334155">có → dek.clearKey(), trả 6A80 (không đổi gì)</text>
+  <rect x="268" y="244" width="364" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="264" font-size="12.5" font-weight="700" fill="#1f2937">④ deriveDk(PIN mới)  · PBKDF2 lần 2</text>
+  <text x="280" y="282" font-size="11.5" fill="#334155">chạy NGOÀI giao dịch (giao dịch chỉ bao các lần ghi)</text>
+  <rect x="268" y="298" width="364" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="318" font-size="12.5" font-weight="700" fill="#1f2937">⑤ Bọc lại: wrapDekInto(tmp, OFF_K)</text>
+  <text x="280" y="336" font-size="11.5" fill="#334155">tmp ← AES-ECB(KEK_mới, DEK); tính H('P' ‖ DK_mới)</text>
+  <rect x="268" y="352" width="364" height="76" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="280" y="372" font-size="12.5" font-weight="700" fill="#7c2d12">⑥ beginTransaction … commitTransaction</text>
+  <text x="280" y="391" font-size="12" font-family="Consolas, monospace" fill="#7c2d12">dekByPin  ← bản bọc mới (16 B)</text>
+  <text x="280" y="407" font-size="12" font-family="Consolas, monospace" fill="#7c2d12">pin.update(H('P'‖DK_mới))   (32 B)</text>
+  <text x="280" y="423" font-size="12" font-family="Consolas, monospace" fill="#7c2d12">pinMustChange ← false (cờ 1 B)</text>
+  <rect x="268" y="436" width="364" height="44" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="280" y="455" font-size="12.5" font-weight="700" fill="#1f2937">⑦ pin.check(...) mở lại phiên bằng PIN mới</text>
+  <text x="280" y="472" font-size="11.5" fill="#334155">(update() bỏ cờ "đã xác thực"; reopen = true)</text>
+
+  <line x1="252" y1="282" x2="266" y2="282" stroke="#c2410c" stroke-width="3" marker-end="url(#mo)"/>
+  <line x1="634" y1="282" x2="648" y2="282" stroke="#c2410c" stroke-width="3" marker-end="url(#mo)"/>
+
+  <!-- so sánh dưới -->
+  <rect x="20" y="500" width="425" height="200" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="34" y="526" font-size="15" font-weight="700" fill="#14532d">Thiết kế của nhóm (PIN → DK → KEK → bọc DEK)</text>
+  <text x="34" y="550" font-size="13" fill="#14532d">• Thay khoảng 49 byte: dekByPin 16 + OwnerPIN 32 + 1 cờ.</text>
+  <text x="34" y="572" font-size="13" fill="#14532d">• Cả ba cùng thành công hoặc cùng hoàn tác (giao dịch).</text>
+  <text x="34" y="594" font-size="13" fill="#14532d">• Rút thẻ giữa chừng: vẫn dùng được PIN CŨ, không mất gì.</text>
+  <text x="34" y="616" font-size="13" fill="#14532d">• Hai lần PBKDF2 (PIN cũ, PIN mới) nên lệnh này chậm hơn</text>
+  <text x="34" y="634" font-size="13" fill="#14532d">  VERIFY_PIN khoảng gấp đôi.</text>
+  <text x="34" y="658" font-size="13" fill="#14532d">• PUK và escrow KHÔNG bị ảnh hưởng: vẫn mở ra đúng DEK cũ.</text>
+  <text x="34" y="682" font-size="13" font-weight="700" fill="#14532d">• Dữ liệu cũ đọc được ngay với PIN mới (FeatureTest kiểm).</text>
+
+  <rect x="460" y="500" width="420" height="200" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="474" y="526" font-size="15" font-weight="700" fill="#7f1d1d">Cách ngây thơ (PIN = khóa AES của dữ liệu)</text>
+  <text x="474" y="550" font-size="13" fill="#7f1d1d">• Đổi PIN: đọc 8 400 byte, giải bằng khóa cũ, mã lại bằng</text>
+  <text x="474" y="568" font-size="13" fill="#7f1d1d">  khóa mới, ghi lại: 35 khối APDU 240 byte, rất chậm.</text>
+  <text x="474" y="592" font-size="13" fill="#7f1d1d">• Mất điện giữa chừng: nửa cũ nửa mới, dữ liệu hỏng vĩnh viễn.</text>
+  <text x="474" y="616" font-size="13" fill="#7f1d1d">• Không có PUK, không có escrow: mỗi bản sao khóa cần một</text>
+  <text x="474" y="634" font-size="13" fill="#7f1d1d">  bản mã hóa riêng của TOÀN BỘ dữ liệu.</text>
+  <text x="474" y="658" font-size="13" fill="#7f1d1d">• Khóa dữ liệu = PIN 6 số = chỉ ~20 bit.</text>
+  <text x="474" y="682" font-size="13" font-weight="700" fill="#7f1d1d">• Không đáp ứng yêu cầu R5 của cô.</text>
+</svg>

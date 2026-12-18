@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="542" viewBox="0 0 900 542" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="900" height="542" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Hình 1. Đồng hồ demo: 17 phút 15 giây kịch bản + 2 phút 45 giây dự phòng</text>
+<text x="450" y="56" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">Mỗi ô là một bước B0 đến B11 trong kich-ban-demo.md. Thanh dài 20 phút (giới hạn cô cho).</text>
+<rect x="40.0" y="80" width="30.8" height="54" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="55.4" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">0</text>
+<rect x="70.8" y="80" width="71.8" height="54" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="106.6" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">1</text>
+<rect x="142.5" y="80" width="71.8" height="54" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="178.4" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">2</text>
+<rect x="214.3" y="80" width="71.8" height="54" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="250.1" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">3</text>
+<rect x="286.0" y="80" width="92.3" height="54" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="332.1" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">4</text>
+<rect x="378.3" y="80" width="71.8" height="54" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="414.1" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">5</text>
+<rect x="450.0" y="80" width="71.8" height="54" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="485.9" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">6</text>
+<rect x="521.8" y="80" width="61.5" height="54" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="552.5" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">7</text>
+<rect x="583.3" y="80" width="61.5" height="54" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="614.0" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">8</text>
+<rect x="644.8" y="80" width="51.3" height="54" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="670.4" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">9</text>
+<rect x="696.0" y="80" width="30.8" height="54" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="711.4" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">10</text>
+<rect x="726.8" y="80" width="20.5" height="54" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="737.0" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">11</text>
+<rect x="747.3" y="80" width="112.8" height="54" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="803.6" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">dự phòng</text>
+<text x="803.6" y="124" text-anchor="middle" font-size="13" font-weight="400" fill="#7f1d1d">2:45</text>
+<line x1="40" y1="146" x2="860" y2="146" stroke="#334155" stroke-width="2"/>
+<line x1="40" y1="146" x2="40" y2="156" stroke="#334155" stroke-width="2"/>
+<text x="40" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">0 phút</text>
+<line x1="81" y1="146" x2="81" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="122" y1="146" x2="122" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="163" y1="146" x2="163" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="204" y1="146" x2="204" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="245" y1="146" x2="245" y2="156" stroke="#334155" stroke-width="2"/>
+<text x="245" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">5 phút</text>
+<line x1="286" y1="146" x2="286" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="327" y1="146" x2="327" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="368" y1="146" x2="368" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="409" y1="146" x2="409" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="450" y1="146" x2="450" y2="156" stroke="#334155" stroke-width="2"/>
+<text x="450" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">10 phút</text>
+<line x1="491" y1="146" x2="491" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="532" y1="146" x2="532" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="573" y1="146" x2="573" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="614" y1="146" x2="614" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="655" y1="146" x2="655" y2="156" stroke="#334155" stroke-width="2"/>
+<text x="655" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">15 phút</text>
+<line x1="696" y1="146" x2="696" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="737" y1="146" x2="737" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="778" y1="146" x2="778" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="819" y1="146" x2="819" y2="152" stroke="#334155" stroke-width="2"/>
+<line x1="860" y1="146" x2="860" y2="156" stroke="#334155" stroke-width="2"/>
+<text x="860" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">20 phút</text>
+<line x1="747.3" y1="74" x2="747.3" y2="186" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="741.3" y="202" text-anchor="end" font-size="13" font-weight="700" fill="#b91c1c">17:15 hết kịch bản</text>
+<text x="40" y="224" text-anchor="start" font-size="12" font-weight="400" fill="#475569">Chú giải: màu = nhóm nội dung (xanh dương mở đầu và phân quyền, hồng kiểm dữ liệu, xanh lá phát hành, vàng vòng đời PIN, tím RSA, xám CSDL và kết)</text>
+<rect x="40" y="240" width="16" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="66" y="254" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B0 · 0:00 · 0:45 · Mở đầu, cắm thẻ trắng</text>
+<rect x="40" y="268" width="16" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="66" y="282" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B1 · 0:45 · 1:45 · Phân quyền, ma trận</text>
+<rect x="40" y="296" width="16" height="16" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="66" y="310" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B2 · 2:30 · 1:45 · Kiểm dữ liệu, ảnh giả</text>
+<rect x="40" y="324" width="16" height="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="66" y="338" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B3 · 4:15 · 1:45 · Phát hành, PIN mặc định</text>
+<rect x="40" y="352" width="16" height="16" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="66" y="366" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B4 · 6:00 · 2:15 · Chưa đổi PIN: 6986</text>
+<rect x="40" y="380" width="16" height="16" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="66" y="394" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B5 · 8:15 · 1:45 · Sai PIN ×3, mở bằng PUK</text>
+<rect x="40" y="408" width="16" height="16" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="66" y="422" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B6 · 10:00 · 1:45 · Quên PUK: escrow</text>
+<rect x="470" y="240" width="16" height="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="496" y="254" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B7 · 11:45 · 1:30 · RSA, thẻ giả</text>
+<rect x="470" y="268" width="16" height="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="496" y="282" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B8 · 13:15 · 1:30 · Cấp nhiều thẻ</text>
+<rect x="470" y="296" width="16" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="496" y="310" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B9 · 14:45 · 1:15 · Mở CSDL</text>
+<rect x="470" y="324" width="16" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="496" y="338" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B10 · 16:00 · 0:45 · Nhật ký APDU</text>
+<rect x="470" y="352" width="16" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="496" y="366" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B11 · 16:45 · 0:30 · Kết, nêu hạn chế thật</text>
+<rect x="470" y="380" width="16" height="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="496" y="394" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">17:15 · 2:45 · Dự phòng cho cô ngắt lời</text>
+<rect x="40" y="456" width="820" height="66" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="450" y="482.5" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">Luật giờ: trễ quá 30 giây thì cắt theo thứ tự B10, rồi B8, rồi phần thu ngân của B4.</text>
+<text x="450" y="504.5" text-anchor="middle" font-size="13" font-weight="400" fill="#713f12">Không bao giờ cắt B2, B3, B5, B6, B7. Người giữ giờ đọc mốc ở 2:30, 6:00, 10:00, 13:15, 16:45.</text>
+</svg>

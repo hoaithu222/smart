@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="780" viewBox="0 0 900 780" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="ay" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="ap2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker></defs>
+<rect width="900" height="780" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 6. Phát hành một thẻ: cái gì xuống thẻ, cái gì chỉ vào CSDL, cái gì từ thẻ đi lên</text>
+<rect x="14" y="48" width="230" height="30" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="129" y="67.16" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">CSDL (SQLite / SQL Server)</text>
+<rect x="335" y="48" width="230" height="30" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="450" y="67.16" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Máy tính (phần mềm quản trị)</text>
+<rect x="656" y="48" width="230" height="30" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="771" y="67.16" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">Thẻ (applet StudentCard)</text>
+<rect x="335" y="90" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="111.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">1. Kiểm thẻ và PIN quản trị</text>
+<text x="345" y="125.02" text-anchor="start" font-size="11" fill="#1e293b">status() phải là BLANK (state 0)</text>
+<text x="345" y="138.02" text-anchor="start" font-size="11" fill="#1e293b">verifyAdmin(PIN quản trị)</text>
+<rect x="656" y="90" width="230" height="62" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+<text x="666" y="118.34" text-anchor="start" font-size="12" font-weight="700" fill="#831843">Thẻ trắng, chưa có chủ</text>
+<text x="666" y="131.52" text-anchor="start" font-size="11" fill="#831843">sai PIN quản trị 5 lần: khóa (6983)</text>
+<line x1="567" y1="121" x2="654" y2="121" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="335" y="160" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="181.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">2. Ghi hồ sơ vào CSDL TRƯỚC</text>
+<text x="345" y="195.02" text-anchor="start" font-size="11" fill="#1e293b">upsertStudent(hồ sơ, ảnh)</text>
+<text x="345" y="208.02" text-anchor="start" font-size="11" fill="#1e293b">lúc này chưa đụng tới thẻ</text>
+<rect x="14" y="160" width="230" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="24" y="181.84" text-anchor="start" font-size="12" font-weight="700" fill="#14532d">sinh_vien (UPDATE rồi INSERT)</text>
+<text x="24" y="195.02" text-anchor="start" font-size="11" fill="#14532d">10 cột + so_cccd + dia_chi_thuong_tru</text>
+<text x="24" y="208.02" text-anchor="start" font-size="11" fill="#14532d">anh = AES-GCM "SBC1"</text>
+<line x1="333" y1="191" x2="246" y2="191" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<rect x="656" y="160" width="230" height="62" rx="8" fill="#fff5f5" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="666" y="188.34" text-anchor="start" font-size="12" font-weight="700" fill="#7f1d1d">CCCD và thường trú</text>
+<text x="666" y="201.52" text-anchor="start" font-size="11" fill="#7f1d1d">KHÔNG BAO GIỜ xuống thẻ</text>
+<path d="M618.2,183.2 L633.8,198.8 M633.8,183.2 L618.2,198.8" fill="none" stroke="#b91c1c" stroke-width="3.9000000000000004" stroke-linecap="round"/>
+<line x1="567" y1="191" x2="610" y2="191" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="335" y="230" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="251.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">3. Số thẻ và khóa khôi phục</text>
+<text x="345" y="265.02" text-anchor="start" font-size="11" fill="#1e293b">nextCardNo(...)</text>
+<text x="345" y="278.02" text-anchor="start" font-size="11" fill="#1e293b">RK = HMAC(khóa trường, số thẻ, nonce)</text>
+<rect x="14" y="230" width="230" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="24" y="251.84" text-anchor="start" font-size="12" font-weight="700" fill="#14532d">đọc MAX(so_the) trong ngày</text>
+<text x="24" y="265.02" text-anchor="start" font-size="11" fill="#14532d">số thẻ mới = số lớn nhất + 1</text>
+<text x="24" y="278.02" text-anchor="start" font-size="11" fill="#14532d">KMA-yyyyMMdd-NNNNNN</text>
+<line x1="246" y1="261" x2="333" y2="261" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="335" y="300" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="321.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">4. INIT_CARD</text>
+<text x="345" y="335.02" text-anchor="start" font-size="11" fill="#1e293b">initCard(mã SV, PIN, PUK,</text>
+<text x="345" y="348.02" text-anchor="start" font-size="11" fill="#1e293b">số thẻ, RK, cờ đổi PIN)</text>
+<rect x="656" y="300" width="230" height="62" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+<text x="666" y="321.84" text-anchor="start" font-size="12" font-weight="700" fill="#831843">thẻ ghi cardId, cardNo, salt</text>
+<text x="666" y="335.02" text-anchor="start" font-size="11" fill="#831843">3 bản DEK bọc + escCheck</text>
+<text x="666" y="348.02" text-anchor="start" font-size="11" fill="#831843">thẻ TỰ sinh cặp khóa RSA-1024</text>
+<line x1="567" y1="331" x2="654" y2="331" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="335" y="370" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="391.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">5. Ghi 3 đối tượng</text>
+<text x="345" y="405.02" text-anchor="start" font-size="11" fill="#1e293b">verifyPin rồi writeObject × 3</text>
+<text x="345" y="418.02" text-anchor="start" font-size="11" fill="#1e293b">thẻ tự mã hóa AES-128-CBC</text>
+<rect x="656" y="370" width="230" height="62" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+<text x="666" y="391.84" text-anchor="start" font-size="12" font-weight="700" fill="#831843">INFO: 8 trường (CT070254: 111 B)</text>
+<text x="666" y="405.02" text-anchor="start" font-size="11" fill="#831843">CONTACT: 3 trường (70 B)</text>
+<text x="666" y="418.02" text-anchor="start" font-size="11" fill="#831843">PHOTO: JPEG ≤ 7 600 B</text>
+<line x1="567" y1="401" x2="654" y2="401" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="335" y="440" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="461.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">6. Lấy từ thẻ lên</text>
+<text x="345" y="475.02" text-anchor="start" font-size="11" fill="#1e293b">publicKeyParts()</text>
+<text x="345" y="488.02" text-anchor="start" font-size="11" fill="#1e293b">status().kdfIter</text>
+<rect x="656" y="440" width="230" height="62" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+<text x="666" y="461.84" text-anchor="start" font-size="12" font-weight="700" fill="#831843">khóa CÔNG KHAI + số vòng kdfIter</text>
+<text x="666" y="475.02" text-anchor="start" font-size="11" fill="#831843">khóa BÍ MẬT ở lại trong chip,</text>
+<text x="666" y="488.02" text-anchor="start" font-size="11" fill="#831843">không có lệnh nào đọc ra</text>
+<line x1="654" y1="471" x2="571" y2="471" stroke="#c2410c" stroke-width="3" marker-end="url(#ao)"/>
+<rect x="335" y="510" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="531.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">7. Ghi sổ thẻ SAU CÙNG</text>
+<text x="345" y="545.02" text-anchor="start" font-size="11" fill="#1e293b">saveIssuedCard(...), 1 giao dịch</text>
+<text x="345" y="558.02" text-anchor="start" font-size="11" fill="#1e293b">thẻ cũ của sinh viên → REVOKED</text>
+<rect x="14" y="510" width="230" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="24" y="531.84" text-anchor="start" font-size="12" font-weight="700" fill="#14532d">the: thêm dòng ACTIVE</text>
+<text x="24" y="545.02" text-anchor="start" font-size="11" fill="#14532d">rsa_modulus, rsa_exponent, so_the,</text>
+<text x="24" y="558.02" text-anchor="start" font-size="11" fill="#14532d">kdf_iter, escrow_nonce, van_tay_khoa</text>
+<line x1="333" y1="541" x2="246" y2="541" stroke="#c2410c" stroke-width="3" marker-end="url(#ao)"/>
+<rect x="335" y="580" width="230" height="62" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+<text x="345" y="601.84" text-anchor="start" font-size="12" font-weight="700" fill="#1e293b">8. Kiểm lại bằng khóa trong CSDL</text>
+<text x="345" y="615.02" text-anchor="start" font-size="11" fill="#1e293b">session.refresh(): gửi challenge</text>
+<text x="345" y="628.02" text-anchor="start" font-size="11" fill="#1e293b">isGenuine() đúng mới báo xong</text>
+<rect x="14" y="580" width="230" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+<text x="24" y="608.34" text-anchor="start" font-size="12" font-weight="700" fill="#14532d">đọc rsa_modulus + rsa_exponent</text>
+<text x="24" y="621.52" text-anchor="start" font-size="11" fill="#14532d">để dựng khóa công khai</text>
+<line x1="246" y1="611" x2="333" y2="611" stroke="#64748b" stroke-width="3" marker-end="url(#a)"/>
+<rect x="656" y="580" width="230" height="62" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+<text x="666" y="608.34" text-anchor="start" font-size="12" font-weight="700" fill="#831843">ký challenge bằng khóa bí mật</text>
+<text x="666" y="621.52" text-anchor="start" font-size="11" fill="#831843">host kiểm chữ ký bằng khóa CSDL</text>
+<line x1="567" y1="611" x2="654" y2="611" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="14" y="652" width="872" height="112" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<line x1="28" y1="674" x2="66" y2="674" stroke="#1d4ed8" stroke-width="3"/>
+<text x="76" y="678" text-anchor="start" font-size="12" fill="#334155">Xuống thẻ: máy tính gửi, thẻ lưu (đã mã hóa)</text>
+<line x1="464" y1="674" x2="502" y2="674" stroke="#15803d" stroke-width="3"/>
+<text x="512" y="678" text-anchor="start" font-size="12" fill="#334155">Chỉ vào CSDL: hồ sơ đầy đủ, ảnh mã hóa</text>
+<line x1="28" y1="696" x2="66" y2="696" stroke="#c2410c" stroke-width="3"/>
+<text x="76" y="700" text-anchor="start" font-size="12" fill="#334155">Từ thẻ đi lên rồi lưu ở CSDL (khóa công khai…)</text>
+<line x1="464" y1="696" x2="502" y2="696" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="512" y="700" text-anchor="start" font-size="12" fill="#334155">Không bao giờ qua đường này (CCCD, thường trú)</text>
+<line x1="28" y1="718" x2="66" y2="718" stroke="#64748b" stroke-width="3"/>
+<text x="76" y="722" text-anchor="start" font-size="12" fill="#334155">Chỉ đọc / kiểm tra, không lưu thêm</text>
+<text x="28" y="742" text-anchor="start" font-size="11.5" fill="#334155">Phát hành hàng loạt (CardIssuer.issue) giống thế nhưng đổi thứ tự: kiểm chữ ký RSA bằng khóa lấy từ thẻ TRƯỚC, ghi bảng the SAU CÙNG</text>
+<text x="28" y="757" text-anchor="start" font-size="11.5" fill="#334155">(hồ sơ đã có sẵn trong CSDL từ lúc nhập danh sách, nên không có bước 2). Lỗi giữa chừng: CSDL không đổi, thẻ bị ghi dở phải bỏ.</text>
+</svg>

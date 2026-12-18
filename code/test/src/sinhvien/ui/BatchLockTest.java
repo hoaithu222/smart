@@ -318,7 +318,11 @@ public class BatchLockTest {
             form("TEST0001", "Sinh Viên Thử Một").save(repo);
             form("TEST0002", "Sinh Viên Thử Hai").save(repo);
             form("TEST0003", "Sinh Viên Thử Ba").save(repo);
-            form("TEST0004", "=HYPERLINK(\"http://example.com\")").save(repo);
+            // tên kiểu công thức Excel: form chặn (kiểm tên chỉ chữ cái), nên chèn thẳng CSDL như dữ liệu nhập từ nguồn khác
+            repo.insertStudent(form("TEST0004", "Sinh Viên Thử Bốn").fields(), null);
+            Map<Integer, String> formula = repo.findStudent("TEST0004");
+            formula.put(ProfileTlv.HO_TEN, "=HYPERLINK(\"http://example.com\")");
+            repo.upsertStudent(formula, null);
         });
         byte[] photo = ImageUtil.jpeg(ImageUtil.sampleAvatar("Thử Một", 120, 160), 0.7f);
         Map<Integer, String> m = repo.findStudent("TEST0001");
@@ -429,6 +433,27 @@ public class BatchLockTest {
             session.verifyPin(s1[2]);
             CardClient c = session.client;
             CardClient.CardStatus st = c.status();
+            // PIN ban đầu (mặc định) chưa đổi: thẻ chặn MỌI chức năng bằng 6986 dù PIN đúng, cho tới khi sinh viên đổi PIN
+            int blockedSw = 0;
+            try {
+                c.readObject(CardClient.OBJ_INFO, st.infoLen);
+            } catch (CardClient.CardSwException ex) {
+                blockedSw = ex.sw;
+            } catch (Exception ex) {
+                blockedSw = -1;
+            }
+            check("Thẻ cấp hàng loạt bằng PIN ban đầu: báo chưa đổi PIN và đọc dữ liệu bị chặn 6986 (PIN đúng cũng chưa đủ)",
+                    st.pinMustChange && blockedSw == 0x6986 && session.mustChangePin());
+            try {
+                session.changePin(s1[2], s1[2]);
+                check("Đổi PIN lần đầu sang CHÍNH PIN cũ bị thẻ từ chối", false);
+            } catch (CardClient.CardSwException ex) {
+                check("Đổi PIN lần đầu sang CHÍNH PIN cũ bị thẻ từ chối (6A80)", ex.sw == 0x6A80);
+            }
+            session.changePin(s1[2], "483920");
+            st = c.status();
+            check("Đổi PIN lần đầu thành công: hết chặn, CSDL ghi ngày kích hoạt",
+                    !st.pinMustChange && !session.mustChangePin() && repo.activeCard("TEST0001").ngayKichHoat != null);
             Map<Integer, String> info = ProfileTlv.decode(c.readObject(CardClient.OBJ_INFO, st.infoLen));
             Map<Integer, String> contact = ProfileTlv.decode(c.readObject(CardClient.OBJ_CONTACT, st.contactLen));
             check("Đọc thẻ bằng PIN được giao: đúng học vụ, liên lạc, ảnh của TEST0001",
@@ -771,8 +796,12 @@ public class BatchLockTest {
                 CardNotice.todo(r, "SINH_VIEN").toString().contains("PUK"));
         ui(() -> view.open(view.find(PinPage.class)));
         shot("35-pin-bi-khoa");
-        session.client.unblockPin(s[3], "135790");
+        check("Thẻ cấp hàng loạt chưa kích hoạt: CSDL chưa có ngày kích hoạt", repo.activeCard("TEST0003").ngayKichHoat == null
+                && session.status().pinMustChange);
+        session.unblockPin(s[3], "135790");
         check("Mở bằng PUK: hết cảnh báo", refresh() == null);
+        check("Mở bằng PUK cũng kích hoạt thẻ: hết cờ chưa đổi PIN, CSDL ghi ngày kích hoạt",
+                !session.status().pinMustChange && repo.activeCard("TEST0003").ngayKichHoat != null);
 
         // -- hết lượt PUK -> chip tự khóa
         for (int i = 0; i < 5; i++) {

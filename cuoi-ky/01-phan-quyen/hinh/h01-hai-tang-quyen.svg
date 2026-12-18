@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="ay" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="ap2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker></defs>
+<rect width="900" height="680" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 1. Hai tầng quyền: phần mềm cho phép chưa đủ, thẻ vẫn đòi bí mật</text>
+<text x="30" y="66" text-anchor="start" font-size="13" font-weight="700" fill="#475569">Ai đang ngồi trước máy?</text>
+<rect x="30" y="76" width="123" height="32" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="91.5" y="96.48" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Admin</text>
+<rect x="163" y="76" width="123" height="32" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="224.5" y="96.48" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Thu ngân</text>
+<rect x="296" y="76" width="123" height="32" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="357.5" y="96.48" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">Giảng viên</text>
+<rect x="429" y="76" width="123" height="32" rx="16" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="490.5" y="96.48" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">Sinh viên</text>
+<line x1="295" y1="110" x2="295" y2="140" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<text x="305" y="130" text-anchor="start" font-size="12" fill="#475569">đăng nhập (hoặc chọn chế độ sinh viên)</text>
+<rect x="30" y="142" width="530" height="168" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="52" cy="166" r="11" fill="#1d4ed8"/>
+<text x="52" y="170.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<text x="72" y="171" text-anchor="start" font-size="16" font-weight="700" fill="#1e3a8a">TẦNG 1 – PHẦN MỀM: vai trò đăng nhập</text>
+<text x="50" y="204" text-anchor="start" font-size="13.5" fill="#1e3a8a">Hỏi: bạn là AI? ADMIN · THU_NGAN · GIANG_VIEN · SINH_VIEN</text>
+<text x="50" y="229" text-anchor="start" font-size="13.5" fill="#1e3a8a">Quyết định: màn hình nào hiện ra, nút nào bấm được</text>
+<text x="50" y="254" text-anchor="start" font-size="13.5" fill="#1e3a8a">Kiểm bằng: bảng nguoi_dung (băm SHA-256 của salt + mật khẩu)</text>
+<text x="50" y="279" text-anchor="start" font-size="13.5" fill="#1e3a8a">Code: Permissions.java → MainView.pagesFor → ctx.isAdmin()</text>
+<line x1="295" y1="310" x2="295" y2="362" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<path d="M317,336 L322,341.5 L332,329.5" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="341" text-anchor="start" font-size="13" font-weight="700" fill="#15803d">phần mềm cho phép</text>
+<rect x="30" y="364" width="530" height="168" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<circle cx="52" cy="388" r="11" fill="#be185d"/>
+<text x="52" y="392.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<text x="72" y="393" text-anchor="start" font-size="16" font-weight="700" fill="#831843">TẦNG 2 – THẺ: bí mật nạp vào chip</text>
+<text x="50" y="426" text-anchor="start" font-size="13.5" fill="#831843">Hỏi: bạn BIẾT bí mật nào? PIN quản trị · PIN sinh viên · PUK</text>
+<text x="50" y="451" text-anchor="start" font-size="13.5" fill="#831843">Quyết định: thẻ có chịu chạy lệnh APDU hay không</text>
+<text x="50" y="476" text-anchor="start" font-size="13.5" fill="#831843">Thẻ không biết bạn là ai, chỉ biết bạn đưa đúng bí mật chưa</text>
+<text x="50" y="501" text-anchor="start" font-size="13.5" fill="#831843">Code: StudentCard.java requireAdmin / requireSession</text>
+<line x1="295" y1="532" x2="295" y2="576" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<path d="M317,553 L322,558.5 L332,546.5" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="340" y="558" text-anchor="start" font-size="13" font-weight="700" fill="#15803d">đúng bí mật</text>
+<rect x="30" y="580" width="530" height="62" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="295" y="607.55" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">Thao tác thành công</text>
+<text x="295" y="624.5" text-anchor="middle" font-size="12.5" fill="#14532d">nạp tiền · ghi dữ liệu lên thẻ · đổi PIN · khóa thẻ …</text>
+<line x1="560" y1="226" x2="612" y2="226" stroke="#b91c1c" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M580,202 L592,214 M592,202 L580,214" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+<rect x="614" y="142" width="256" height="168" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="742" y="195.48" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Sai vai trò → nút KHÔNG HIỆN</text>
+<text x="742" y="213.25" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Ví dụ: sinh viên không có màn</text>
+<text x="742" y="230.75" text-anchor="middle" font-size="12.5" fill="#7f1d1d">"Phát hành thẻ" trong thanh bên;</text>
+<text x="742" y="248.25" text-anchor="middle" font-size="12.5" fill="#7f1d1d">thu ngân không có "Cấp hàng loạt".</text>
+<text x="742" y="265.75" text-anchor="middle" font-size="12.5" font-style="italic" fill="#7f1d1d">Lệnh chưa hề gửi xuống thẻ.</text>
+<line x1="560" y1="448" x2="612" y2="448" stroke="#b91c1c" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M580,424 L592,436 M592,424 L580,436" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+<rect x="614" y="364" width="256" height="168" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="742" y="417.48" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Thiếu bí mật → thẻ TỰ TỪ CHỐI</text>
+<text x="742" y="435.25" text-anchor="middle" font-size="12.5" fill="#7f1d1d">6982 chưa xác thực quản trị/PIN</text>
+<text x="742" y="452.75" text-anchor="middle" font-size="12.5" fill="#7f1d1d">6986 chưa đổi PIN ban đầu</text>
+<text x="742" y="470.25" text-anchor="middle" font-size="12.5" fill="#7f1d1d">63C2 sai PIN, còn 2 lần thử</text>
+<text x="742" y="487.75" text-anchor="middle" font-size="12.5" fill="#7f1d1d">6983 mã đã khóa · 6400 thẻ khóa</text>
+<rect x="614" y="560" width="256" height="88" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="626" y="581" text-anchor="start" font-size="13" font-weight="700" fill="#713f12">Ví dụ đời thường</text>
+<text x="626" y="601" text-anchor="start" font-size="12" fill="#713f12">Thẻ nhân viên mở được cửa phòng kế toán</text>
+<text x="626" y="617" text-anchor="start" font-size="12" fill="#713f12">(tầng 1), nhưng két sắt trong phòng vẫn cần</text>
+<text x="626" y="633" text-anchor="start" font-size="12" fill="#713f12">chìa riêng (tầng 2).</text>
+<text x="450" y="668" text-anchor="middle" font-size="12.5" font-style="italic" fill="#475569">Quan trọng: tầng 2 chạy TRONG chip, nên sửa phần mềm máy tính cũng không qua mặt được.</text>
+</svg>

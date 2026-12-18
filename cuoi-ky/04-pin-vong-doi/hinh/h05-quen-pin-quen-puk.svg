@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="790" viewBox="0 0 900 790" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="mg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mo" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="790" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 5. Hai nhánh lấy lại quyền dùng thẻ: quên PIN (PUK) và quên cả PUK (escrow)</text>
+<rect x="20" y="50" width="425" height="48" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/>
+<text xml:space="preserve" x="232.5" y="72" font-size="15.5" fill="#4c1d95" text-anchor="middle" font-weight="700">QUÊN PIN, CÒN PUK</text>
+<text xml:space="preserve" x="232.5" y="90" font-size="12" fill="#4c1d95" text-anchor="middle">sinh viên tự làm · UNBLOCK_PIN (INS 0x23)</text>
+<rect x="20" y="106" width="425" height="112" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="32" y="128" font-size="12.5" fill="#4c1d95" font-weight="700">Ai:</text>
+<text xml:space="preserve" x="86" y="128" font-size="12.5" fill="#1f2937">sinh viên (màn "Mã PIN", thẻ "Quên PIN")</text>
+<text xml:space="preserve" x="32" y="146.5" font-size="12.5" fill="#4c1d95" font-weight="700">Cần:</text>
+<text xml:space="preserve" x="86" y="146.5" font-size="12.5" fill="#1f2937">PUK 8 số in trên phiếu + PIN mới hợp lệ</text>
+<text xml:space="preserve" x="32" y="165" font-size="12.5" fill="#4c1d95" font-weight="700">APDU:</text>
+<text xml:space="preserve" x="86" y="165" font-size="12.5" fill="#1f2937">B0 23 00 00 | L PUK | L PIN mới</text>
+<text xml:space="preserve" x="32" y="183.5" font-size="12.5" fill="#4c1d95" font-weight="700">Sai:</text>
+<text xml:space="preserve" x="86" y="183.5" font-size="12.5" fill="#1f2937">63C4 → … → 6983, lần 5 thì thẻ LOCKED</text>
+<text xml:space="preserve" x="32" y="202" font-size="12.5" fill="#4c1d95" font-weight="700">DB:</text>
+<text xml:space="preserve" x="86" y="202" font-size="12.5" fill="#1f2937">không ghi gì (chỉ thẻ đổi)</text>
+<rect x="20" y="230" width="425" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="30" y="250" font-size="12.5" fill="#4c1d95" font-weight="700">① requireState(ACTIVE)</text>
+<text xml:space="preserve" x="30" y="268" font-size="11.8" fill="#1f2937">thẻ LOCKED → 6400, thẻ trắng → 6985</text>
+<line x1="232.5" y1="280" x2="232.5" y2="286" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="20" y="286" width="425" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="30" y="306" font-size="12.5" fill="#4c1d95" font-weight="700">② checkSecret(puk, 'U')</text>
+<text xml:space="preserve" x="30" y="324" font-size="11.8" fill="#1f2937">PBKDF2 PUK → so OwnerPIN(puk)</text>
+<line x1="232.5" y1="336" x2="232.5" y2="342" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="20" y="342" width="425" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="30" y="362" font-size="12.5" fill="#4c1d95" font-weight="700">③ dkToKek → unwrapDek(dekByPuk)</text>
+<text xml:space="preserve" x="30" y="380" font-size="11.8" fill="#1f2937">mở DEK bằng KEK dẫn xuất từ PUK</text>
+<line x1="232.5" y1="392" x2="232.5" y2="398" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="20" y="398" width="425" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="30" y="418" font-size="12.5" fill="#4c1d95" font-weight="700">④ rewrapDekWithNewPin(…, mustChange = false)</text>
+<text xml:space="preserve" x="30" y="436" font-size="11.8" fill="#1f2937">PBKDF2 PIN mới · giao dịch {dekByPin, pin.update}</text>
+<line x1="232.5" y1="448" x2="232.5" y2="454" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="20" y="454" width="425" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text xml:space="preserve" x="30" y="474" font-size="12.5" fill="#4c1d95" font-weight="700">⑤ puk.reset() · dek.clearKey()</text>
+<text xml:space="preserve" x="30" y="492" font-size="11.8" fill="#1f2937">PUK về 5/5; phải VERIFY_PIN lại bằng PIN mới</text>
+<rect x="20" y="510" width="425" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text xml:space="preserve" x="32" y="532" font-size="12.5" fill="#14532d" font-weight="700">Kết quả: PIN mới dùng được, PIN về 3/3,</text>
+<text xml:space="preserve" x="32" y="550" font-size="12.5" fill="#14532d">cờ "chưa đổi PIN" tắt, dữ liệu cũ nguyên vẹn.</text>
+<rect x="455" y="50" width="425" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text xml:space="preserve" x="667.5" y="72" font-size="15.5" fill="#1e3a8a" text-anchor="middle" font-weight="700">QUÊN CẢ PIN LẪN PUK</text>
+<text xml:space="preserve" x="667.5" y="90" font-size="12" fill="#1e3a8a" text-anchor="middle">admin làm · RESET_PIN_ESCROW (INS 0x25)</text>
+<rect x="455" y="106" width="425" height="112" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="467" y="128" font-size="12.5" fill="#1e3a8a" font-weight="700">Ai:</text>
+<text xml:space="preserve" x="521" y="128" font-size="12.5" fill="#1f2937">ADMIN, ở máy tính (không dùng điện thoại)</text>
+<text xml:space="preserve" x="467" y="146.5" font-size="12.5" fill="#1e3a8a" font-weight="700">Cần:</text>
+<text xml:space="preserve" x="521" y="146.5" font-size="12.5" fill="#1f2937">PIN quản trị thẻ + escrow.key + thẻ vật lý</text>
+<text xml:space="preserve" x="467" y="165" font-size="12.5" fill="#1e3a8a" font-weight="700">APDU:</text>
+<text xml:space="preserve" x="521" y="165" font-size="12.5" fill="#1f2937">B0 20 (VERIFY_ADMIN), B0 25 | 10 RK | L PIN tạm</text>
+<text xml:space="preserve" x="467" y="183.5" font-size="12.5" fill="#1e3a8a" font-weight="700">Sai:</text>
+<text xml:space="preserve" x="521" y="183.5" font-size="12.5" fill="#1f2937">6982 · 6985 · 6984 (xem bên dưới)</text>
+<text xml:space="preserve" x="467" y="202" font-size="12.5" fill="#1e3a8a" font-weight="700">DB:</text>
+<text xml:space="preserve" x="521" y="202" font-size="12.5" fill="#1f2937">markDeactivated: ngay_kich_hoat = NULL</text>
+<rect x="455" y="230" width="425" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="465" y="250" font-size="12.5" fill="#1e3a8a" font-weight="700">① requireState · requireAdmin · escrowSet</text>
+<text xml:space="preserve" x="465" y="268" font-size="11.8" fill="#1f2937">chưa VERIFY_ADMIN → 6982; thẻ không escrow → 6985</text>
+<line x1="667.5" y1="280" x2="667.5" y2="286" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="455" y="286" width="425" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="465" y="306" font-size="12.5" fill="#1e3a8a" font-weight="700">② So H('E' ‖ RK) với escCheck</text>
+<text xml:space="preserve" x="465" y="324" font-size="11.8" fill="#1f2937">sai → 6984 và CHƯA đụng gì (kiểm trước khi mở DEK)</text>
+<line x1="667.5" y1="336" x2="667.5" y2="342" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="455" y="342" width="425" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="465" y="362" font-size="12.5" fill="#1e3a8a" font-weight="700">③ kek.setKey(RK) → unwrapDek(dekByEsc)</text>
+<text xml:space="preserve" x="465" y="380" font-size="11.8" fill="#1f2937">RK là khóa AES ngẫu nhiên, nạp thẳng, không KDF</text>
+<line x1="667.5" y1="392" x2="667.5" y2="398" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="455" y="398" width="425" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="465" y="418" font-size="12.5" fill="#1e3a8a" font-weight="700">④ rewrapDekWithNewPin(…, mustChange = true)</text>
+<text xml:space="preserve" x="465" y="436" font-size="11.8" fill="#1f2937">PBKDF2 PIN tạm · giao dịch {dekByPin, pin.update}</text>
+<line x1="667.5" y1="448" x2="667.5" y2="454" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m)"/>
+<rect x="455" y="454" width="425" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text xml:space="preserve" x="465" y="474" font-size="12.5" fill="#1e3a8a" font-weight="700">⑤ dek.clearKey()</text>
+<text xml:space="preserve" x="465" y="492" font-size="11.8" fill="#1f2937">PIN về 3/3; thẻ bắt đổi PIN tạm ở lần dùng đầu</text>
+<rect x="455" y="510" width="425" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text xml:space="preserve" x="467" y="532" font-size="12.5" fill="#14532d" font-weight="700">Kết quả: PIN tạm dùng để vào, nhưng chức năng vẫn</text>
+<text xml:space="preserve" x="467" y="550" font-size="12.5" fill="#14532d">bị 6986 tới khi sinh viên đổi PIN; dữ liệu cũ nguyên.</text>
+<text xml:space="preserve" x="450" y="592" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="700">Giống và khác nhau</text>
+<rect x="20" y="604" width="216" height="27" rx="5" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text xml:space="preserve" x="28" y="622" font-size="12.2" fill="#1e3a8a" font-weight="700"></text>
+<rect x="240" y="604" width="316" height="27" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="248" y="622" font-size="12.2" fill="#4c1d95" font-weight="700">Quên PIN (PUK)</text>
+<rect x="560" y="604" width="320" height="27" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="568" y="622" font-size="12.2" fill="#1e3a8a" font-weight="700">Quên cả PIN lẫn PUK (escrow)</text>
+<rect x="20" y="634" width="216" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="28" y="652" font-size="12.2" fill="#1f2937" font-weight="700">Có đụng DEK / dữ liệu?</text>
+<rect x="240" y="634" width="316" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="248" y="652" font-size="12.2" fill="#1f2937">Không, chỉ bọc lại DEK</text>
+<rect x="560" y="634" width="320" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="568" y="652" font-size="12.2" fill="#1f2937">Không, chỉ bọc lại DEK</text>
+<rect x="20" y="664" width="216" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="28" y="682" font-size="12.2" fill="#1f2937" font-weight="700">PIN mới do ai đặt?</text>
+<rect x="240" y="664" width="316" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="248" y="682" font-size="12.2" fill="#1f2937">Sinh viên tự chọn (qua PinPolicy)</text>
+<rect x="560" y="664" width="320" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="568" y="682" font-size="12.2" fill="#1f2937">Admin phát PIN tạm, sinh viên đổi sau</text>
+<rect x="20" y="694" width="216" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="28" y="712" font-size="12.2" fill="#1f2937" font-weight="700">Cờ "chưa đổi PIN" sau lệnh</text>
+<rect x="240" y="694" width="316" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="248" y="712" font-size="12.2" fill="#1f2937">false: dùng ngay</text>
+<rect x="560" y="694" width="320" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="568" y="712" font-size="12.2" fill="#1f2937">true: bị 6986 tới khi đổi</text>
+<rect x="20" y="724" width="216" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="28" y="742" font-size="12.2" fill="#1f2937" font-weight="700">Bí mật cần có</text>
+<rect x="240" y="724" width="316" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="248" y="742" font-size="12.2" fill="#1f2937">PUK (sinh viên giữ)</text>
+<rect x="560" y="724" width="320" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text xml:space="preserve" x="568" y="742" font-size="12.2" fill="#1f2937">RK (máy trường) + PIN quản trị</text>
+</svg>

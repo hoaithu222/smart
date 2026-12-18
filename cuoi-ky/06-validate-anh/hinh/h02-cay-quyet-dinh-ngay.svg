@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#475569"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker></defs>
+<rect width="960" height="790" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 2. Ngày sinh và hạn thẻ: các cổng kiểm theo thứ tự, lỗi đầu tiên dừng lại</text>
+<rect x="20" y="50" width="450" height="34" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="245" y="72.04" font-size="14" text-anchor="middle" font-weight="700" fill="#1e3a8a">Ngày sinh · ProfileValidator.birthProblem</text>
+<rect x="20" y="98" width="200" height="34" rx="17" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="120" y="119.5" font-size="12.5" text-anchor="middle" fill="#1e293b">nhập: 09/10/2002</text>
+<line x1="120" y1="133" x2="120" y2="154" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="20" y="154" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="120" y="179.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Ngày có thật?</text>
+<text x="120" y="197.125" font-size="12.5" text-anchor="middle" fill="#713f12">đúng dd/MM/yyyy, 2 chữ số</text>
+<line x1="222" y1="184" x2="266" y2="184" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="223.7625" y="163.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="244" y="176" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="268" y="142" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="276" y="171.76" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 31/02/2004 · 1/2/2004</text>
+<text x="276" y="188.32" font-size="12" text-anchor="start" fill="#7f1d1d">phải là ngày có thật theo dạng</text>
+<text x="276" y="204.88" font-size="12" text-anchor="start" fill="#7f1d1d">dd/MM/yyyy (vd 09/10/2002)</text>
+<line x1="120" y1="215" x2="120" y2="259" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="132.905" y="227.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="144" y="240" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="20" y="260" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="120" y="294.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Không ở tương lai?</text>
+<line x1="222" y1="290" x2="266" y2="290" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="223.7625" y="269.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="244" y="282" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="268" y="248" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="276" y="286.03999999999996" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 01/02/2030</text>
+<text x="276" y="302.59999999999997" font-size="12" text-anchor="start" fill="#7f1d1d">không được ở tương lai</text>
+<line x1="120" y1="321" x2="120" y2="365" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="132.905" y="333.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="144" y="346" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="20" y="366" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="120" y="391.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Tuổi từ 14 trở lên?</text>
+<text x="120" y="409.125" font-size="12.5" text-anchor="middle" fill="#713f12">(MIN_AGE = 14)</text>
+<line x1="222" y1="396" x2="266" y2="396" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="223.7625" y="375.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="244" y="388" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="268" y="354" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="276" y="383.76" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 19/12/2012</text>
+<text x="276" y="400.32" font-size="12" text-anchor="start" fill="#7f1d1d">tuổi 13 quá nhỏ cho sinh viên</text>
+<text x="276" y="416.88" font-size="12" text-anchor="start" fill="#7f1d1d">(tối thiểu 14)</text>
+<line x1="120" y1="427" x2="120" y2="471" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="132.905" y="439.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="144" y="452" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="20" y="472" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="120" y="497.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Tuổi không quá 80?</text>
+<text x="120" y="515.125" font-size="12.5" text-anchor="middle" fill="#713f12">(MAX_AGE = 80)</text>
+<line x1="222" y1="502" x2="266" y2="502" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="223.7625" y="481.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="244" y="494" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="268" y="460" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="276" y="489.76" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 01/02/1900</text>
+<text x="276" y="506.32" font-size="12" text-anchor="start" fill="#7f1d1d">tuổi 126 vượt 80 – kiểm tra</text>
+<text x="276" y="522.8800000000001" font-size="12" text-anchor="start" fill="#7f1d1d">lại năm sinh</text>
+<line x1="120" y1="533" x2="120" y2="567" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="20" y="570" width="450" height="62" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="245" y="589.3000000000001" font-size="13.5" text-anchor="middle" font-weight="700" fill="#14532d">HỢP LỆ</text>
+<text x="245" y="606.355" font-size="12" text-anchor="middle" fill="#14532d">09/10/2002 · 18/12/2012 (vừa đủ 14 tuổi)</text>
+<text x="245" y="622.915" font-size="12" text-anchor="middle" fill="#14532d">29/02/2004 (năm nhuận có thật)</text>
+<rect x="490" y="50" width="450" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="715" y="72.04" font-size="14" text-anchor="middle" font-weight="700" fill="#14532d">Hạn thẻ · ProfileValidator.expiryProblem</text>
+<rect x="490" y="98" width="200" height="34" rx="17" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="590" y="119.5" font-size="12.5" text-anchor="middle" fill="#1e293b">nhập: 30/06/2027</text>
+<line x1="590" y1="133" x2="590" y2="154" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="490" y="154" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="590" y="179.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Ngày có thật?</text>
+<text x="590" y="197.125" font-size="12.5" text-anchor="middle" fill="#713f12">đúng dd/MM/yyyy, 2 chữ số</text>
+<line x1="692" y1="184" x2="736" y2="184" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="693.7625" y="163.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714" y="176" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="738" y="142" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="746" y="171.76" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 31/06/2027</text>
+<text x="746" y="188.32" font-size="12" text-anchor="start" fill="#7f1d1d">phải là ngày có thật theo dạng</text>
+<text x="746" y="204.88" font-size="12" text-anchor="start" fill="#7f1d1d">dd/MM/yyyy (vd 30/06/2027)</text>
+<line x1="590" y1="215" x2="590" y2="259" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="602.905" y="227.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="614" y="240" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="490" y="260" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="590" y="285.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Chưa hết hạn?</text>
+<text x="590" y="303.125" font-size="12.5" text-anchor="middle" fill="#713f12">(từ hôm nay trở đi)</text>
+<line x1="692" y1="290" x2="736" y2="290" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="693.7625" y="269.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714" y="282" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="738" y="248" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="746" y="286.03999999999996" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 17/12/2026</text>
+<text x="746" y="302.59999999999997" font-size="12" text-anchor="start" fill="#7f1d1d">thẻ đã hết hạn từ 17/12/2026</text>
+<line x1="590" y1="321" x2="590" y2="365" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="602.905" y="333.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="614" y="346" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="490" y="366" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="590" y="391.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Không quá 10 năm nữa?</text>
+<text x="590" y="409.125" font-size="12.5" text-anchor="middle" fill="#713f12">(MAX_CARD_YEARS = 10)</text>
+<line x1="692" y1="396" x2="736" y2="396" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="693.7625" y="375.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714" y="388" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="738" y="354" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="746" y="392.03999999999996" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: 19/12/2036</text>
+<text x="746" y="408.59999999999997" font-size="12" text-anchor="start" fill="#7f1d1d">quá 10 năm kể từ hôm nay</text>
+<line x1="590" y1="427" x2="590" y2="471" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="602.905" y="439.5" width="22.19" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="614" y="452" font-size="11.5" text-anchor="middle" fill="#15803d">có</text>
+<rect x="490" y="472" width="200" height="60" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="590" y="497.875" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">Sau ngày sinh?</text>
+<text x="590" y="515.125" font-size="12.5" text-anchor="middle" fill="#713f12">(chỉ khi biết ngày sinh)</text>
+<line x1="692" y1="502" x2="736" y2="502" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="693.7625" y="481.5" width="40.47500000000001" height="18.5" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="714" y="494" font-size="11.5" text-anchor="middle" fill="#b91c1c">không</text>
+<rect x="738" y="460" width="202" height="84" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="746" y="498.03999999999996" font-size="12" text-anchor="start" font-weight="700" fill="#7f1d1d">ví dụ: hạn ≤ ngày sinh</text>
+<text x="746" y="514.6" font-size="12" text-anchor="start" fill="#7f1d1d">phải sau ngày sinh</text>
+<line x1="590" y1="533" x2="590" y2="567" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="490" y="570" width="450" height="62" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="715" y="589.3000000000001" font-size="13.5" text-anchor="middle" font-weight="700" fill="#14532d">HỢP LỆ</text>
+<text x="715" y="606.355" font-size="12" text-anchor="middle" fill="#14532d">18/12/2026 (đúng hôm nay vẫn được)</text>
+<text x="715" y="622.915" font-size="12" text-anchor="middle" fill="#14532d">18/12/2036 (đúng 10 năm)</text>
+<text x="20" y="686" font-size="12" fill="#475569">Mốc tính theo hôm nay = 18/12/2026 (LocalDate.now(): đổi ngày máy thì mốc đổi theo)</text>
+<rect x="20" y="700" width="100" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="70" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">tuổi 81+</text>
+<rect x="120" y="700" width="200" height="26" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="220" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#14532d">tuổi 14–80 · hợp lệ</text>
+<rect x="320" y="700" width="90" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="365" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">tuổi &lt; 14</text>
+<rect x="410" y="700" width="60" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="440" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">tương lai</text>
+<text x="120" y="744" font-size="11.5" text-anchor="middle" fill="#334155">từ 19/12/1945</text>
+<text x="320" y="744" font-size="11.5" text-anchor="middle" fill="#334155">đến 18/12/2012</text>
+<text x="20" y="762" font-size="11.5" fill="#64748b">trục ngày sinh (cũ → mới)</text>
+<rect x="490" y="700" width="110" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="545" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">đã hết hạn</text>
+<rect x="600" y="700" width="250" height="26" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="725" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#14532d">hôm nay … +10 năm · hợp lệ</text>
+<rect x="850" y="700" width="90" height="26" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="895" y="718" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">quá 10 năm</text>
+<text x="600" y="744" font-size="11.5" text-anchor="middle" fill="#334155">18/12/2026</text>
+<text x="850" y="744" font-size="11.5" text-anchor="middle" fill="#334155">18/12/2036</text>
+<text x="490" y="762" font-size="11.5" fill="#64748b">trục hạn thẻ (cũ → mới)</text>
+</svg>

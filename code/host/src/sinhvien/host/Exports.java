@@ -134,14 +134,20 @@ public final class Exports {
         public static HandoverFile create(File file, char delimiter) throws IOException {
             List<String[]> head = new ArrayList<String[]>();
             head.add(new String[] {"TÀI LIỆU MẬT - chứa PIN và PUK. Giao tận tay từng sinh viên rồi xóa file này."});
-            head.add(new String[] {"Mã sinh viên", "Họ và tên", "Lớp", "PIN ban đầu", "Mã PUK", "Thời gian cấp"});
+            head.add(new String[] {"Mã sinh viên", "Họ và tên", "Lớp", "PIN ban đầu", "Mã PUK", "Thời gian cấp", "Số thẻ",
+                "Bắt đổi PIN lần đầu"});
             CsvFile.write(file, delimiter, head);
             return new HandoverFile(file, delimiter);
         }
 
         public void add(String maSv, String hoTen, String lop, String pin, String puk) throws IOException {
-            CsvFile.append(file, delimiter,
-                    new String[] {maSv, hoTen, lop, pin, puk, timestamp(System.currentTimeMillis())});
+            add(maSv, hoTen, lop, pin, puk, null, false);
+        }
+
+        public void add(String maSv, String hoTen, String lop, String pin, String puk, String cardNo, boolean mustChange)
+                throws IOException {
+            CsvFile.append(file, delimiter, new String[] {maSv, hoTen, lop, pin, puk, timestamp(System.currentTimeMillis()),
+                cardNo == null ? "" : cardNo, mustChange ? "Có" : "Không"});
         }
     }
 }

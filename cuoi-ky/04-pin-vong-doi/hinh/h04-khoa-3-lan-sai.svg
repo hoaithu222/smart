@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="mg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mo" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="700" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 4. Sai PIN 3 lần là khóa: bộ đếm bền và lối thoát</text>
+<rect x="20" y="54" width="160" height="178" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+<text xml:space="preserve" x="100" y="78" font-size="14.5" fill="#15803d" text-anchor="middle" font-weight="700">Ban đầu</text>
+<rect x="34" y="92" width="38" height="14" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="37" y="95" width="32" height="8" rx="4" fill="#15803d"/>
+<rect x="80" y="92" width="38" height="14" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="83" y="95" width="32" height="8" rx="4" fill="#15803d"/>
+<rect x="126" y="92" width="38" height="14" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="129" y="95" width="32" height="8" rx="4" fill="#15803d"/>
+<text xml:space="preserve" x="100" y="128" font-size="20" fill="#15803d" text-anchor="middle" font-weight="700">3 / 3</text>
+<text xml:space="preserve" x="100" y="148" font-size="12" fill="#334155" text-anchor="middle">VERIFY_PIN đúng</text>
+<text xml:space="preserve" x="100" y="176" font-size="24" fill="#15803d" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">9000</text>
+<text xml:space="preserve" x="100" y="198" font-size="11.5" fill="#475569" text-anchor="middle">bộ đếm về 3 / 3</text>
+<line x1="181" y1="143" x2="193" y2="143" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<rect x="195" y="54" width="160" height="178" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+<text xml:space="preserve" x="275" y="78" font-size="14.5" fill="#15803d" text-anchor="middle" font-weight="700">Sai lần 1</text>
+<rect x="209" y="92" width="38" height="14" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="212" y="95" width="32" height="8" rx="4" fill="#15803d"/>
+<rect x="255" y="92" width="38" height="14" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<rect x="258" y="95" width="32" height="8" rx="4" fill="#15803d"/>
+<rect x="301" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text xml:space="preserve" x="275" y="128" font-size="20" fill="#15803d" text-anchor="middle" font-weight="700">2 / 3</text>
+<text xml:space="preserve" x="275" y="148" font-size="12" fill="#334155" text-anchor="middle">còn 2 lượt</text>
+<text xml:space="preserve" x="275" y="176" font-size="24" fill="#15803d" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">63C2</text>
+<text xml:space="preserve" x="275" y="198" font-size="11.5" fill="#475569" text-anchor="middle">Sai mã, còn 2 lần thử</text>
+<line x1="356" y1="143" x2="368" y2="143" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<rect x="370" y="54" width="160" height="178" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/>
+<text xml:space="preserve" x="450" y="78" font-size="14.5" fill="#b45309" text-anchor="middle" font-weight="700">Sai lần 2</text>
+<rect x="384" y="92" width="38" height="14" rx="7" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+<rect x="387" y="95" width="32" height="8" rx="4" fill="#b45309"/>
+<rect x="430" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="476" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text xml:space="preserve" x="450" y="128" font-size="20" fill="#b45309" text-anchor="middle" font-weight="700">1 / 3</text>
+<text xml:space="preserve" x="450" y="148" font-size="12" fill="#334155" text-anchor="middle">còn 1 lượt</text>
+<text xml:space="preserve" x="450" y="176" font-size="24" fill="#b45309" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">63C1</text>
+<text xml:space="preserve" x="450" y="198" font-size="11.5" fill="#475569" text-anchor="middle">Sai mã, còn 1 lần thử</text>
+<line x1="531" y1="143" x2="543" y2="143" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<rect x="545" y="54" width="160" height="178" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+<text xml:space="preserve" x="625" y="78" font-size="14.5" fill="#b91c1c" text-anchor="middle" font-weight="700">Sai lần 3</text>
+<rect x="559" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="605" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="651" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text xml:space="preserve" x="625" y="128" font-size="20" fill="#b91c1c" text-anchor="middle" font-weight="700">0 / 3</text>
+<text xml:space="preserve" x="625" y="148" font-size="12" fill="#334155" text-anchor="middle">hết lượt</text>
+<text xml:space="preserve" x="625" y="176" font-size="24" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">6983</text>
+<text xml:space="preserve" x="625" y="198" font-size="11.5" fill="#475569" text-anchor="middle">Mã đã bị khóa do nhập</text>
+<text xml:space="preserve" x="625" y="213" font-size="11.5" fill="#475569" text-anchor="middle">sai quá số lần</text>
+<line x1="706" y1="143" x2="718" y2="143" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<rect x="720" y="54" width="160" height="178" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+<text xml:space="preserve" x="800" y="78" font-size="14.5" fill="#b91c1c" text-anchor="middle" font-weight="700">Sau khi khóa</text>
+<rect x="734" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="780" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="826" y="92" width="38" height="14" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+<text xml:space="preserve" x="800" y="128" font-size="20" fill="#b91c1c" text-anchor="middle" font-weight="700">0 / 3</text>
+<text xml:space="preserve" x="800" y="148" font-size="12" fill="#334155" text-anchor="middle">nhập ĐÚNG PIN</text>
+<text xml:space="preserve" x="800" y="176" font-size="24" fill="#b91c1c" text-anchor="middle" font-weight="700" font-family="Consolas, monospace">6983</text>
+<text xml:space="preserve" x="800" y="198" font-size="11.5" fill="#475569" text-anchor="middle">vẫn bị từ chối, không</text>
+<text xml:space="preserve" x="800" y="213" font-size="11.5" fill="#475569" text-anchor="middle">tính PBKDF2</text>
+<text xml:space="preserve" x="450" y="252" font-size="12" fill="#475569" text-anchor="middle">Lệnh sai: sai VERIFY_PIN, CHANGE_PIN (PIN cũ), TOPUP, PAY đều dùng CHUNG một bộ đếm (DeepTest kiểm 63C2, 63C1, 6983).</text>
+<rect x="20" y="270" width="425" height="112" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="30" y="292" font-size="13.5" fill="#14532d" font-weight="700">Bộ đếm nằm trong EEPROM (OwnerPIN)</text>
+<text xml:space="preserve" x="30" y="311" font-size="12.5" fill="#14532d">• Rút thẻ, cắm lại, tắt máy: bộ đếm vẫn còn nguyên.</text>
+<text xml:space="preserve" x="30" y="330" font-size="12.5" fill="#14532d">• JCRE giảm bộ đếm TRƯỚC khi so, và không bị hoàn tác</text>
+<text xml:space="preserve" x="30" y="349" font-size="12.5" fill="#14532d">  nếu có giao dịch đang chạy. Kẻ cắp không "quay lại" được.</text>
+<text xml:space="preserve" x="30" y="368" font-size="12.5" fill="#14532d">• Cờ "đã xác thực" thì ở RAM: rút thẻ là mất phiên.</text>
+<rect x="460" y="270" width="420" height="112" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text xml:space="preserve" x="470" y="292" font-size="13.5" fill="#7f1d1d" font-weight="700">Nếu bộ đếm để ở RAM (làm sai)</text>
+<text xml:space="preserve" x="470" y="311" font-size="12.5" fill="#7f1d1d">• Thử sai 2 lần, rút thẻ, cắm lại → bộ đếm về 3.</text>
+<text xml:space="preserve" x="470" y="330" font-size="12.5" fill="#7f1d1d">• Lặp mãi: thử PIN vô hạn, 10⁶ khả năng của PIN 6 số</text>
+<text xml:space="preserve" x="470" y="349" font-size="12.5" fill="#7f1d1d">  chỉ là chuyện vài giờ.</text>
+<text xml:space="preserve" x="470" y="368" font-size="12.5" fill="#7f1d1d" font-weight="700">→ Vì vậy dùng OwnerPIN, không tự viết bộ đếm.</text>
+<text xml:space="preserve" x="450" y="412" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="700">Lối thoát khi PIN đã khóa (dữ liệu trên thẻ KHÔNG mất, DEK vẫn còn trong 3 bản bọc)</text>
+<rect x="20" y="428" width="425" height="222" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text xml:space="preserve" x="34" y="452" font-size="14" fill="#4c1d95" font-weight="700">Lối 1: còn PUK → sinh viên tự mở (UNBLOCK_PIN)</text>
+<text xml:space="preserve" x="34" y="474" font-size="12.5" fill="#4c1d95">Màn "Mã PIN" → thẻ "Quên PIN – mở khóa bằng PUK"</text>
+<rect x="34" y="488" width="38" height="14" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<rect x="37" y="491" width="32" height="8" rx="4" fill="#6d28d9"/>
+<rect x="80" y="488" width="38" height="14" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<rect x="83" y="491" width="32" height="8" rx="4" fill="#6d28d9"/>
+<rect x="126" y="488" width="38" height="14" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<rect x="129" y="491" width="32" height="8" rx="4" fill="#6d28d9"/>
+<rect x="172" y="488" width="38" height="14" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<rect x="175" y="491" width="32" height="8" rx="4" fill="#6d28d9"/>
+<rect x="218" y="488" width="38" height="14" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<rect x="221" y="491" width="32" height="8" rx="4" fill="#6d28d9"/>
+<text xml:space="preserve" x="270" y="500" font-size="12" fill="#4c1d95" font-weight="700">PUK: 5 lượt</text>
+<text xml:space="preserve" x="34" y="530" font-size="12.5" fill="#4c1d95">PUK sai: 63C4 → 63C3 → 63C2 → 63C1 → 6983 rồi</text>
+<text xml:space="preserve" x="34" y="548" font-size="12.5" fill="#7f1d1d" font-weight="700">state = LOCKED (thẻ khóa hẳn, SELECT trả 6400).</text>
+<text xml:space="preserve" x="34" y="572" font-size="12.5" fill="#4c1d95">PUK đúng: PIN mới được đặt, bộ đếm PIN về 3/3,</text>
+<text xml:space="preserve" x="34" y="590" font-size="12.5" fill="#4c1d95">PUK về 5/5, cờ "chưa đổi PIN" được gỡ.</text>
+<text xml:space="preserve" x="34" y="614" font-size="12" fill="#475569">Thẻ LOCKED: admin vào Sinh viên &amp; thẻ → "Mở khóa thẻ</text>
+<text xml:space="preserve" x="34" y="631" font-size="12" fill="#475569">đang cắm" (SET_LOCK 00) rồi mới dùng lại được PUK.</text>
+<rect x="460" y="428" width="420" height="222" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="474" y="452" font-size="14" fill="#1e3a8a" font-weight="700">Lối 2: quên cả PUK → admin cấp lại (escrow)</text>
+<text xml:space="preserve" x="474" y="474" font-size="12.5" fill="#1e3a8a">Màn "Mã PIN" (chỉ ADMIN, chỉ máy tính) → "Cấp lại PIN</text>
+<text xml:space="preserve" x="474" y="492" font-size="12.5" fill="#1e3a8a">bằng khóa khôi phục" (RESET_PIN_ESCROW, INS 0x25)</text>
+<text xml:space="preserve" x="474" y="520" font-size="12.5" fill="#1e3a8a">Cần: PIN quản trị thẻ + khóa khôi phục RK của</text>
+<text xml:space="preserve" x="474" y="538" font-size="12.5" fill="#1e3a8a">đúng thẻ này + thẻ vật lý. Thẻ phải có escrow.</text>
+<text xml:space="preserve" x="474" y="566" font-size="12.5" fill="#1e3a8a">Kết quả: PIN tạm (3 lượt), thẻ bắt đổi PIN lại ở</text>
+<text xml:space="preserve" x="474" y="584" font-size="12.5" fill="#1e3a8a">lần dùng đầu; DEK giữ nguyên nên dữ liệu cũ còn.</text>
+<text xml:space="preserve" x="474" y="614" font-size="12" fill="#475569">Chi tiết: hình 6 (luồng escrow) và mục 10 README.</text>
+<text xml:space="preserve" x="450" y="678" font-size="11" fill="#475569" text-anchor="middle">Mã: StudentCard.java · checkSecret (6983 khi getTriesRemaining() == 0), throwWrongSecret (63C0 | còn), unblockPin (state = LOCKED khi PUK hết lượt)</text>
+</svg>

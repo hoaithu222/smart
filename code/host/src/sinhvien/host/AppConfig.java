@@ -17,6 +17,8 @@ import java.util.Properties;
 public final class AppConfig {
 
     private final Properties p = new Properties();
+    /** Thư mục chứa app.properties (null nếu không có file): đường dẫn tương đối trong file cấu hình tính từ đây. */
+    private File baseDir;
 
     private AppConfig() {
     }
@@ -25,6 +27,7 @@ public final class AppConfig {
         AppConfig c = new AppConfig();
         File f = new File(path);
         if (f.isFile()) {
+            c.baseDir = f.getAbsoluteFile().getParentFile();
             InputStream in = null;
             try {
                 in = new FileInputStream(f);
@@ -63,6 +66,15 @@ public final class AppConfig {
     public String simAdminPuk() {
         String v = get("card.sim.adminPuk", "");
         return v.isEmpty() ? null : v;
+    }
+
+    /**
+     * Số vòng PBKDF2 nạp lúc "cài applet" ở chế độ jcardsim (tham số cài đặt thứ 3, giống ô Application Specific
+     * Parameters trong JCIDE). Trống = applet dùng mặc định (1000). Thẻ giữ nguyên số này suốt đời.
+     */
+    public Integer simKdfIter() {
+        String v = get("card.sim.kdfIter", "");
+        return v.isEmpty() ? null : Integer.valueOf(v);
     }
 
     /** Một phần tên đầu đọc, ví dụ "JAVACOS Virtual". Để trống = lấy đầu đọc đầu tiên có thẻ. */
@@ -108,6 +120,31 @@ public final class AppConfig {
 
     public int pukLength() {
         return Integer.parseInt(get("app.puk.length", "8"));
+    }
+
+    /** "default" (mọi thẻ cùng PIN mặc định, bắt đổi lần đầu), "random" (mỗi thẻ một PIN, bắt đổi), "own" (sinh viên tự đặt tại quầy). */
+    public PinPolicy.Mode pinInitialMode() {
+        return PinPolicy.modeOf(get("app.pin.initial", "default"));
+    }
+
+    /** PIN mặc định dùng khi app.pin.initial=default. Phải đúng app.pin.length chữ số. */
+    public String defaultPin() {
+        return get("app.pin.default", "111111");
+    }
+
+    /** Mã đơn vị cấp thẻ trong số thẻ KMA-yyyyMMdd-NNNNNN. */
+    public String cardUnit() {
+        return get("app.card.unit", CardNumber.DEFAULT_UNIT).toUpperCase();
+    }
+
+    /** File khóa trường (khóa gốc của escrow và mã hóa ảnh trong CSDL). Chưa có thì phần mềm tự sinh ở lần chạy đầu. */
+    public String schoolKeyFile() {
+        String v = get("app.escrow.keyFile", "escrow.key");
+        File f = new File(v);
+        if (!f.isAbsolute() && baseDir != null) {
+            f = new File(baseDir, v);     // cạnh app.properties: bản chạy thật và bản kiểm thử (file cấu hình tạm) không lẫn khóa
+        }
+        return f.getPath();
     }
 
     public int maxTopUpThousand() {

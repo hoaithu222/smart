@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="776" viewBox="0 0 900 776" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m-blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker>
+    <marker id="m-green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker>
+    <marker id="m-pink" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker>
+    <marker id="m-yellow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker>
+    <marker id="m-purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker>
+    <marker id="m-red" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+    <marker id="m-grey" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+    <marker id="m-white" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="900" height="776" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 4. Bản đồ nhiệt: file nào chứa loại thông tin nào</text>
+  <rect x="318" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="357" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Con số</text>
+  <text x="357" y="90" text-anchor="middle" font-size="12" fill="#475569">giới hạn</text>
+  <rect x="400" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="439" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Luật</text>
+  <text x="439" y="90" text-anchor="middle" font-size="12" fill="#475569">dữ liệu</text>
+  <rect x="482" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="521" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Giao thức</text>
+  <text x="521" y="90" text-anchor="middle" font-size="12" fill="#475569">APDU, mã SW</text>
+  <rect x="564" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="603" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Cột, bảng</text>
+  <text x="603" y="90" text-anchor="middle" font-size="12" fill="#475569">CSDL</text>
+  <rect x="646" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="685" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Phân quyền</text>
+  <text x="685" y="90" text-anchor="middle" font-size="12" fill="#475569">màn hình</text>
+  <rect x="728" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="767" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Chữ</text>
+  <text x="767" y="90" text-anchor="middle" font-size="12" fill="#475569">hiển thị</text>
+  <rect x="810" y="50" width="78" height="52" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="849" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Cấu hình</text>
+  <text x="849" y="90" text-anchor="middle" font-size="12" fill="#475569">chạy</text>
+  <text x="306" y="82" text-anchor="end" font-size="14" font-weight="700" fill="#1e293b">File</text>
+  <rect x="24" y="108" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="124" font-size="12.5" font-weight="700" fill="#1e293b">StudentCard.java</text>
+  <text x="34" y="139" font-size="12" fill="#475569">(applet, 1 file)</text>
+  <rect x="318" y="108" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="400" y="108" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="108" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="521" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="564" y="108" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="108" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="108" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="108" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="849" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="24" y="149" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="165" font-size="12.5" font-weight="700" fill="#1e293b">CardClient.java</text>
+  <text x="34" y="180" font-size="12" fill="#475569">(1 hàm = 1 APDU)</text>
+  <rect x="318" y="149" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="400" y="149" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="149" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="521" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="564" y="149" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="149" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="149" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="810" y="149" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="190" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="206" font-size="12.5" font-weight="700" fill="#1e293b">CardIssuer.java</text>
+  <text x="34" y="221" font-size="12" fill="#475569">(INFO/CONTACT/ảnh)</text>
+  <rect x="318" y="190" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="400" y="190" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="482" y="190" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="521" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="564" y="190" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="646" y="190" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="190" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="213" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="810" y="190" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="231" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="247" font-size="12.5" font-weight="700" fill="#1e293b">ProfileTlv.java</text>
+  <text x="34" y="262" font-size="12" fill="#475569">(tag TLV)</text>
+  <rect x="318" y="231" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="400" y="231" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="482" y="231" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="521" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="564" y="231" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="646" y="231" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="231" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="231" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="272" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="288" font-size="12.5" font-weight="700" fill="#1e293b">ProfileValidator.java</text>
+  <text x="34" y="303" font-size="12" fill="#475569">(luật hồ sơ)</text>
+  <rect x="318" y="272" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="400" y="272" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="482" y="272" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="272" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="272" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="272" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="810" y="272" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="313" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="336" font-size="12.5" font-weight="700" fill="#1e293b">PhotoCheck · PinPolicy · CardNumber</text>
+  <rect x="318" y="313" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="400" y="313" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="482" y="313" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="313" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="313" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="313" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="810" y="313" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="354" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="370" font-size="12.5" font-weight="700" fill="#1e293b">CardRepository.java</text>
+  <text x="34" y="385" font-size="12" fill="#475569">(SQL, đăng nhập)</text>
+  <rect x="318" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="400" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="354" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="377" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="646" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="354" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="395" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="418" font-size="12.5" font-weight="700" fill="#1e293b">schema-*.sql · DatabaseBootstrap</text>
+  <rect x="318" y="395" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="400" y="395" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="395" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="395" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="418" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="646" y="395" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="395" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="395" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="436" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="452" font-size="12.5" font-weight="700" fill="#1e293b">Permissions.java</text>
+  <text x="34" y="467" font-size="12" fill="#475569">(ai làm được gì)</text>
+  <rect x="318" y="436" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="400" y="436" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="436" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="436" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="436" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="685" y="459" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="728" y="436" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="459" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="810" y="436" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="477" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="500" font-size="12.5" font-weight="700" fill="#1e293b">AppConfig.java · app.properties</text>
+  <rect x="318" y="477" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="400" y="477" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="482" y="477" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="477" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="477" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="728" y="477" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="477" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="849" y="500" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="24" y="518" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="541" font-size="12.5" font-weight="700" fill="#1e293b">MainView · Page · SecurityPage</text>
+  <rect x="318" y="518" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="541" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="400" y="518" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="482" y="518" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="518" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="646" y="518" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="685" y="541" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="728" y="518" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="541" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="810" y="518" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="559" width="286" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="34" y="582" font-size="12.5" font-weight="700" fill="#1e293b">IssueCardPage · StudentForm · MyInfoPage</text>
+  <rect x="318" y="559" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="400" y="559" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="482" y="559" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="564" y="559" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="646" y="559" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="685" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="728" y="559" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="767" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="810" y="559" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="600" width="286" height="36" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="34" y="616" font-size="12.5" font-weight="700" fill="#1e293b">test\src\*.java</text>
+  <text x="34" y="631" font-size="12" fill="#475569">(đặc tả bằng số cứng)</text>
+  <rect x="318" y="600" width="78" height="36" rx="6" fill="#fca5a5" stroke="#94a3b8" stroke-width="1"/>
+  <text x="357" y="623" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">●●●</text>
+  <rect x="400" y="600" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="439" y="623" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="482" y="600" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="521" y="623" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="564" y="600" width="78" height="36" rx="6" fill="#fef9c3" stroke="#94a3b8" stroke-width="1"/>
+  <text x="603" y="623" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">●</text>
+  <rect x="646" y="600" width="78" height="36" rx="6" fill="#fed7aa" stroke="#94a3b8" stroke-width="1"/>
+  <text x="685" y="623" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">●●</text>
+  <rect x="728" y="600" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="810" y="600" width="78" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="24" y="661" font-size="13" font-weight="700" fill="#1e293b">Mức nhiệt:</text>
+  <rect x="114" y="647" width="46" height="22" rx="5" fill="#fca5a5" stroke="#94a3b8"/>
+  <text x="137" y="663" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">●●●</text>
+  <text x="168" y="663" font-size="12.5" fill="#1e293b">nơi chính: sửa ở đây</text>
+  <rect x="304" y="647" width="46" height="22" rx="5" fill="#fed7aa" stroke="#94a3b8"/>
+  <text x="327" y="663" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">●●</text>
+  <text x="358" y="663" font-size="12.5" fill="#1e293b">có đụng tới</text>
+  <rect x="494" y="647" width="46" height="22" rx="5" fill="#fef9c3" stroke="#94a3b8"/>
+  <text x="517" y="663" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">●</text>
+  <text x="548" y="663" font-size="12.5" fill="#1e293b">đụng nhẹ</text>
+  <rect x="684" y="647" width="46" height="22" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="738" y="663" font-size="12.5" fill="#1e293b">không liên quan</text>
+  <rect x="24" y="683" width="852" height="72" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="450" y="707" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">Cách đọc: muốn đổi một loại thông tin, đi dọc cột đó và mở file có ●●● trước.</text>
+  <text x="450" y="724" text-anchor="middle" font-size="12.5" fill="#713f12">Dòng cuối (test) luôn có chấm: test ghi sẵn luật cũ bằng số cứng, nên đổi luật là phải đổi cả test.</text>
+  <text x="450" y="740.9" text-anchor="middle" font-size="12.5" fill="#713f12">Con số giới hạn của thẻ nằm ở 3 chỗ phải khớp nhau: applet, CardIssuer (dung lượng) và giao diện (chữ).</text>
+</svg>

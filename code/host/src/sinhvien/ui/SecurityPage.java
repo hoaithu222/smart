@@ -10,9 +10,12 @@ import java.security.SecureRandom;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JTextArea;
+import javax.swing.table.DefaultTableModel;
 import sinhvien.host.CardClient;
 import sinhvien.host.CardCrypto;
+import sinhvien.host.Permissions;
 
 /**
  * Trình diễn phần mật mã: khóa công khai RSA của thẻ so với CSDL, xác thực challenge–response
@@ -59,12 +62,15 @@ public class SecurityPage extends Page {
         Ui.RoundPanel authCard = Ui.card("Xác thực thẻ thật",
                 "3. Phần mềm kiểm chữ ký bằng khóa công khai LƯU TRONG CSDL lúc phát hành (SHA1withRSA)", ab);
 
-        JLabel design = new JLabel("<html><table cellpadding='4'>"
-                + "<tr><td><b>PIN</b></td><td>Lưu SHA-256('P' ‖ salt ‖ PIN) trong OwnerPIN, sai 3 lần khóa</td></tr>"
-                + "<tr><td><b>Dữ liệu</b></td><td>AES-128 CBC bằng DEK ngẫu nhiên; DEK bọc bằng KEK = SHA-256('K' ‖ salt ‖ PIN)</td></tr>"
+        JLabel design = new JLabel("<html><table cellpadding=4>"
+                + "<tr><td><b>PIN</b></td><td>Không lưu PIN. PBKDF2-HMAC-SHA256 (salt thẻ ‖ vai trò, ~1000 vòng) → DK; OwnerPIN giữ H(P ‖ DK); sai 3 lần khóa PIN</td></tr>"
+                + "<tr><td><b>Dữ liệu</b></td><td>AES-128 CBC bằng DEK ngẫu nhiên trên thẻ; DEK bọc bằng KEK = H(K ‖ DK)[0..16]</td></tr>"
+                + "<tr><td><b>PIN ban đầu</b></td><td>Mặc định / ngẫu nhiên, thẻ BẮT ĐỔI ở lần dùng đầu (SW 6986 chặn mọi chức năng cho tới khi đổi)</td></tr>"
                 + "<tr><td><b>Quên PIN</b></td><td>Bản DEK thứ hai bọc bằng KEK từ PUK → đặt PIN mới, không mất dữ liệu</td></tr>"
+                + "<tr><td><b>Quên cả PUK</b></td><td>Escrow: bản DEK thứ ba bọc bằng khóa khôi phục = HMAC(khóa trường, số thẻ ‖ nonce); quản trị cấp lại PIN</td></tr>"
                 + "<tr><td><b>Giao dịch</b></td><td>PIN trong lệnh + thẻ ký biên nhận + bộ đếm chống lặp + giao dịch nguyên tử</td></tr>"
                 + "<tr><td><b>Phiên</b></td><td>Khóa DEK nằm ở RAM (CLEAR_ON_DESELECT): rút thẻ là mất</td></tr>"
+                + "<tr><td><b>Ảnh trong CSDL</b></td><td>AES-128-GCM bằng khóa dẫn xuất từ khóa trường; ảnh trên thẻ do thẻ mã hóa</td></tr>"
                 + "</table></html>");
         design.setFont(Theme.font(Font.PLAIN, 13));
         design.setVerticalAlignment(JLabel.TOP);
@@ -80,6 +86,35 @@ public class SecurityPage extends Page {
         body.add(left, BorderLayout.CENTER);
         body.add(Ui.fixedWidth(right, 400), BorderLayout.EAST);
         add(body, BorderLayout.CENTER);
+        add(permissionCard(), BorderLayout.SOUTH);
+    }
+
+    /** Ma trận phân quyền (nguồn duy nhất: {@link Permissions}); cột của vai trò đang đăng nhập có dấu (bạn). */
+    private Ui.RoundPanel permissionCard() {
+        Permissions.Role me = Permissions.Role.of(ctx.role());
+        String[] head = {"Chức năng", "Quản trị", "Thu ngân", "Giảng viên", "Sinh viên", "Bí mật trên thẻ cần"};
+        Permissions.Role[] roles = {Permissions.Role.ADMIN, Permissions.Role.THU_NGAN, Permissions.Role.GIANG_VIEN,
+            Permissions.Role.SINH_VIEN};
+        for (int i = 0; i < roles.length; i++) {
+            if (roles[i] == me) {
+                head[i + 1] += " (bạn)";
+            }
+        }
+        DefaultTableModel model = new DefaultTableModel(head, 0) {
+            public boolean isCellEditable(int r, int c) {
+                return false;
+            }
+        };
+        for (String[] row : Permissions.matrix()) {
+            model.addRow(row);
+        }
+        JTable t = Ui.table(model);
+        Ui.widths(t, 330, 80, 80, 90, 90, 230);
+        Ui.RoundPanel c = Ui.card("Phân quyền: ai được làm gì",
+                "Hai tầng: vai trò đăng nhập (phần mềm) + bí mật trên thẻ (thẻ tự từ chối nếu thiếu). Quản trị chỉ trên máy tính để bàn, không có trên ứng dụng điện thoại.",
+                Ui.scroll(t));
+        c.setPreferredSize(new Dimension(10, 270));
+        return c;
     }
 
     private static JTextArea area(int rows) {
@@ -125,10 +160,29 @@ public class SecurityPage extends Page {
                 + "<tr><td>Mã SV</td><td><b>" + (st.cardId.isEmpty() ? "—" : st.cardId) + "</b></td></tr>"
                 + "<tr><td>Trạng thái</td><td>" + (st.state == 0 ? "BLANK (thẻ trắng)" : st.state == 1 ? "ACTIVE" : "LOCKED") + "</td></tr>"
                 + "<tr><td>RSA</td><td><b>" + (s.isGenuine() ? "Thẻ thật" : "Không đạt") + "</b></td></tr>"
+                + (st.cardNo == null || st.cardNo.isEmpty() ? "" : "<tr><td>Số thẻ</td><td><b>" + st.cardNo + "</b></td></tr>")
                 + "<tr><td>PIN / PUK còn</td><td>" + st.pinTries + " / " + st.pukTries + "</td></tr>"
+                + "<tr><td>Kích hoạt</td><td>" + (st.pinMustChange ? "<b>CHƯA đổi PIN lần đầu</b>" : "Đã đổi PIN") + "</td></tr>"
+                + "<tr><td>KDF</td><td>PBKDF2-SHA256 · " + (st.kdfIter > 0 ? st.kdfIter + " vòng" : "(thẻ cũ)") + "</td></tr>"
+                + "<tr><td>Khôi phục</td><td>" + (st.hasEscrow ? "Có escrow (quản trị cấp lại PIN được)" : "Không có escrow") + "</td></tr>"
+                + fingerprintRow(st.cardId)
                 + "<tr><td>Phiên PIN</td><td>" + (st.pinVerified ? "Đang mở" : "Đóng") + "</td></tr>"
                 + "<tr><td>Dữ liệu mã hóa</td><td>INFO " + st.infoLen + " · CONTACT " + st.contactLen + " · ẢNH " + st.photoLen + " byte</td></tr>"
                 + "</table></html>");
+    }
+
+    /** Vân tay khóa công khai (SHA-256 modulus) lưu trong CSDL lúc phát hành: để đối chiếu nhanh bằng mắt. */
+    private String fingerprintRow(String cardId) {
+        try {
+            sinhvien.host.CardRepository.CardRow row = cardId == null || cardId.isEmpty() ? null : ctx.repo.activeCard(cardId);
+            if (row == null || row.vanTayKhoa == null) {
+                return "";
+            }
+            String f = row.vanTayKhoa;
+            return "<tr><td>Vân tay khóa</td><td>" + f.substring(0, Math.min(16, f.length())) + "…</td></tr>";
+        } catch (java.sql.SQLException e) {
+            return "";
+        }
     }
 
     void readKey() {

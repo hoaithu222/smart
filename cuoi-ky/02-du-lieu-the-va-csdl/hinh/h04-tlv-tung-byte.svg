@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="770" viewBox="0 0 900 770" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="ay" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="ap2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker></defs>
+<rect width="900" height="770" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 4. Hồ sơ INFO của CT070254 từng byte: [tag][len][giá trị UTF-8]</text>
+<text x="24" y="62" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">A. Mỗi trường là một dải byte liền nhau, đọc lần lượt từ đầu đến hết</text>
+<rect x="24" y="74" width="120" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="84" y="92.73" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">tag</text>
+<text x="84" y="108.68" text-anchor="middle" font-size="11.5" fill="#1e3a8a">1 byte: mã trường</text>
+<rect x="150" y="74" width="140" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="220" y="92.73" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">len</text>
+<text x="220" y="108.68" text-anchor="middle" font-size="11.5" fill="#14532d">1 byte: độ dài (BYTE)</text>
+<rect x="296" y="74" width="300" height="44" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="446" y="92.73" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">giá trị</text>
+<text x="446" y="108.68" text-anchor="middle" font-size="11.5" fill="#713f12">len byte, mã hóa UTF-8</text>
+<text x="612" y="92" text-anchor="start" font-size="12.5" font-weight="700" fill="#7f1d1d">len đếm BYTE, không đếm chữ:</text>
+<text x="612" y="110" text-anchor="start" font-size="12" fill="#7f1d1d">chữ có dấu tốn 2 hoặc 3 byte; len tối đa 255.</text>
+<text x="24" y="150" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">B. Hai trường đầu tiên, tách từng byte (hex)</text>
+<text x="24" y="174" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e3a8a">Trường 01  MA_SV = "CT070254"  → 10 byte</text>
+<rect x="24" y="182" width="38" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="43" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, 'Courier New', monospace">01</text>
+<rect x="62" y="182" width="38" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="81" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">08</text>
+<rect x="100" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="119" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">43</text>
+<rect x="138" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="157" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">54</text>
+<rect x="176" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="195" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">30</text>
+<rect x="214" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="233" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">37</text>
+<rect x="252" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="271" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">30</text>
+<rect x="290" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="309" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">32</text>
+<rect x="328" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="347" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">35</text>
+<rect x="366" y="182" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="385" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">34</text>
+<text x="119" y="228" text-anchor="middle" font-size="13" fill="#334155">C</text>
+<text x="157" y="228" text-anchor="middle" font-size="13" fill="#334155">T</text>
+<text x="195" y="228" text-anchor="middle" font-size="13" fill="#334155">0</text>
+<text x="233" y="228" text-anchor="middle" font-size="13" fill="#334155">7</text>
+<text x="271" y="228" text-anchor="middle" font-size="13" fill="#334155">0</text>
+<text x="309" y="228" text-anchor="middle" font-size="13" fill="#334155">2</text>
+<text x="347" y="228" text-anchor="middle" font-size="13" fill="#334155">5</text>
+<text x="385" y="228" text-anchor="middle" font-size="13" fill="#334155">4</text>
+<text x="43" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">tag</text>
+<text x="81" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">= 8</text>
+<text x="420" y="196" text-anchor="start" font-size="12" fill="#334155">Mỗi ký tự ASCII chỉ 1 byte nên len = số ký tự = 8.</text>
+<text x="420" y="214" text-anchor="start" font-size="12" fill="#334155">Ví dụ: "C" = 0x43, "T" = 0x54, "0" = 0x30.</text>
+<text x="24" y="264" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e3a8a">Trường 02  HO_TEN = "Vũ Thị Hoài Thu"  → 15 chữ nhưng 19 byte, trường dài 21 byte</text>
+<rect x="24" y="272" width="38" height="30" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="43" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, 'Courier New', monospace">02</text>
+<text x="43" y="319" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">tag</text>
+<rect x="62" y="272" width="38" height="30" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="81" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">13</text>
+<text x="81" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">= 19</text>
+<rect x="100" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="119" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">56</text>
+<text x="119" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">V</text>
+<rect x="138" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="157" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">c5</text>
+<rect x="176" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="195" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">a9</text>
+<text x="176" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">ũ</text>
+<line x1="140" y1="326" x2="212" y2="326" stroke="#a16207" stroke-width="2.5"/>
+<text x="176" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">2 byte</text>
+<rect x="214" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="233" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">20</text>
+<text x="233" y="319" text-anchor="middle" font-size="11" fill="#334155">cách</text>
+<rect x="252" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="271" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">54</text>
+<text x="271" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">T</text>
+<rect x="290" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="309" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">68</text>
+<text x="309" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">h</text>
+<rect x="328" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="347" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">e1</text>
+<rect x="366" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="385" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">bb</text>
+<rect x="404" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="423" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">8b</text>
+<text x="385" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">ị</text>
+<line x1="330" y1="326" x2="440" y2="326" stroke="#a16207" stroke-width="2.5"/>
+<text x="385" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">3 byte</text>
+<rect x="442" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="461" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">20</text>
+<text x="461" y="319" text-anchor="middle" font-size="11" fill="#334155">cách</text>
+<rect x="480" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="499" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">48</text>
+<text x="499" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">H</text>
+<rect x="518" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="537" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">6f</text>
+<text x="537" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">o</text>
+<rect x="556" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="575" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">c3</text>
+<rect x="594" y="272" width="38" height="30" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="613" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, 'Courier New', monospace">a0</text>
+<text x="594" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#7c2d12">à</text>
+<line x1="558" y1="326" x2="630" y2="326" stroke="#a16207" stroke-width="2.5"/>
+<text x="594" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">2 byte</text>
+<rect x="632" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="651" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">69</text>
+<text x="651" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">i</text>
+<rect x="670" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="689" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">20</text>
+<text x="689" y="319" text-anchor="middle" font-size="11" fill="#334155">cách</text>
+<rect x="708" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="727" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">54</text>
+<text x="727" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">T</text>
+<rect x="746" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="765" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">68</text>
+<text x="765" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">h</text>
+<rect x="784" y="272" width="38" height="30" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="803" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">75</text>
+<text x="803" y="319" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">u</text>
+<text x="24" y="364" text-anchor="start" font-size="12" fill="#334155">Chữ có dấu nằm ngoài bảng ASCII nên UTF-8 dùng nhiều byte: ũ = C5 A9, ị = E1 BB 8B, à = C3 A0. Tổng = 2 byte (tag, len) + 19 byte giá trị = 21.</text>
+<text x="24" y="390" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">C. Cả bản ghi INFO (vẽ đúng tỉ lệ): 8 trường = 111 byte, thêm 1 byte đệm = 112 byte</text>
+<rect x="30" y="402" width="75" height="46" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="67.5" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">01</text>
+<text x="67.5" y="439" text-anchor="middle" font-size="11.5" fill="#1e3a8a">10 B</text>
+<rect x="105" y="402" width="157.5" height="46" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="183.75" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">02</text>
+<text x="183.75" y="439" text-anchor="middle" font-size="11.5" fill="#4c1d95">21 B</text>
+<rect x="262.5" y="402" width="90" height="46" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="307.5" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">03</text>
+<text x="307.5" y="439" text-anchor="middle" font-size="11.5" fill="#1e3a8a">12 B</text>
+<rect x="352.5" y="402" width="45" height="46" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="375" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">04</text>
+<text x="375" y="439" text-anchor="middle" font-size="11.5" fill="#4c1d95">6 B</text>
+<rect x="397.5" y="402" width="45" height="46" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="420" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">05</text>
+<text x="420" y="439" text-anchor="middle" font-size="11.5" fill="#1e3a8a">6 B</text>
+<rect x="442.5" y="402" width="187.5" height="46" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="536.25" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">06</text>
+<text x="536.25" y="439" text-anchor="middle" font-size="11.5" fill="#4c1d95">25 B</text>
+<rect x="630" y="402" width="142.5" height="46" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="701.25" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">07</text>
+<text x="701.25" y="439" text-anchor="middle" font-size="11.5" fill="#1e3a8a">19 B</text>
+<rect x="772.5" y="402" width="90" height="46" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="817.5" y="422" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">08</text>
+<text x="817.5" y="439" text-anchor="middle" font-size="11.5" fill="#4c1d95">12 B</text>
+<rect x="862.5" y="402" width="7.5" height="46" rx="0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<line x1="866.25" y1="449" x2="866.25" y2="466" stroke="#b91c1c" stroke-width="1.8"/>
+<text x="866.25" y="482" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c" font-family="Consolas, 'Courier New', monospace">80</text>
+<text x="846.5" y="482" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">byte đệm ISO 9797-1 M2:</text>
+<text x="30" y="466" text-anchor="start" font-size="11.5" fill="#334155">01 MA_SV · 02 HO_TEN · 03 NGAY_SINH · 04 GIOI_TINH (6 B) · 05 LOP (6 B)</text>
+<text x="30" y="482" text-anchor="start" font-size="11.5" fill="#334155">06 KHOA_NGANH · 07 KHOA_HOC · 08 HAN_THE</text>
+<text x="24" y="520" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">D. Từ 112 byte đó đến EEPROM: máy tính đệm và chia khối, thẻ mới là nơi mã hóa</text>
+<rect x="24" y="532" width="200" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="34" y="554" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a">1  Máy tính ghép TLV</text>
+<text x="34" y="578" text-anchor="start" font-size="12" fill="#1e3a8a">ProfileTlv.encode</text>
+<text x="34" y="596" text-anchor="start" font-size="12" fill="#1e3a8a">111 byte</text>
+<text x="34" y="614" text-anchor="start" font-size="12" fill="#1e3a8a">ở dạng bản rõ</text>
+<line x1="225" y1="582" x2="236" y2="582" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="237" y="532" width="200" height="100" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="247" y="554" text-anchor="start" font-size="13" font-weight="700" fill="#713f12">2  Máy tính đệm</text>
+<text x="247" y="578" text-anchor="start" font-size="12" fill="#713f12">CardCrypto.pad</text>
+<text x="247" y="596" text-anchor="start" font-size="12" fill="#713f12">thêm 80 (rồi 00)</text>
+<text x="247" y="614" text-anchor="start" font-size="12" fill="#713f12">→ bội 16 = 112 byte</text>
+<line x1="438" y1="582" x2="449" y2="582" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="450" y="532" width="200" height="100" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="460" y="554" text-anchor="start" font-size="13" font-weight="700" fill="#4c1d95">3  Gửi APDU 0x40</text>
+<text x="460" y="578" text-anchor="start" font-size="12" fill="#4c1d95">P1 = 1 (INFO), P2 = 0</text>
+<text x="460" y="596" text-anchor="start" font-size="12" fill="#4c1d95">1 khối 112 byte ≤ 240</text>
+<text x="460" y="614" text-anchor="start" font-size="12" fill="#4c1d95">CardClient.writeObject</text>
+<line x1="651" y1="582" x2="662" y2="582" stroke="#374151" stroke-width="2" marker-end="url(#a)"/>
+<rect x="663" y="532" width="200" height="100" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="673" y="554" text-anchor="start" font-size="13" font-weight="700" fill="#831843">4  Thẻ mã hóa</text>
+<text x="673" y="578" text-anchor="start" font-size="12" fill="#831843">AES-128-CBC bằng DEK</text>
+<text x="673" y="596" text-anchor="start" font-size="12" fill="#831843">IV = IV_gốc ⊕ 0</text>
+<text x="673" y="614" text-anchor="start" font-size="12" fill="#831843">ghi infoData[0..112)</text>
+<text x="24" y="654" text-anchor="start" font-size="12.5" font-weight="700" fill="#334155">112 byte = 7 khối AES 16 byte; khối cuối chứa 15 byte dữ liệu + byte đệm 80</text>
+<rect x="24" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="80" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 1 · 16 B</text>
+<rect x="145" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="201" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 2 · 16 B</text>
+<rect x="266" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="322" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 3 · 16 B</text>
+<rect x="387" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="443" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 4 · 16 B</text>
+<rect x="508" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="564" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 5 · 16 B</text>
+<rect x="629" y="664" width="112" height="30" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="685" y="684" text-anchor="middle" font-size="11.5" fill="#334155">khối 6 · 16 B</text>
+<rect x="750" y="664" width="112" height="30" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="806" y="684" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7f1d1d">khối 7 · …37 80</text>
+<text x="24" y="712" text-anchor="start" font-size="12" fill="#334155">Ghi nhớ: thẻ KHÔNG hiểu TLV; nó chỉ giữ dải byte đã mã hóa. Đọc lại = lệnh 0x41, thẻ giải mã, máy tính bỏ đệm (tìm 80 cuối) rồi tách [tag][len][giá trị].</text>
+<text x="24" y="732" text-anchor="start" font-size="12" fill="#334155">Ảnh thì không có tag: PHOTO là nguyên file JPEG ≤ 7 600 byte, đệm lên ≤ 7 680 byte, cắt thành các khối 240 byte (tối đa 32).</text>
+</svg>

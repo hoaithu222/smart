@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="676" viewBox="0 0 960 676" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#475569"/></marker><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mc2410c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker></defs>
+<rect width="960" height="676" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 2. Cái gì GIỮ LẠI ở đâu, cái gì GỬI ĐI khi phát hành</text>
+<rect x="20" y="58" width="296" height="418" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5" fill-opacity="0.45"/>
+<text x="168" y="80" font-size="15" text-anchor="middle" font-weight="700" fill="#1e3a8a">THẺ (EEPROM)</text>
+<text x="168" y="98" font-size="12" text-anchor="middle" fill="#1e3a8a">GIỮ LẠI – không bao giờ ra khỏi thẻ</text>
+<rect x="32" y="108" width="272" height="44" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="168" y="127.16999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">khóa BÍ MẬT RSA-1024</text>
+<text x="168" y="141.76000000000002" font-size="11" text-anchor="middle" fill="#334155">không có lệnh nào đọc ra</text>
+<rect x="32" y="158" width="272" height="44" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="168" y="177.17000000000002" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">DEK (khóa dữ liệu 16 B)</text>
+<text x="168" y="191.76000000000002" font-size="11" text-anchor="middle" fill="#334155">chỉ còn 3 bản BỌC: PIN · PUK · RK</text>
+<rect x="32" y="208" width="272" height="44" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="168" y="227.17000000000002" font-size="12" text-anchor="middle" font-weight="700" fill="#78350f">salt_thẻ 16 B</text>
+<text x="168" y="241.76000000000002" font-size="11" text-anchor="middle" fill="#334155">ngẫu nhiên lúc cài applet, không ai đọc</text>
+<rect x="32" y="258" width="272" height="44" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="168" y="277.17" font-size="12" text-anchor="middle" font-weight="700" fill="#78350f">H('P'‖DK) của PIN và PUK</text>
+<text x="168" y="291.76" font-size="11" text-anchor="middle" fill="#334155">để đối chiếu; KHÔNG lưu PIN nguyên văn</text>
+<rect x="32" y="308" width="272" height="44" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="168" y="327.17" font-size="12" text-anchor="middle" font-weight="700" fill="#78350f">H('E'‖RK)</text>
+<text x="168" y="341.76" font-size="11" text-anchor="middle" fill="#334155">để kiểm khóa khôi phục; KHÔNG lưu RK</text>
+<rect x="32" y="358" width="272" height="44" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<text x="168" y="377.17" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">khóa công khai · số thẻ · mã SV</text>
+<text x="168" y="391.76" font-size="11" text-anchor="middle" fill="#334155">công khai, thẻ đưa ra khi được hỏi</text>
+<rect x="32" y="408" width="272" height="44" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="168" y="427.17" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">INFO · CONTACT · ẢNH</text>
+<text x="168" y="441.76" font-size="11" text-anchor="middle" fill="#334155">đã mã hóa AES-128-CBC bằng DEK</text>
+<rect x="392" y="58" width="210" height="418" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5" fill-opacity="0.45"/>
+<text x="497" y="80" font-size="15" text-anchor="middle" font-weight="700" fill="#14532d">PHẦN MỀM (RAM)</text>
+<text x="497" y="98" font-size="12" text-anchor="middle" fill="#14532d">ĐI QUA rồi quên</text>
+<rect x="402" y="108" width="190" height="44" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="497" y="127.16999999999999" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">PIN ban đầu · PUK</text>
+<text x="497" y="141.76000000000002" font-size="11" text-anchor="middle" fill="#334155">phần mềm sinh, đưa sinh viên</text>
+<rect x="402" y="158" width="190" height="44" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="497" y="177.17000000000002" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">PIN quản trị thẻ</text>
+<text x="497" y="191.76000000000002" font-size="11" text-anchor="middle" fill="#334155">admin nhập, giữ trong RAM</text>
+<rect x="402" y="208" width="190" height="44" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="497" y="227.17000000000002" font-size="12" text-anchor="middle" font-weight="700" fill="#7f1d1d">RK khôi phục 16 B</text>
+<text x="497" y="241.76000000000002" font-size="11" text-anchor="middle" fill="#334155">tính từ khóa trường, không lưu</text>
+<rect x="402" y="258" width="190" height="44" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<text x="497" y="277.17" font-size="12" text-anchor="middle" font-weight="700" fill="#1e293b">hồ sơ + ảnh (bản rõ)</text>
+<text x="497" y="291.76" font-size="11" text-anchor="middle" fill="#334155">đệm, chia khối rồi gửi</text>
+<text x="406" y="334" font-size="11.5" fill="#14532d">Xóa khỏi RAM khi rút thẻ</text>
+<text x="406" y="350" font-size="11.5" fill="#14532d">hoặc hết đợt cấp.</text>
+<text x="406" y="366" font-size="11.5" fill="#14532d">Nhật ký APDU che dữ liệu</text>
+<text x="406" y="382" font-size="11.5" fill="#14532d">của lệnh 20–25, 30, 51, 52.</text>
+<rect x="402" y="410" width="190" height="44" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="497" y="428.205" font-size="11.5" text-anchor="middle" fill="#713f12">PIN/PUK chỉ hiện 1 lần trên</text>
+<text x="497" y="444.075" font-size="11.5" text-anchor="middle" fill="#713f12">màn hình / phiếu bàn giao</text>
+<rect x="690" y="58" width="250" height="236" rx="14" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5" fill-opacity="0.45"/>
+<text x="815" y="80" font-size="15" text-anchor="middle" font-weight="700" fill="#7c2d12">CSDL</text>
+<text x="815" y="98" font-size="12" text-anchor="middle" fill="#7c2d12">GIỮ – nhưng không có bí mật</text>
+<text x="702" y="118" font-size="12" fill="#7c2d12">• khóa công khai n, e (hex)</text>
+<text x="702" y="134.5" font-size="12" fill="#7c2d12">   + vân tay SHA-256</text>
+<text x="702" y="151" font-size="12" fill="#7c2d12">• số thẻ · nonce · kdf_iter</text>
+<text x="702" y="167.5" font-size="12" fill="#7c2d12">• chế độ PIN · người phát hành</text>
+<text x="702" y="184" font-size="12" fill="#7c2d12">• hồ sơ; CCCD + thường trú</text>
+<text x="702" y="200.5" font-size="12" fill="#7c2d12">   CHỈ nằm ở đây</text>
+<text x="702" y="217" font-size="12" fill="#7c2d12">• ảnh mã hóa AES-GCM</text>
+<rect x="700" y="238" width="230" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="815" y="257.895" font-size="11.5" text-anchor="middle" font-weight="700" fill="#7f1d1d">KHÔNG BAO GIỜ CÓ</text>
+<text x="815" y="272.715" font-size="10.5" text-anchor="middle" fill="#7f1d1d">PIN · PUK · PIN QT · RK · DEK · khóa bí mật</text>
+<rect x="690" y="306" width="250" height="170" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5" fill-opacity="0.45"/>
+<text x="815" y="328" font-size="15" text-anchor="middle" font-weight="700" fill="#4c1d95">KHÓA TRƯỜNG</text>
+<text x="815" y="346" font-size="12" text-anchor="middle" fill="#4c1d95">file escrow.key – GIỮ LẠI ở máy trường</text>
+<text x="702" y="368" font-size="12" fill="#4c1d95">• K_trường 32 byte, tự sinh lần</text>
+<text x="702" y="384.5" font-size="12" fill="#4c1d95">   chạy đầu, cạnh app.properties</text>
+<text x="702" y="401" font-size="12" fill="#4c1d95">• sinh RK từng thẻ + khóa ảnh CSDL</text>
+<text x="702" y="417.5" font-size="12" fill="#4c1d95">• mất file = mất escrow + ảnh</text>
+<text x="702" y="434" font-size="12" fill="#4c1d95">   mã hóa → PHẢI sao lưu riêng</text>
+<line x1="390" y1="140" x2="318" y2="140" stroke="#b91c1c" stroke-width="3" marker-end="url(#mb91c1c)"/>
+<circle cx="354" cy="140" r="12" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="354" y="144.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<line x1="390" y1="250" x2="318" y2="250" stroke="#475569" stroke-width="2.5" marker-end="url(#m475569)"/>
+<circle cx="354" cy="250" r="12" fill="#475569" stroke="#ffffff" stroke-width="1.5"/>
+<text x="354" y="254.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5</text>
+<line x1="318" y1="330" x2="390" y2="330" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#m1d4ed8)"/>
+<circle cx="354" cy="330" r="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<text x="354" y="334.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<line x1="604" y1="150" x2="688" y2="150" stroke="#c2410c" stroke-width="2.5" marker-end="url(#mc2410c)"/>
+<circle cx="646" cy="150" r="12" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646" y="154.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<line x1="688" y1="380" x2="604" y2="380" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#m6d28d9)"/>
+<circle cx="646" cy="380" r="12" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646" y="384.68" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<circle cx="28" cy="504" r="10" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="28" y="508.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="46" y="508" font-size="12" fill="#111827">XUỐNG thẻ: INIT_CARD · VERIFY_ADMIN · VERIFY_PIN mang mã SV, PIN, PUK, số thẻ, RK, PIN quản trị; thẻ chỉ giữ dạng băm / dạng bọc.</text>
+<circle cx="28" cy="528" r="10" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<text x="28" y="532.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<text x="46" y="532" font-size="12" fill="#111827">LÊN từ thẻ: GET_PUBKEY (n, e) · GET_STATUS (mã SV, số thẻ, số vòng KDF) · AUTH_CARD (chữ ký σ): toàn thứ công khai hoặc vô hại.</text>
+<circle cx="28" cy="552" r="10" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="28" y="556.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<text x="46" y="556" font-size="12" fill="#111827">VÀO CSDL (bước 10, sau cùng): khóa công khai, vân tay, số thẻ, nonce, kdf_iter, chế độ PIN, người phát hành.</text>
+<circle cx="28" cy="576" r="10" fill="#6d28d9" stroke="#ffffff" stroke-width="1.5"/>
+<text x="28" y="580.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<text x="46" y="580" font-size="12" fill="#111827">KHÓA TRƯỜNG chỉ được ĐỌC vào RAM để tính RK và khóa ảnh; không ghi ra thẻ, không ghi vào CSDL.</text>
+<circle cx="28" cy="600" r="10" fill="#475569" stroke="#ffffff" stroke-width="1.5"/>
+<text x="28" y="604.32" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<text x="46" y="604" font-size="12" fill="#111827">WRITE_OBJ: hồ sơ + ảnh đã đệm, chia khối 240 B; thẻ tự mã hóa bằng DEK rồi mới cất vào EEPROM.</text>
+<rect x="20" y="628" width="920" height="34" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="480" y="649.68" font-size="13" text-anchor="middle" font-weight="700" fill="#713f12">Nhớ một câu: bí mật chỉ đi MỘT chiều (xuống thẻ) rồi bị xóa khỏi RAM; thứ đi lên và vào CSDL đều là thứ công khai.</text>
+</svg>

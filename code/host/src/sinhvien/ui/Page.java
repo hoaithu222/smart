@@ -78,7 +78,11 @@ public abstract class Page extends Ui.PageBg implements javax.swing.Scrollable {
     public void onCardChanged() {
     }
 
-    /** Chạy `next` sau khi chắc chắn đã nhập PIN đúng (hỏi PIN nếu cần). */
+    /**
+     * Chạy `next` sau khi chắc chắn đã nhập PIN đúng (hỏi PIN nếu cần).
+     * Thẻ còn PIN ban đầu (mặc định / ngẫu nhiên): sau khi nhập PIN đúng, BẮT đổi PIN ngay - chưa đổi thì `next` không chạy
+     * (thẻ cũng tự từ chối bằng SW 6986).
+     */
     protected void withPin(final Runnable next) {
         try {
             ctx.session.requireGenuine();
@@ -86,7 +90,7 @@ public abstract class Page extends Ui.PageBg implements javax.swing.Scrollable {
             Dialogs.error(this, e.getMessage());
             return;
         }
-        if (ctx.session.isPinVerified()) {
+        if (ctx.session.isPinVerified() && !ctx.session.mustChangePin()) {
             next.run();
             return;
         }
@@ -99,7 +103,38 @@ public abstract class Page extends Ui.PageBg implements javax.swing.Scrollable {
         Task.run(this, "Đang kiểm tra PIN…", () -> {
             ctx.session.verifyPin(pin);
             return null;
-        }, v -> next.run());
+        }, v -> {
+            if (ctx.session.mustChangePin()) {
+                forceFirstPinChange(pin, next);
+            } else {
+                next.run();
+            }
+        });
+    }
+
+    /** Hộp thoại bắt buộc đổi PIN ban đầu; đổi xong mới chạy `next`. */
+    protected void forceFirstPinChange(final String currentPin, final Runnable next) {
+        final String id = ctx.session.cardId();
+        java.time.LocalDate birth = null;
+        try {
+            java.util.Map<Integer, String> m = id == null ? null : ctx.repo.findStudent(id);
+            birth = m == null ? null : sinhvien.host.ProfileValidator.parseDate(m.get(sinhvien.host.ProfileTlv.NGAY_SINH));
+        } catch (java.sql.SQLException ignored) {
+            // không có ngày sinh thì bỏ qua luật "không trùng ngày sinh"
+        }
+        final String np = FirstPinDialog.ask(this, ctx.cfg.pinLength(), currentPin, ctx.cfg.defaultPin(), birth, true);
+        if (np == null) {
+            Dialogs.info(this, "Chưa đổi PIN", "Thẻ đang dùng PIN ban đầu nên chưa dùng được chức năng nào.\n"
+                    + "Vào lại và đặt PIN riêng để kích hoạt thẻ.");
+            return;
+        }
+        Task.run(this, "Đang đổi PIN…", () -> {
+            ctx.session.changePin(currentPin, np);
+            return null;
+        }, v -> {
+            Dialogs.info(this, "Đã kích hoạt thẻ", "Đổi PIN lần đầu thành công. Thẻ đã mở đầy đủ chức năng.");
+            next.run();
+        }, () -> ctx.session.refreshQuietly());
     }
 
     /** Hỏi PIN quản trị của thẻ, trả về null nếu hủy. */

@@ -121,21 +121,17 @@ public class DeepTest2 {
 
     // ================================================================== 2. dò PIN/PUK offline
 
-    /** Dò PIN/PUK toàn số từ bản sao EEPROM (salt + giá trị băm). Trả về chuỗi tìm được, hoặc null. */
-    static String bruteForce(byte[] salt, byte[] target, int digits, int maxTries) throws Exception {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        byte[] in = new byte[1 + 16 + digits];
-        in[0] = 0x50;
-        System.arraycopy(salt, 0, in, 1, 16);
-        for (int n = 0; n < maxTries; n++) {
-            int v = n;
-            for (int i = digits - 1; i >= 0; i--) {
-                in[17 + i] = (byte) ('0' + v % 10);
-                v /= 10;
-            }
-            md.update(in);
-            if (Arrays.equals(md.digest(), target)) {
-                return new String(in, 17, digits, StandardCharsets.US_ASCII);
+    /**
+     * Dò PIN/PUK toàn số trong cửa sổ [from, to) từ bản sao EEPROM (salt + giá trị đối chiếu + số vòng).
+     * Mỗi lần thử = 1 PBKDF2 đầy đủ (kẻ tấn công không đi tắt được), rồi SHA-256('P' ‖ DK) so với giá trị trên thẻ.
+     * Trả chuỗi tìm được hoặc null.
+     */
+    static String bruteForce(byte[] salt, int role, int iter, byte[] target, int digits, int from, int to) throws Exception {
+        for (int n = from; n < to; n++) {
+            String cand = String.format("%0" + digits + "d", n);
+            byte[] dk = DeepTest.pbkdf2(cand, salt, role, iter);
+            if (Arrays.equals(DeepTest.hashDk(0x50, dk), target)) {
+                return cand;
             }
         }
         return null;
@@ -152,33 +148,48 @@ public class DeepTest2 {
         // "bản sao EEPROM" = những gì kẻ lấy được thẻ đọc ra bằng thiết bị chuyên dụng
         Object ap = k.applet();
         byte[] salt = ((byte[]) DeepTest.field(ap, "salt")).clone();
+        int iter = ((Short) DeepTest.field(ap, "kdfIter")).intValue();
         byte[] pinHash = Arrays.copyOf((byte[]) DeepTest.field(DeepTest.field(ap, "pin"), "pinValue"), 32);
         byte[] pukHash = Arrays.copyOf((byte[]) DeepTest.field(DeepTest.field(ap, "puk"), "pinValue"), 32);
         byte[] wrappedByPin = ((byte[]) DeepTest.field(ap, "dekByPin")).clone();
         byte[] ivAll = ((byte[]) DeepTest.field(ap, "objIv")).clone();
 
+        // đo tốc độ dò khi MỖI lần thử là một PBKDF2 đầy đủ (đỡ mất thời gian: dò một cửa sổ nhỏ có chứa PIN thật)
+        int pinN = Integer.parseInt(PIN);
+        int from = Math.max(0, pinN - 1500), to = pinN + 500;
         long t = System.nanoTime();
-        String pin = bruteForce(salt, pinHash, 6, 1000000);
-        long ms = (System.nanoTime() - t) / 1000000;
-        check("Dò PIN 6 chữ số từ bản sao EEPROM: tìm ra '" + (pin == null ? "?" : pin) + "' (đối chiếu đúng PIN đã đặt)", PIN.equals(pin));
-        info("Dò toàn bộ 10^6 PIN 6 số tốn tối đa " + Math.max(ms, 1) + " ms (mỗi lần thử 1 phép SHA-256, không có làm chậm)");
+        String pin = bruteForce(salt, 0x4E, iter, pinHash, 6, from, to);
+        long ns = System.nanoTime() - t;
+        double perGuessMs = ns / 1e6 / (pinN - from + 1);     // cho tới khi gặp PIN thật
+        check("Dò PIN từ bản sao EEPROM bằng PBKDF2 độc lập: tìm ra '" + (pin == null ? "?" : pin) + "' (đối chiếu đúng PIN đã đặt)", PIN.equals(pin));
+        double fullSec = perGuessMs * 1e6 / 1000.0;
+        info(String.format("Mỗi lần thử ~%.3f ms (PBKDF2 %d vòng) -> dò hết 10^6 PIN 6 số cỡ %.0f giây trên 1 luồng PC "
+                + "(bản cũ 1 lần SHA-256: vài chục ms). Làm chậm ~%dx.", perGuessMs, iter, fullSec, iter));
+        check("PBKDF2 làm việc dò chậm hơn hẳn (>= 50 lần so với 1 lần băm, kỳ vọng ~" + iter + " lần)", perGuessMs * 1e6 / 1000.0 > 5.0);
 
-        // từ PIN tìm được -> KEK -> DEK -> giải mã INFO, hoàn toàn không cần thẻ
-        byte[] kek = Arrays.copyOf(DeepTest.sha256(0x4B, salt, pin), 16);
+        if (pin == null) {
+            return;
+        }
+        // từ PIN tìm được -> DK -> KEK -> DEK -> giải mã INFO, hoàn toàn không cần thẻ
+        byte[] dk = DeepTest.pbkdf2(pin, salt, 0x4E, iter);
+        byte[] kek = Arrays.copyOf(DeepTest.hashDk(0x4B, dk), 16);
         byte[] dek = DeepTest.aes("AES/ECB/NoPadding", javax.crypto.Cipher.DECRYPT_MODE, kek, null, wrappedByPin);
         boolean plainOk = DeepTest.decryptObject(ap, "infoData", 1, ivAll, dek, CardCrypto.pad(infoPlain));
-        defect("F-11", "CAO (thiết kế, cần chạm EEPROM)", plainOk,
-                "Kẻ có bản sao EEPROM của thẻ (không cần biết PIN) dò hết 10^6 PIN 6 số trong ~" + Math.max(ms, 1) + " ms rồi giải mã được họ tên/ảnh: "
-                        + "bí mật chỉ được che bằng 1 lần SHA-256 có salt, KHÔNG có hàm làm chậm (PBKDF2/lặp), PIN 6 số chỉ ~20 bit. Tính bảo mật dữ liệu khi mất thẻ "
-                        + "= độ mạnh của PIN, không phải AES-128. Giảm nhẹ: thẻ thật khó đọc EEPROM; yêu cầu PIN dài/chữ-số-hỗn-hợp; ghi rõ trong báo cáo.");
+        defect("F-11", "TRUNG BINH (thiết kế, cần chạm EEPROM; đã giảm nhẹ bằng PBKDF2)", plainOk,
+                String.format("Kẻ có bản sao EEPROM của thẻ (không cần biết PIN) vẫn dò được PIN rồi giải mã họ tên/ảnh, nhưng mỗi lần thử phải chạy một PBKDF2 %d vòng "
+                        + "(~%.3f ms/lần trên PC) nên dò hết 10^6 PIN 6 số cần cỡ %.0f giây/luồng thay vì vài chục ms như bản băm 1 lần. PIN 6 số chỉ ~20 bit nên "
+                        + "GPU/nhiều luồng vẫn phá được: tính bảo mật dữ liệu khi mất thẻ = độ mạnh của PIN x số vòng, không phải AES-128. Giảm nhẹ thêm: tăng "
+                        + "số vòng (tham số cài đặt, tối đa 10000, đánh đổi thời gian APDU trên thẻ thật), PIN dài hơn, thẻ thật khó đọc EEPROM; ghi rõ trong báo cáo.",
+                        iter, perGuessMs, fullSec));
 
-        // PUK 8 số: tính tốc độ rồi ước lượng; PUK của thẻ test là 12345678 nên dò thật được trong vài giây
+        // PUK 8 số: tính tốc độ rồi ước lượng (không dò hết vì mỗi lần thử một PBKDF2)
+        int pukN = Integer.parseInt(PUK);
         t = System.nanoTime();
-        String puk = bruteForce(salt, pukHash, 8, 12345679);
-        long pms = (System.nanoTime() - t) / 1000000;
-        check("Dò PUK 8 chữ số từ bản sao EEPROM: tìm ra PUK đã đặt", PUK.equals(puk));
-        double rate = 12345679.0 / Math.max(pms, 1);
-        info(String.format("Tốc độ dò ~%.0f nghìn khóa/s trên 1 luồng PC -> toàn bộ 10^8 PUK 8 số cỡ %.0f giây", rate, 1e8 / Math.max(rate, 1) / 1000.0));
+        String puk = bruteForce(salt, 0x55, iter, pukHash, 8, pukN - 200, pukN + 50);
+        long pns = System.nanoTime() - t;
+        check("Dò PUK 8 chữ số (cửa sổ quanh PUK đặt) từ bản sao EEPROM: tìm ra PUK đã đặt", PUK.equals(puk));
+        double pms = pns / 1e6 / 201.0;
+        info(String.format("Tốc độ dò PUK ~%.1f nghìn khóa/s trên 1 luồng PC -> toàn bộ 10^8 PUK 8 số cỡ %.1f giờ", 1000.0 / pms / 1000.0, 1e8 * pms / 1000.0 / 3600.0));
     }
 
     // ================================================================== 3. PIN trùng PUK / PIN yếu

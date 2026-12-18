@@ -15,7 +15,10 @@ CREATE TABLE IF NOT EXISTS sinh_vien (
     han_the      VARCHAR(10),
     sdt          VARCHAR(15),
     email        VARCHAR(100),
-    anh          BLOB
+    anh          BLOB,                 -- ảnh gốc, khi có khóa trường thì là bản MÃ HÓA AES-GCM (magic SBC1)
+    so_cccd            VARCHAR(12),    -- CHỈ có ở CSDL, không ghi lên thẻ
+    dia_chi_thuong_tru VARCHAR(200),   -- CHỈ có ở CSDL, không ghi lên thẻ
+    ngay_tao           TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS the (
@@ -26,7 +29,14 @@ CREATE TABLE IF NOT EXISTS the (
     trang_thai      VARCHAR(10)  NOT NULL DEFAULT 'ACTIVE',
     ly_do_khoa      VARCHAR(200),
     ngay_phat_hanh  TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
-    bo_dem_cuoi     INTEGER      NOT NULL DEFAULT 0
+    bo_dem_cuoi     INTEGER      NOT NULL DEFAULT 0,
+    so_the          VARCHAR(24),   -- số thẻ có quy tắc KMA-yyyyMMdd-NNNNNN
+    escrow_nonce    VARCHAR(32),   -- nonce (không bí mật) để tính lại khóa khôi phục
+    kdf_iter        INTEGER,       -- số vòng PBKDF2 trên thẻ
+    che_do_pin      VARCHAR(8),    -- DEFAULT / RANDOM / OWN
+    nguoi_phat_hanh VARCHAR(50),
+    ngay_kich_hoat  TIMESTAMP,     -- lúc sinh viên đổi PIN lần đầu
+    van_tay_khoa    VARCHAR(64)    -- SHA-256 của modulus RSA
 );
 
 -- Bộ đếm giao dịch là của TỪNG THẺ (thẻ mới cho cùng mã SV chạy lại từ 0): UNIQUE (the_id, bo_dem).

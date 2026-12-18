@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="610" viewBox="0 0 900 610" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="900" height="610" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Hình 5. Bản đồ 45 câu vấn đáp theo nhóm và độ khó</text>
+<text x="20" y="58" text-anchor="start" font-size="13" font-weight="700" fill="#1f2937">Độ khó:</text>
+<rect x="96" y="44" width="22" height="18" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="126" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">★ dễ</text>
+<rect x="216" y="44" width="22" height="18" rx="3" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="246" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">★★ vừa</text>
+<rect x="336" y="44" width="22" height="18" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="366" y="58" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">★★★ khó</text>
+<rect x="150" y="90" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="184" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">1</text>
+<text x="184" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Ba lớp</text>
+<text x="184" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="222" y="90" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="256" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">2</text>
+<text x="256" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Java Card</text>
+<text x="256" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="294" y="90" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="328" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">3</text>
+<text x="328" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">APDU, SW</text>
+<text x="328" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="366" y="90" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="400" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">4</text>
+<text x="400" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">4 vai trò</text>
+<text x="400" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="438" y="90" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="472" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">5</text>
+<text x="472" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Admin PC</text>
+<text x="472" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="510" y="90" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="544" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">6</text>
+<text x="544" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">Hai lớp</text>
+<text x="544" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="582" y="90" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="616" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">7</text>
+<text x="616" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Nút → thẻ</text>
+<text x="616" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="654" y="90" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="688" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">8</text>
+<text x="688" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Giả lập</text>
+<text x="688" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="726" y="90" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="760" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">9</text>
+<text x="760" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Hàng loạt</text>
+<text x="760" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<text x="20" y="112" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Nhóm 1</text>
+<text x="20" y="130" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">Kiến trúc,</text>
+<text x="20" y="146" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">phân quyền</text>
+<text x="804" y="130" text-anchor="start" font-size="12.5" font-weight="700" fill="#15803d">★ 3</text>
+<text x="804" y="146" text-anchor="start" font-size="12.5" font-weight="700" fill="#a16207">★★ 5</text>
+<text x="804" y="114" text-anchor="start" font-size="12.5" font-weight="700" fill="#b91c1c">★★★ 1</text>
+<rect x="150" y="168" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="184" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">10</text>
+<text x="184" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">PIN lưu</text>
+<text x="184" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="222" y="168" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="256" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">11</text>
+<text x="256" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">PBKDF2</text>
+<text x="256" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="294" y="168" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="328" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">12</text>
+<text x="328" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Salt</text>
+<text x="328" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="366" y="168" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="400" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">13</text>
+<text x="400" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">DEK/KEK</text>
+<text x="400" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="438" y="168" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="472" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">14</text>
+<text x="472" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Đổi PIN</text>
+<text x="472" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="510" y="168" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="544" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">15</text>
+<text x="544" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">Escrow</text>
+<text x="544" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="582" y="168" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="616" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">16</text>
+<text x="616" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">AES-CBC</text>
+<text x="616" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="654" y="168" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="688" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">17</text>
+<text x="688" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">RSA</text>
+<text x="688" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="726" y="168" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="760" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">18</text>
+<text x="760" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">Biên nhận</text>
+<text x="760" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<text x="20" y="190" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Nhóm 2</text>
+<text x="20" y="208" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">Mật mã</text>
+<text x="20" y="224" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">KDF, DEK, RSA</text>
+<text x="804" y="208" text-anchor="start" font-size="12.5" font-weight="700" fill="#15803d">★ 1</text>
+<text x="804" y="224" text-anchor="start" font-size="12.5" font-weight="700" fill="#a16207">★★ 5</text>
+<text x="804" y="192" text-anchor="start" font-size="12.5" font-weight="700" fill="#b91c1c">★★★ 3</text>
+<rect x="150" y="246" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="184" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">19</text>
+<text x="184" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Bắt đổi</text>
+<text x="184" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="222" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="256" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">20</text>
+<text x="256" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Mã 6986</text>
+<text x="256" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="294" y="246" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="328" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">21</text>
+<text x="328" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Sai ×3</text>
+<text x="328" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="366" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="400" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">22</text>
+<text x="400" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">PUK</text>
+<text x="400" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="438" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="472" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">23</text>
+<text x="472" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Quên PIN</text>
+<text x="472" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="510" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="544" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">24</text>
+<text x="544" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">PIN≠cũ</text>
+<text x="544" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="582" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="616" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">25</text>
+<text x="616" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Luật PIN</text>
+<text x="616" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="654" y="246" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="688" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">26</text>
+<text x="688" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">PIN QT</text>
+<text x="688" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="726" y="246" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="760" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">27</text>
+<text x="760" y="288" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">LOCKED</text>
+<text x="760" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<text x="20" y="268" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Nhóm 3</text>
+<text x="20" y="286" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">PIN, khóa,</text>
+<text x="20" y="302" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">quên PIN</text>
+<text x="804" y="286" text-anchor="start" font-size="12.5" font-weight="700" fill="#15803d">★ 2</text>
+<text x="804" y="302" text-anchor="start" font-size="12.5" font-weight="700" fill="#a16207">★★ 6</text>
+<text x="804" y="270" text-anchor="start" font-size="12.5" font-weight="700" fill="#b91c1c">★★★ 1</text>
+<rect x="150" y="324" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="184" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">28</text>
+<text x="184" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Thẻ/CSDL</text>
+<text x="184" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="222" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="256" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">29</text>
+<text x="256" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Dung lượng</text>
+<text x="256" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="294" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="328" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">30</text>
+<text x="328" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">TLV</text>
+<text x="328" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="366" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="400" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">31</text>
+<text x="400" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Ảnh → thẻ</text>
+<text x="400" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="438" y="324" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="472" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">32</text>
+<text x="472" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">Ảnh CSDL</text>
+<text x="472" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="510" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="544" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">33</text>
+<text x="544" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Validate</text>
+<text x="544" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="582" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="616" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">34</text>
+<text x="616" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Số thẻ</text>
+<text x="616" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="654" y="324" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="688" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">35</text>
+<text x="688" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Dở dang</text>
+<text x="688" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="726" y="324" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="760" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">36</text>
+<text x="760" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Bảng CSDL</text>
+<text x="760" y="384" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<text x="20" y="346" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Nhóm 4</text>
+<text x="20" y="364" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">Dữ liệu, ảnh,</text>
+<text x="20" y="380" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">CSDL, số thẻ</text>
+<text x="804" y="364" text-anchor="start" font-size="12.5" font-weight="700" fill="#15803d">★ 2</text>
+<text x="804" y="380" text-anchor="start" font-size="12.5" font-weight="700" fill="#a16207">★★ 6</text>
+<text x="804" y="348" text-anchor="start" font-size="12.5" font-weight="700" fill="#b91c1c">★★★ 1</text>
+<rect x="150" y="402" width="68" height="70" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="184" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">37</text>
+<text x="184" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">Bộ test</text>
+<text x="184" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#15803d">★</text>
+<rect x="222" y="402" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="256" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">38</text>
+<text x="256" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">F-11</text>
+<text x="256" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="294" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="328" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">39</text>
+<text x="328" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">F-12</text>
+<text x="328" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="366" y="402" width="68" height="70" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="400" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#7f1d1d">40</text>
+<text x="400" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#7f1d1d">F-13</text>
+<text x="400" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#b91c1c">★★★</text>
+<rect x="438" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="472" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">41</text>
+<text x="472" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">F-03, F-04</text>
+<text x="472" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="510" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="544" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">42</text>
+<text x="544" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Chứng minh</text>
+<text x="544" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="582" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="616" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">43</text>
+<text x="616" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Thẻ thật?</text>
+<text x="616" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="654" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="688" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">44</text>
+<text x="688" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">RSA-1024</text>
+<text x="688" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<rect x="726" y="402" width="68" height="70" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="760" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#713f12">45</text>
+<text x="760" y="444" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">Làm tiếp</text>
+<text x="760" y="462" text-anchor="middle" font-size="12" font-weight="400" fill="#a16207">★★</text>
+<text x="20" y="424" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Nhóm 5</text>
+<text x="20" y="442" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">Test, điểm yếu,</text>
+<text x="20" y="458" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">làm tiếp</text>
+<text x="804" y="442" text-anchor="start" font-size="12.5" font-weight="700" fill="#15803d">★ 1</text>
+<text x="804" y="458" text-anchor="start" font-size="12.5" font-weight="700" fill="#a16207">★★ 6</text>
+<text x="804" y="426" text-anchor="start" font-size="12.5" font-weight="700" fill="#b91c1c">★★★ 2</text>
+<text x="20" y="508" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">Mười bài</text>
+<text x="20" y="526" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">"bắt sửa code</text>
+<text x="20" y="542" text-anchor="start" font-size="12.5" font-weight="400" fill="#1f2937">ngay" S1 đến S10</text>
+<rect x="150" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="184" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S1</text>
+<text x="184" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">PIN 3 → 5</text>
+<rect x="222" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="256" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S2</text>
+<text x="256" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">PIN gốc</text>
+<rect x="294" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="328" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S3</text>
+<text x="328" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Luật SĐT</text>
+<rect x="366" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="400" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S4</text>
+<text x="400" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Số thẻ</text>
+<rect x="438" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="472" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S5</text>
+<text x="472" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">PBKDF2 500</text>
+<rect x="510" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="544" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S6</text>
+<text x="544" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Ẩn màn</text>
+<rect x="582" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="616" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S7</text>
+<text x="616" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Tuổi 16</text>
+<rect x="654" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="688" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S8</text>
+<text x="688" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Mã KMA</text>
+<rect x="726" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="760" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S9</text>
+<text x="760" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Vai BAO_VE</text>
+<rect x="798" y="486" width="68" height="70" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="832" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">S10</text>
+<text x="832" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">Dân tộc</text>
+<text x="450" y="580" text-anchor="middle" font-size="13" font-weight="400" fill="#334155">Tổng cộng 45 câu: ★ 9 · ★★ 28 · ★★★ 8. Nhóm 2 (khóa, mật mã) là chỗ cô sẽ hỏi sâu nhất: học các câu ★★★ trước.</text>
+</svg>

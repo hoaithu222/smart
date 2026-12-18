@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="826" viewBox="0 0 960 826" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="msbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M14,0 L0,7 L14,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="msa16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="2" refY="7" orient="auto"><path d="M14,0 L0,7 L14,14 z" fill="#a16207"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker></defs>
+<rect width="960" height="826" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 4. Số CCCD 12 chữ số: tách phần, rồi đối chiếu chéo với giới tính và năm sinh</text>
+<text x="480" y="62" font-size="13" text-anchor="middle" fill="#334155">ví dụ: 001302123456  (Nữ, sinh 09/10/2002)</text>
+<rect x="132" y="76" width="54" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="159" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e3a8a">0</text>
+<rect x="190" y="76" width="54" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="217" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e3a8a">0</text>
+<rect x="248" y="76" width="54" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="275" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e3a8a">1</text>
+<path d="M132,146 L132,154 L302,154 L302,146" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<text x="217" y="174" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e3a8a">mã tỉnh / thành</text>
+<text x="217" y="191" font-size="12" text-anchor="middle" fill="#1e3a8a">3 số đầu</text>
+<text x="217" y="208" font-size="12" text-anchor="middle" fill="#1e3a8a">phải từ 001 đến 096</text>
+<rect x="306" y="76" width="54" height="62" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="333" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#831843">3</text>
+<path d="M306,146 L306,154 L360,154 L360,146" fill="none" stroke="#be185d" stroke-width="2"/>
+<line x1="333" y1="155" x2="333" y2="216" stroke="#be185d" stroke-width="1.5"/>
+<text x="333" y="230" font-size="12.5" text-anchor="middle" font-weight="700" fill="#831843">thế kỷ + giới tính</text>
+<text x="333" y="247" font-size="12" text-anchor="middle" fill="#831843">số thứ 4</text>
+<text x="333" y="264" font-size="12" text-anchor="middle" fill="#831843">chẵn Nam, lẻ Nữ</text>
+<rect x="364" y="76" width="54" height="62" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="391" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#713f12">0</text>
+<rect x="422" y="76" width="54" height="62" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="449" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#713f12">2</text>
+<path d="M364,146 L364,154 L476,154 L476,146" fill="none" stroke="#a16207" stroke-width="2"/>
+<text x="420" y="174" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">năm sinh</text>
+<text x="420" y="191" font-size="12" text-anchor="middle" fill="#713f12">số thứ 5–6</text>
+<text x="420" y="208" font-size="12" text-anchor="middle" fill="#713f12">hai số cuối của năm</text>
+<rect x="480" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="507" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">1</text>
+<rect x="538" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="565" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">2</text>
+<rect x="596" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="623" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">3</text>
+<rect x="654" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="681" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">4</text>
+<rect x="712" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="739" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">5</text>
+<rect x="770" y="76" width="54" height="62" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="797" y="118" font-size="30" text-anchor="middle" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#1e293b">6</text>
+<path d="M480,146 L480,154 L824,154 L824,146" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="652" y="174" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">số ngẫu nhiên</text>
+<text x="652" y="191" font-size="12" text-anchor="middle" fill="#1e293b">6 số cuối</text>
+<text x="652" y="208" font-size="12" text-anchor="middle" fill="#1e293b">không kiểm tra</text>
+<g transform="translate(0,34)">
+<text x="20" y="256" font-size="13.5" font-weight="700" fill="#1e293b">Số thứ 4 nói được hai điều (công thức trong code: thế kỷ = 1900 + (số / 2) × 100, lẻ = Nữ)</text>
+<rect x="20" y="270" width="100" height="28" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="70" y="288.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#111827">số thứ 4</text>
+<rect x="124" y="270" width="110" height="28" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="179" y="288.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#111827">giới tính</text>
+<rect x="238" y="270" width="140" height="28" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="308" y="288.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#111827">năm sinh thuộc</text>
+<rect x="20" y="302" width="100" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="70" y="321" font-size="13" text-anchor="middle" fill="#1e293b">0</text>
+<rect x="124" y="302" width="110" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="179" y="321" font-size="13" text-anchor="middle" fill="#1e293b">Nam</text>
+<rect x="238" y="302" width="140" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="308" y="321" font-size="13" text-anchor="middle" fill="#1e293b">1900–1999</text>
+<rect x="20" y="334" width="100" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="70" y="353" font-size="13" text-anchor="middle" fill="#1e293b">1</text>
+<rect x="124" y="334" width="110" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="179" y="353" font-size="13" text-anchor="middle" fill="#1e293b">Nữ</text>
+<rect x="238" y="334" width="140" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="308" y="353" font-size="13" text-anchor="middle" fill="#1e293b">1900–1999</text>
+<rect x="20" y="366" width="100" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="70" y="385" font-size="13" text-anchor="middle" fill="#1e293b">2</text>
+<rect x="124" y="366" width="110" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="179" y="385" font-size="13" text-anchor="middle" fill="#1e293b">Nam</text>
+<rect x="238" y="366" width="140" height="28" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.2"/>
+<text x="308" y="385" font-size="13" text-anchor="middle" fill="#1e293b">2000–2099</text>
+<rect x="20" y="398" width="100" height="28" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+<text x="70" y="417" font-size="13" text-anchor="middle" font-weight="700" fill="#831843">3</text>
+<rect x="124" y="398" width="110" height="28" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+<text x="179" y="417" font-size="13" text-anchor="middle" font-weight="700" fill="#831843">Nữ</text>
+<rect x="238" y="398" width="140" height="28" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+<text x="308" y="417" font-size="13" text-anchor="middle" font-weight="700" fill="#831843">2000–2099</text>
+<text x="20" y="440" font-size="12" fill="#475569">Dòng hồng = ví dụ trên: 3 = Nữ, 2000–2099, kèm "02" ⇒ 2002.</text>
+<rect x="470" y="262" width="220" height="54" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="580" y="285.40000000000003" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Trường "Giới tính"</text>
+<text x="580" y="302.28999999999996" font-size="12" text-anchor="middle" fill="#475569">chỉ "Nam" hoặc "Nữ"</text>
+<rect x="470" y="336" width="220" height="54" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="580" y="359.40000000000003" font-size="13" text-anchor="middle" font-weight="700" fill="#111827">Trường "Ngày sinh"</text>
+<text x="580" y="376.28999999999996" font-size="12" text-anchor="middle" fill="#475569">lấy năm của ngày đã hợp lệ</text>
+<line x1="382" y1="330" x2="466" y2="290" stroke="#be185d" stroke-width="2.5" marker-end="url(#mbe185d)" marker-start="url(#msbe185d)"/>
+<line x1="382" y1="346" x2="466" y2="366" stroke="#a16207" stroke-width="2.5" marker-end="url(#ma16207)" marker-start="url(#msa16207)"/>
+<rect x="393.5" y="287" width="61.000000000000014" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="424" y="300" font-size="12" text-anchor="middle" fill="#831843">phải khớp</text>
+<rect x="393.5" y="359" width="61.000000000000014" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="424" y="372" font-size="12" text-anchor="middle" fill="#713f12">phải khớp</text>
+<rect x="716" y="262" width="224" height="128" rx="10" fill="#fffbeb" stroke="#a16207" stroke-width="1.5"/>
+<text x="728" y="297.2" font-size="12" text-anchor="start" font-weight="700" fill="#713f12">Đối chiếu chỉ chạy khi</text>
+<text x="728" y="313.76" font-size="12" text-anchor="start" fill="#713f12">form ĐÃ có giới tính / ngày sinh</text>
+<text x="728" y="330.32" font-size="12" text-anchor="start" fill="#713f12">hợp lệ. Thiếu thì bỏ qua bước đó:</text>
+<text x="728" y="346.88" font-size="12" text-anchor="start" fill="#713f12">ngày sinh sai thì không lấy năm</text>
+<text x="728" y="363.44" font-size="12" text-anchor="start" fill="#713f12">ra để so (tránh báo lỗi dây chuyền).</text>
+<text x="20" y="472" font-size="13.5" font-weight="700" fill="#1e293b">Bốn cổng theo thứ tự (ProfileValidator.cccdProblem), chỉ báo LỖI ĐẦU TIÊN</text>
+<rect x="20" y="486" width="216" height="38" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="128" y="509.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">1 · đủ 12 chữ số?</text>
+<line x1="128" y1="525" x2="128" y2="548" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="20" y="550" width="216" height="57" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="30" y="570" font-size="12" font-weight="700" fill="#7f1d1d">ví dụ 07920412345</text>
+<text x="30" y="590" font-size="12" fill="#7f1d1d">phải đúng 12 chữ số</text>
+<line x1="237" y1="505" x2="247" y2="505" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="248" y="486" width="216" height="38" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="356" y="509.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">2 · mã tỉnh 001–096?</text>
+<line x1="356" y1="525" x2="356" y2="548" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="248" y="550" width="216" height="74" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="258" y="570" font-size="12" font-weight="700" fill="#7f1d1d">ví dụ 099204123456</text>
+<text x="258" y="590" font-size="12" fill="#7f1d1d">3 số đầu (mã tỉnh) phải từ</text>
+<text x="258" y="607" font-size="12" fill="#7f1d1d">001 đến 096</text>
+<line x1="465" y1="505" x2="475" y2="505" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="476" y="486" width="216" height="38" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="584" y="509.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">3 · khớp giới tính?</text>
+<line x1="584" y1="525" x2="584" y2="548" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="476" y="550" width="216" height="74" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="486" y="570" font-size="12" font-weight="700" fill="#7f1d1d">ví dụ 079304123456 (form: Nam)</text>
+<text x="486" y="590" font-size="12" fill="#7f1d1d">số thứ 4 cho biết giới tính Nữ,</text>
+<text x="486" y="607" font-size="12" fill="#7f1d1d">không khớp trường Giới tính</text>
+<line x1="693" y1="505" x2="703" y2="505" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="704" y="486" width="216" height="38" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="812" y="509.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#713f12">4 · khớp năm sinh?</text>
+<line x1="812" y1="525" x2="812" y2="548" stroke="#b91c1c" stroke-width="2" marker-end="url(#mb91c1c)"/>
+<rect x="704" y="550" width="216" height="91" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="714" y="570" font-size="12" font-weight="700" fill="#7f1d1d">ví dụ 079205123456 (sinh 2004)</text>
+<text x="714" y="590" font-size="12" fill="#7f1d1d">số thứ 4–6 cho biết sinh</text>
+<text x="714" y="607" font-size="12" fill="#7f1d1d">năm 2005, không khớp ngày sinh</text>
+<text x="714" y="624" font-size="12" fill="#7f1d1d">(năm 2004)</text>
+<rect x="20" y="686" width="920" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="34" y="711.0400000000001" font-size="12" text-anchor="start" font-weight="700" fill="#1e293b">Giới hạn nói thẳng: chỉ kiểm KHOẢNG 001–096, không kiểm tỉnh có thật; không kiểm 6 số cuối.</text>
+<text x="34" y="727.6" font-size="12" text-anchor="start" fill="#1e293b">CCCD chỉ nằm trong CSDL (cột so_cccd VARCHAR(12)), KHÔNG bao giờ ghi xuống thẻ (giống ý "thẻ giữ thông tin chung").</text>
+<text x="480" y="776" font-size="11" text-anchor="middle" fill="#64748b">Mã: ProfileValidator.cccdProblem · test: FeatureTest.validators() (các ví dụ trên đều lấy từ test)</text>
+</g>
+</svg>

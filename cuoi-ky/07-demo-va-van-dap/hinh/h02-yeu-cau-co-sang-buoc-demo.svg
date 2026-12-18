@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="636" viewBox="0 0 900 636" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="900" height="636" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Hình 2. Yêu cầu của cô và bước demo nào chứng minh nó</text>
+<text x="318" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Thư mục</text>
+<text x="24" y="66" text-anchor="start" font-size="13" font-weight="700" fill="#1f2937">Yêu cầu của cô</text>
+<rect x="374.5" y="50" width="36" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="392.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">B0</text>
+<rect x="415.5" y="50" width="36" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="433.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">B1</text>
+<rect x="456.5" y="50" width="36" height="24" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="474.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">B2</text>
+<rect x="497.5" y="50" width="36" height="24" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="515.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">B3</text>
+<rect x="538.5" y="50" width="36" height="24" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="556.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">B4</text>
+<rect x="579.5" y="50" width="36" height="24" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="597.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">B5</text>
+<rect x="620.5" y="50" width="36" height="24" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="638.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">B6</text>
+<rect x="661.5" y="50" width="36" height="24" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="679.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">B7</text>
+<rect x="702.5" y="50" width="36" height="24" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="720.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">B8</text>
+<rect x="743.5" y="50" width="36" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="761.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">B9</text>
+<rect x="784.5" y="50" width="36" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="802.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">B10</text>
+<rect x="825.5" y="50" width="36" height="24" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="843.5" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">B11</text>
+<rect x="20" y="84" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="107" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R1 Phân quyền, admin chỉ ở desktop</text>
+<text x="318" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">01</text>
+<circle cx="433.5" cy="102" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="556.5" cy="102" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="638.5" cy="102" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="120" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="143" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R2 Kiểm dữ liệu và ảnh khi nhập</text>
+<text x="318" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">06</text>
+<circle cx="474.5" cy="138" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="720.5" cy="138" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="20" y="156" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="179" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R3 PIN mặc định, bắt đổi lần đầu</text>
+<text x="318" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">04</text>
+<circle cx="515.5" cy="174" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="556.5" cy="174" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="720.5" cy="174" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="192" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="215" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R4 Ảnh, dữ liệu thẻ và CSDL (như CCCD)</text>
+<text x="318" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">02</text>
+<circle cx="474.5" cy="210" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="515.5" cy="210" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="638.5" cy="210" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="761.5" cy="210" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="228" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="251" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R5 Ảnh mã hóa, DEK, escrow</text>
+<text x="318" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">03</text>
+<circle cx="515.5" cy="246" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="638.5" cy="246" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="761.5" cy="246" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="264" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="287" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R6 KDF PBKDF2 có salt và số vòng</text>
+<text x="318" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">03</text>
+<circle cx="515.5" cy="282" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="761.5" cy="282" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="843.5" cy="282" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="20" y="300" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="323" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R7 Mã thẻ: đơn vị – ngày – thứ tự</text>
+<text x="318" y="323" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">02</text>
+<circle cx="515.5" cy="318" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="720.5" cy="318" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="761.5" cy="318" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="336" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="359" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R8 Xác thực RSA, nhiều thẻ</text>
+<text x="318" y="359" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">05</text>
+<circle cx="679.5" cy="354" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="720.5" cy="354" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="372" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="395" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R9 Sai PIN 3 lần là khóa</text>
+<text x="318" y="395" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">04</text>
+<circle cx="597.5" cy="390" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="802.5" cy="390" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="408" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="431" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">R10 Không slide, 15–20 phút, vấn đáp</text>
+<text x="318" y="431" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">07</text>
+<circle cx="392.5" cy="426" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="802.5" cy="426" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="843.5" cy="426" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="20" y="444" width="860" height="36" fill="#f8fafc"/>
+<text x="24" y="467" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">+ Demo nhiều trường hợp</text>
+<text x="318" y="467" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">07</text>
+<circle cx="474.5" cy="462" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="556.5" cy="462" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<circle cx="720.5" cy="462" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<rect x="20" y="480" width="860" height="36" fill="#ffffff"/>
+<text x="24" y="503" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">+ Nêu điểm yếu thật (F-11, F-12…)</text>
+<text x="318" y="503" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">07</text>
+<circle cx="597.5" cy="498" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="679.5" cy="498" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="843.5" cy="498" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<line x1="20" y1="516" x2="880" y2="516" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="24" y="540" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B0 mở đầu · B1 phân quyền · B2 kiểm dữ liệu · B3 phát hành · B4 chưa đổi PIN · B5 sai PIN ×3 ·</text>
+<text x="24" y="560" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">B6 escrow · B7 RSA, thẻ giả · B8 nhiều thẻ · B9 mở CSDL · B10 nhật ký APDU · B11 kết</text>
+<circle cx="34" cy="586" r="9" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+<text x="52" y="591" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">bước đó cho cô thấy trên màn hình</text>
+<circle cx="350" cy="586" r="9" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="368" y="591" text-anchor="start" font-size="13" font-weight="400" fill="#1f2937">bước đó chỉ nói bằng lời, không hiện ra</text>
+<text x="24" y="616" text-anchor="start" font-size="12" font-weight="400" fill="#475569">Cột "Thư mục" là nơi học phần đó: 01 phân quyền, 02 dữ liệu, 03 khóa mã hóa, 04 PIN, 05 phát hành, 06 kiểm dữ liệu, 07 demo.</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="990" viewBox="0 0 900 990" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="mg" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mb" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="mo" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker></defs>
+<rect width="900" height="990" fill="#ffffff"/>
+<text x="450" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 6. Luồng escrow: admin cấp lại PIN khi sinh viên quên cả PIN lẫn PUK</text>
+<rect x="20" y="50" width="210" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="125" y="70" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="700">Máy trường (admin)</text>
+<text xml:space="preserve" x="125" y="86" font-size="11.5" fill="#1d4ed8" text-anchor="middle">PinPage.escrowReset</text>
+<line x1="125" y1="96" x2="125" y2="915" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="250" y="50" width="190" height="46" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text xml:space="preserve" x="345" y="70" font-size="14" fill="#334155" text-anchor="middle" font-weight="700">File escrow.key</text>
+<text xml:space="preserve" x="345" y="86" font-size="11.5" fill="#334155" text-anchor="middle">SchoolKey (K, 32 B)</text>
+<line x1="345" y1="96" x2="345" y2="915" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="460" y="50" width="200" height="46" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="560" y="70" font-size="14" fill="#a16207" text-anchor="middle" font-weight="700">CSDL</text>
+<text xml:space="preserve" x="560" y="86" font-size="11.5" fill="#a16207" text-anchor="middle">bảng the, sinh_vien</text>
+<line x1="560" y1="96" x2="560" y2="915" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="680" y="50" width="200" height="46" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="780" y="70" font-size="14" fill="#15803d" text-anchor="middle" font-weight="700">Thẻ (applet)</text>
+<text xml:space="preserve" x="780" y="86" font-size="11.5" fill="#15803d" text-anchor="middle">StudentCard</text>
+<line x1="770" y1="96" x2="770" y2="915" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="20" y="108" width="420" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="30" y="126" font-size="12" fill="#1e3a8a">① Admin (đăng nhập ADMIN, máy tính) cắm thẻ, mở màn "Mã PIN",</text>
+<text xml:space="preserve" x="30" y="142" font-size="12" fill="#1e3a8a">bấm "Cấp lại PIN bằng khóa khôi phục" và xác nhận hộp thoại</text>
+<line x1="125" y1="196" x2="767" y2="196" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<text xml:space="preserve" x="447.5" y="189" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="700">② trạng thái thẻ (GET_STATUS lúc cắm thẻ)</text>
+<text xml:space="preserve" x="447.5" y="211" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas, monospace">B0 10 00 00</text>
+<line x1="770" y1="238" x2="128" y2="238" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mg)"/>
+<text xml:space="preserve" x="447.5" y="231" font-size="12.5" fill="#15803d" text-anchor="middle" font-weight="700">state = 1 · cờ 0x08 (có escrow) · số thẻ KMA-… · mã SV</text>
+<line x1="125" y1="296" x2="557" y2="296" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<text xml:space="preserve" x="342.5" y="289" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="700">③ repo.activeCard(mã SV)</text>
+<text xml:space="preserve" x="342.5" y="311" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas, monospace">SELECT … FROM the WHERE ma_sv = ? AND trang_thai = 'ACTIVE'</text>
+<line x1="560" y1="340" x2="128" y2="340" stroke="#a16207" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m)"/>
+<text xml:space="preserve" x="342.5" y="333" font-size="12.5" fill="#a16207" text-anchor="middle" font-weight="700">so_the + escrow_nonce (16 hex, không bí mật)</text>
+<text xml:space="preserve" x="250" y="366" font-size="11.5" fill="#475569">phần mềm đối chiếu so_the trong CSDL = số thẻ đọc từ thẻ; lệch thì từ chối</text>
+<line x1="345" y1="410" x2="128" y2="410" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m)"/>
+<text xml:space="preserve" x="235" y="403" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="700">④ K đã nạp từ escrow.key lúc mở phần mềm</text>
+<rect x="20" y="426" width="420" height="56" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text xml:space="preserve" x="30" y="448" font-size="11.5" fill="#1f2937" font-weight="700" font-family="Consolas, monospace">RK = HMAC-SHA256(K, "ESC1|" ‖ số thẻ ‖ "|" ‖ nonce)[0..16]</text>
+<text xml:space="preserve" x="30" y="467" font-size="11.5" fill="#1f2937">tính tại chỗ, dùng ngay, KHÔNG lưu ở đâu</text>
+<rect x="20" y="496" width="420" height="44" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text xml:space="preserve" x="30" y="514" font-size="11.8" fill="#713f12">⑤ PIN tạm theo app.pin.initial: default → PIN mặc định (111111);</text>
+<text xml:space="preserve" x="30" y="530" font-size="11.8" fill="#713f12">random hoặc own → 6 số ngẫu nhiên. Rồi hỏi PIN quản trị thẻ.</text>
+<line x1="125" y1="586" x2="767" y2="586" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<text xml:space="preserve" x="447.5" y="579" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="700">⑥ VERIFY_ADMIN</text>
+<text xml:space="preserve" x="447.5" y="601" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas, monospace">B0 20 00 00 08 ‹PIN quản trị›</text>
+<line x1="770" y1="628" x2="128" y2="628" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mg)"/>
+<text xml:space="preserve" x="447.5" y="621" font-size="12.5" fill="#15803d" text-anchor="middle" font-weight="700">9000 (cờ admin bật)</text>
+<line x1="125" y1="686" x2="767" y2="686" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+<text xml:space="preserve" x="447.5" y="679" font-size="12.5" fill="#374151" text-anchor="middle" font-weight="700">⑦ RESET_PIN_ESCROW</text>
+<text xml:space="preserve" x="447.5" y="701" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas, monospace">B0 25 00 00 | 10 ‹RK› | L ‹PIN tạm›</text>
+<rect x="250" y="706" width="418" height="118" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text xml:space="preserve" x="260" y="726" font-size="12" fill="#14532d" font-weight="700">Trong thẻ (resetPinEscrow):</text>
+<text xml:space="preserve" x="260" y="742.5" font-size="11.5" fill="#14532d">a. chưa VERIFY_ADMIN → 6982 · thẻ không escrow → 6985</text>
+<text xml:space="preserve" x="260" y="759" font-size="11.5" fill="#14532d">b. H('E' ‖ RK) ≠ escCheck → 6984, CHƯA đụng gì</text>
+<text xml:space="preserve" x="260" y="775.5" font-size="11.5" fill="#14532d">c. mở dekByEsc bằng RK ra DEK; PBKDF2(PIN tạm); bọc lại</text>
+<text xml:space="preserve" x="260" y="792" font-size="11.5" fill="#14532d">d. giao dịch {dekByPin, pin.update (về 3 lượt),</text>
+<text xml:space="preserve" x="260" y="808.5" font-size="11.5" fill="#14532d">    pinMustChange = true}; rồi dek.clearKey()</text>
+<line x1="770" y1="850" x2="128" y2="850" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mg)"/>
+<text xml:space="preserve" x="447.5" y="843" font-size="12.5" fill="#15803d" text-anchor="middle" font-weight="700">9000</text>
+<line x1="125" y1="894" x2="557" y2="894" stroke="#a16207" stroke-width="2" marker-end="url(#m)"/>
+<text xml:space="preserve" x="342.5" y="887" font-size="12.5" fill="#a16207" text-anchor="middle" font-weight="700">⑧ repo.markDeactivated(mã SV)</text>
+<text xml:space="preserve" x="342.5" y="909" font-size="11" fill="#475569" text-anchor="middle" font-family="Consolas, monospace">UPDATE the SET ngay_kich_hoat = NULL</text>
+<rect x="20" y="924" width="840" height="30" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text xml:space="preserve" x="30" y="944" font-size="12.2" fill="#1e3a8a" font-weight="700">⑨ Hộp "Đã cấp lại PIN" hiện PIN tạm → đưa sinh viên.   ⑩ Sinh viên vào, bị buộc đổi PIN như hình 2.</text>
+</svg>

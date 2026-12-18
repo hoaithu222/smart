@@ -3,6 +3,7 @@ package sinhvien.host;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -93,7 +94,12 @@ public final class CardIssuer {
         }
     }
 
-    /** null nếu hồ sơ ghi được lên thẻ, ngược lại là lý do (kiểm trước khi đụng tới thẻ). */
+    /**
+     * null nếu hồ sơ ghi được lên thẻ, ngược lại là lý do (kiểm trước khi đụng tới thẻ).
+     * Kiểm theo đúng luật của {@link ProfileValidator} (ngày thật, SĐT Việt Nam, email, CCCD…) và {@link PhotoCheck} (ảnh JPEG
+     * thật, đủ dấu kết thúc, vừa ô nhớ) - cùng một bộ luật với form nhập tay, nên dữ liệu nhập thẳng vào CSDL (không qua form)
+     * cũng không lọt xuống thẻ nếu sai.
+     */
     public static String validate(Profile p) {
         if (p.maSv == null || !p.maSv.matches("[A-Za-z0-9]{1,16}")) {
             return "Mã sinh viên chỉ gồm chữ không dấu và số, 1–16 ký tự";
@@ -108,14 +114,28 @@ public final class CardIssuer {
                 }
             }
         }
+        Map<Integer, String> all = new LinkedHashMap<Integer, String>(p.info);
+        all.putAll(p.contact);
+        all.put(ProfileTlv.MA_SV, p.maSv);
+        ProfileValidator.Result r = ProfileValidator.validate(all, LocalDate.now());
+        if (!r.ok()) {
+            return "Hồ sơ " + p.maSv + " có dữ liệu không hợp lệ:\n" + r.message();
+        }
         if (CardCrypto.pad(ProfileTlv.encode(p.info)).length > INFO_CAPACITY) {
             return "Thông tin học vụ quá dài so với ô nhớ trên thẻ";
         }
         if (CardCrypto.pad(ProfileTlv.encode(p.contact)).length > CONTACT_CAPACITY) {
             return "Thông tin liên lạc quá dài so với ô nhớ trên thẻ";
         }
-        if (p.photo != null && CardCrypto.pad(p.photo).length > PHOTO_CAPACITY) {
-            return "Ảnh lớn hơn ô nhớ ảnh trên thẻ";
+        if (p.photo != null) {
+            if (CardCrypto.pad(p.photo).length > PHOTO_CAPACITY) {
+                return "Ảnh lớn hơn ô nhớ ảnh trên thẻ";
+            }
+            try {
+                PhotoCheck.verifyCardJpeg(p.photo, PHOTO_CAPACITY);
+            } catch (PhotoCheck.PhotoException e) {
+                return "Ảnh của " + p.maSv + " không hợp lệ: " + e.getMessage();
+            }
         }
         return null;
     }
@@ -135,12 +155,63 @@ public final class CardIssuer {
         return sb.toString();
     }
 
+    /** Tuỳ chọn phát hành: số thẻ có quy tắc, khóa khôi phục (escrow), bắt đổi PIN lần đầu. */
+    public static final class Options {
+        /** Mã đơn vị trong số thẻ (KMA-yyyyMMdd-NNNNNN). null: thẻ không có số thẻ (kiểu cũ). */
+        public String unit;
+        /** Khóa trường để sinh khóa khôi phục. null: thẻ không có escrow. */
+        public SchoolKey schoolKey;
+        /** true: PIN truyền vào là PIN ban đầu/mặc định, thẻ bắt đổi ở lần dùng đầu. */
+        public boolean pinMustChange;
+        /** Nhãn chế độ PIN ghi vào CSDL: DEFAULT / RANDOM / OWN. */
+        public String pinMode;
+        /** Người phát hành (tên đăng nhập) để ghi vết. */
+        public String issuer;
+
+        /** Kiểu cũ: không số thẻ, không escrow, PIN do sinh viên tự đặt. */
+        public static Options legacy() {
+            return new Options();
+        }
+
+        /** Kiểu đầy đủ theo yêu cầu cô: số thẻ + escrow (nếu có khóa trường) + đổi PIN lần đầu theo chế độ PIN. */
+        public static Options full(String unit, SchoolKey key, PinPolicy.Mode mode, String issuer) {
+            Options o = new Options();
+            o.unit = unit == null || unit.isEmpty() ? CardNumber.DEFAULT_UNIT : unit;
+            o.schoolKey = key;
+            o.pinMustChange = mode.mustChange();
+            o.pinMode = mode.name();
+            o.issuer = issuer;
+            return o;
+        }
+    }
+
+    /** Kết quả một lần phát hành thành công. */
+    public static final class Result {
+        public String cardNo;
+        public boolean pinMustChange;
+        public boolean escrow;
+        public int kdfIter;
+        public byte[][] publicKey;
+    }
+
+    /** Phát hành kiểu cũ (không số thẻ, không escrow, không bắt đổi PIN). */
+    public static void issue(CardClient card, CardRepository repo, Profile p, String pin, String puk, String adminPin,
+            boolean reissueApproved) throws IssueException {
+        issue(card, repo, p, pin, puk, adminPin, reissueApproved, Options.legacy());
+    }
+
     /**
      * Kiểm thẻ trắng → xác thực quản trị → INIT_CARD → ghi 3 đối tượng đã mã hóa → xác thực RSA → ghi bảng the.
      * Xong không còn gì phải làm thêm trong CSDL.
+     *
+     * Thứ tự quan trọng: PIN ban đầu (mặc định/ngẫu nhiên) KHÔNG cần mật khẩu riêng của sinh viên. Lúc ghi dữ liệu, người
+     * phát hành đã VERIFY_ADMIN nên cổng "chưa đổi PIN" (6986) mở; cổng chỉ đóng với sinh viên sau khi rút thẻ ra.
      */
-    public static void issue(CardClient card, CardRepository repo, Profile p, String pin, String puk, String adminPin,
-            boolean reissueApproved) throws IssueException {
+    public static Result issue(CardClient card, CardRepository repo, Profile p, String pin, String puk, String adminPin,
+            boolean reissueApproved, Options opt) throws IssueException {
+        if (opt == null) {
+            opt = Options.legacy();
+        }
         try {
             if (!reissueApproved && hasCard(repo.cardStatus(p.maSv))) {
                 throw new IssueException(Problem.NEEDS_REISSUE, false,
@@ -169,10 +240,31 @@ public final class CardIssuer {
             throw new IssueException(Problem.CARD, false, "Lỗi kết nối thẻ: " + e.getMessage(), e);
         }
 
+        // 2b. số thẻ + khóa khôi phục (chưa đụng tới thẻ)
+        Result res = new Result();
+        CardRepository.IssueMeta meta = new CardRepository.IssueMeta();
+        byte[] escrowKey = null;
+        if (opt.unit != null) {
+            try {
+                res.cardNo = repo.nextCardNo(opt.unit, LocalDate.now());
+            } catch (SQLException e) {
+                throw new IssueException(Problem.DATABASE, false, "Lỗi CSDL khi cấp số thẻ: " + e.getMessage(), e);
+            }
+            meta.soThe = res.cardNo;
+            if (opt.schoolKey != null) {
+                meta.escrowNonce = SchoolKey.newNonce();
+                escrowKey = opt.schoolKey.escrowKey(res.cardNo, meta.escrowNonce);
+                res.escrow = true;
+            }
+        }
+        res.pinMustChange = opt.pinMustChange;
+        meta.cheDoPin = opt.pinMode;
+        meta.nguoiPhatHanh = opt.issuer;
+
         // 3. từ đây thẻ có thể đã bị ghi
         byte[][] key;
         try {
-            card.initCard(p.maSv, pin, puk);
+            card.initCard(p.maSv, pin, puk, res.cardNo, escrowKey, opt.pinMustChange);
             key = card.publicKeyParts();
             card.verifyPin(pin);
             card.writeObject(CardClient.OBJ_INFO, ProfileTlv.encode(p.info));
@@ -183,19 +275,23 @@ public final class CardIssuer {
             if (!card.authenticate(CardCrypto.rsaPublicKey(key[0], key[1]), p.maSv)) {
                 throw new IssueException(Problem.CARD, true, "Thẻ ký không đúng bằng cặp khóa vừa sinh", null);
             }
+            meta.kdfIter = card.status().kdfIter;
+            res.kdfIter = meta.kdfIter;
         } catch (IssueException e) {
             throw e;
         } catch (Exception e) {
             throw new IssueException(Problem.CARD, !stillBlank(card), "Lỗi khi ghi thẻ: " + e.getMessage(), e);
         }
+        res.publicKey = key;
 
         // 4. ghi sổ sau cùng
         try {
-            repo.saveIssuedCard(p.maSv, key[0], key[1]);
+            repo.saveIssuedCard(p.maSv, key[0], key[1], meta);
         } catch (SQLException e) {
             throw new IssueException(Problem.DATABASE, true,
                     "Thẻ đã khởi tạo nhưng chưa ghi được vào CSDL: " + e.getMessage(), e);
         }
+        return res;
     }
 
     private static boolean stillBlank(CardClient card) {

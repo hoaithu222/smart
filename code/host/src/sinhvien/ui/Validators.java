@@ -26,6 +26,16 @@ public final class Validators {
         }
     }
 
+    /** PIN mới theo chính sách {@link PinPolicy} (độ dài, khác PIN cũ/mặc định, không dễ đoán, không trùng ngày sinh). */
+    public static void newPin(String pin, String again, int length, String current, String defaultPin,
+            java.time.LocalDate birth) {
+        String p = sinhvien.host.PinPolicy.problem(pin, length, current, defaultPin, birth);
+        if (p != null) {
+            throw new Task.UserError(p);
+        }
+        same(pin, again, "PIN mới");
+    }
+
     public static void secret(String v, String name) {
         if (v == null || v.length() < 4 || v.length() > 16) {
             throw new Task.UserError(name + " dài 4–16 ký tự");

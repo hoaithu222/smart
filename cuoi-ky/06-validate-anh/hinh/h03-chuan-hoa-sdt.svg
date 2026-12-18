@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="742" viewBox="0 0 960 742" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#475569"/></marker></defs>
+<rect width="960" height="742" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 3. Số điện thoại: chuẩn hóa về 0xxxxxxxxx rồi mới kiểm đầu số</text>
+<rect x="20" y="52" width="280" height="86" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="160" y="82.955" font-size="13.5" text-anchor="middle" font-weight="700" fill="#1e3a8a">① Bỏ ký tự trình bày</text>
+<text x="160" y="100.535" font-size="12.5" text-anchor="middle" fill="#1e3a8a">xóa khoảng trắng . - ( )</text>
+<text x="160" y="117.25999999999999" font-size="12" text-anchor="middle" fill="#1e3a8a">"+84 (38) 232.9310" → "+84382329310"</text>
+<line x1="302" y1="95" x2="338" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="340" y="52" width="280" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="480" y="82.955" font-size="13.5" text-anchor="middle" font-weight="700" fill="#14532d">② Đưa đầu số về 0</text>
+<text x="480" y="100.535" font-size="12.5" text-anchor="middle" fill="#14532d">"+84…" và "0084…" → "0…"</text>
+<text x="480" y="117.25999999999999" font-size="12" text-anchor="middle" fill="#14532d">"84…" chỉ đổi khi có ≥ 11 ký tự</text>
+<line x1="622" y1="95" x2="658" y2="95" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="660" y="52" width="280" height="86" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="800" y="82.955" font-size="13.5" text-anchor="middle" font-weight="700" fill="#713f12">③ Khớp một trong hai mẫu</text>
+<text x="800" y="100.535" font-size="12.5" text-anchor="middle" fill="#713f12">di động: 0 + đầu số + 7 số = 10 số</text>
+<text x="800" y="117.25999999999999" font-size="12" text-anchor="middle" fill="#713f12">cố định: 02 + 9 số = 11 số</text>
+<text x="480" y="160" font-size="12" text-anchor="middle" fill="#334155">Đúng → giữ dạng chuẩn (ghi lên thẻ và CSDL).   Sai → "không đúng số Việt Nam (di động 10 số bắt đầu 03/05/07/08/09, hoặc cố định 02x; …)"</text>
+<text x="20" y="200" font-size="13.5" font-weight="700" fill="#1e293b">Đầu số di động được chấp nhận (ba chữ số đầu của 10 số)</text>
+<text x="82.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…0</text>
+<text x="122.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…1</text>
+<text x="162.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…2</text>
+<text x="202.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…3</text>
+<text x="242.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…4</text>
+<text x="282.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…5</text>
+<text x="322.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…6</text>
+<text x="362.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…7</text>
+<text x="402.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…8</text>
+<text x="442.5" y="230" font-size="11.5" text-anchor="middle" fill="#64748b">…9</text>
+<text x="56" y="259" font-size="13" text-anchor="end" font-weight="700" fill="#1e293b">03x</text>
+<rect x="64" y="238" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="82.5" y="259" font-size="12" text-anchor="middle" fill="#94a3b8">030</text>
+<rect x="104" y="238" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="122.5" y="259" font-size="12" text-anchor="middle" fill="#94a3b8">031</text>
+<rect x="144" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="162.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">032</text>
+<rect x="184" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="202.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">033</text>
+<rect x="224" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="242.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">034</text>
+<rect x="264" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="282.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">035</text>
+<rect x="304" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="322.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">036</text>
+<rect x="344" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="362.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">037</text>
+<rect x="384" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="402.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">038</text>
+<rect x="424" y="238" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442.5" y="259" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">039</text>
+<text x="56" y="295" font-size="13" text-anchor="end" font-weight="700" fill="#1e293b">05x</text>
+<rect x="64" y="274" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="82.5" y="295" font-size="12" text-anchor="middle" fill="#94a3b8">050</text>
+<rect x="104" y="274" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="122.5" y="295" font-size="12" text-anchor="middle" fill="#94a3b8">051</text>
+<rect x="144" y="274" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="162.5" y="295" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">052</text>
+<rect x="184" y="274" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="202.5" y="295" font-size="12" text-anchor="middle" fill="#94a3b8">053</text>
+<rect x="224" y="274" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="242.5" y="295" font-size="12" text-anchor="middle" fill="#94a3b8">054</text>
+<rect x="264" y="274" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="282.5" y="295" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">055</text>
+<rect x="304" y="274" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="322.5" y="295" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">056</text>
+<rect x="344" y="274" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="362.5" y="295" font-size="12" text-anchor="middle" fill="#94a3b8">057</text>
+<rect x="384" y="274" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="402.5" y="295" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">058</text>
+<rect x="424" y="274" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442.5" y="295" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">059</text>
+<text x="56" y="331" font-size="13" text-anchor="end" font-weight="700" fill="#1e293b">07x</text>
+<rect x="64" y="310" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="82.5" y="331" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">070</text>
+<rect x="104" y="310" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="122.5" y="331" font-size="12" text-anchor="middle" fill="#94a3b8">071</text>
+<rect x="144" y="310" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="162.5" y="331" font-size="12" text-anchor="middle" fill="#94a3b8">072</text>
+<rect x="184" y="310" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="202.5" y="331" font-size="12" text-anchor="middle" fill="#94a3b8">073</text>
+<rect x="224" y="310" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="242.5" y="331" font-size="12" text-anchor="middle" fill="#94a3b8">074</text>
+<rect x="264" y="310" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="282.5" y="331" font-size="12" text-anchor="middle" fill="#94a3b8">075</text>
+<rect x="304" y="310" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="322.5" y="331" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">076</text>
+<rect x="344" y="310" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="362.5" y="331" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">077</text>
+<rect x="384" y="310" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="402.5" y="331" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">078</text>
+<rect x="424" y="310" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442.5" y="331" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">079</text>
+<text x="56" y="367" font-size="13" text-anchor="end" font-weight="700" fill="#1e293b">08x</text>
+<rect x="64" y="346" width="37" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="82.5" y="367" font-size="12" text-anchor="middle" fill="#94a3b8">080</text>
+<rect x="104" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="122.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">081</text>
+<rect x="144" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="162.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">082</text>
+<rect x="184" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="202.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">083</text>
+<rect x="224" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="242.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">084</text>
+<rect x="264" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="282.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">085</text>
+<rect x="304" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="322.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">086</text>
+<rect x="344" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="362.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">087</text>
+<rect x="384" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="402.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">088</text>
+<rect x="424" y="346" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442.5" y="367" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">089</text>
+<text x="56" y="403" font-size="13" text-anchor="end" font-weight="700" fill="#1e293b">09x</text>
+<rect x="64" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="82.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">090</text>
+<rect x="104" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="122.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">091</text>
+<rect x="144" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="162.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">092</text>
+<rect x="184" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="202.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">093</text>
+<rect x="224" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="242.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">094</text>
+<rect x="264" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="282.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">095</text>
+<rect x="304" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="322.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">096</text>
+<rect x="344" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="362.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">097</text>
+<rect x="384" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="402.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">098</text>
+<rect x="424" y="382" width="37" height="32" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="442.5" y="403" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">099</text>
+<rect x="64" y="424" width="18" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="88" y="436" font-size="12" fill="#111827">hợp lệ</text>
+<rect x="154" y="424" width="18" height="14" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="178" y="436" font-size="12" fill="#111827">không có trong mẫu</text>
+<text x="20" y="462" font-size="12" font-weight="700" fill="#334155">Mẫu trong code (ProfileValidator.MOBILE):</text>
+<text x="20" y="482" font-size="12.5" font-family="Consolas, Courier New, monospace" fill="#111827">^0(3[2-9]|5[25689]|7[06-9]|8[1-9]|9[0-9])\d{7}$</text>
+<rect x="20" y="500" width="440" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="240" y="517.94" font-size="12.5" text-anchor="middle" font-weight="700" fill="#4c1d95">Số cố định (LANDLINE): ^02\d{9}$</text>
+<text x="240" y="534.6650000000001" font-size="12" text-anchor="middle" fill="#4c1d95">02 + 9 số = 11 chữ số, ví dụ 02437654321</text>
+<text x="240" y="551.225" font-size="12" text-anchor="middle" fill="#4c1d95">(không kiểm mã vùng cụ thể)</text>
+<text x="490" y="200" font-size="13.5" font-weight="700" fill="#1e293b">Ví dụ đã chạy thử (ProfileValidator.normalizePhone)</text>
+<rect x="490" y="214" width="450" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+<text x="715" y="231.5" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1e293b">nhập vào → kết quả hoặc lý do</text>
+<rect x="490" y="244" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="263" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">+84 382 329 310</text>
+<text x="690" y="263" font-size="12.5" fill="#14532d">→ 0382329310</text>
+<rect x="490" y="277" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="296" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">0084382329310</text>
+<text x="690" y="296" font-size="12.5" fill="#14532d">→ 0382329310</text>
+<rect x="490" y="310" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="329" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">84382329310</text>
+<text x="690" y="329" font-size="12.5" fill="#14532d">→ 0382329310</text>
+<rect x="490" y="343" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="362" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">(038) 232 9310</text>
+<text x="690" y="362" font-size="12.5" fill="#14532d">→ 0382329310</text>
+<rect x="490" y="376" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="395" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">0243 765 4321</text>
+<text x="690" y="395" font-size="12.5" fill="#14532d">→ 02437654321</text>
+<rect x="490" y="409" width="450" height="29" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+<text x="504" y="428" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#14532d">+84 24 3765 4321</text>
+<text x="690" y="428" font-size="12.5" fill="#14532d">→ 02437654321</text>
+<rect x="490" y="442" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="461" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">0123456789</text>
+<text x="690" y="461" font-size="12.5" fill="#7f1d1d">✕ đầu số 012 không có</text>
+<rect x="490" y="475" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="494" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">0301234567</text>
+<text x="690" y="494" font-size="12.5" fill="#7f1d1d">✕ đầu số 030 không có</text>
+<rect x="490" y="508" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="527" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">0571234567</text>
+<text x="690" y="527" font-size="12.5" fill="#7f1d1d">✕ đầu số 057 không có</text>
+<rect x="490" y="541" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="560" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">091234567</text>
+<text x="690" y="560" font-size="12.5" fill="#7f1d1d">✕ thiếu một số (9 số)</text>
+<rect x="490" y="574" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="593" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">8438232931</text>
+<text x="690" y="593" font-size="12.5" fill="#7f1d1d">✕ 10 ký tự: "84" không được đổi</text>
+<rect x="490" y="607" width="450" height="29" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="504" y="626" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#7f1d1d">09123abc78</text>
+<text x="690" y="626" font-size="12.5" fill="#7f1d1d">✕ có chữ cái</text>
+<rect x="490" y="652" width="450" height="52" rx="8" fill="#fffbeb" stroke="#a16207" stroke-width="1.5"/>
+<text x="715" y="665.76" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">Vì sao chuẩn hóa TRƯỚC khi lưu?</text>
+<text x="715" y="682.3199999999999" font-size="12" text-anchor="middle" fill="#713f12">cùng một số nhưng gõ 5 kiểu thì CSDL và thẻ vẫn chỉ có 1 dạng,</text>
+<text x="715" y="698.8799999999999" font-size="12" text-anchor="middle" fill="#713f12">tìm kiếm / đối chiếu không bị lệch.</text>
+<text x="480" y="730" font-size="11" text-anchor="middle" fill="#64748b">Mã: ProfileValidator.normalizePhone, MOBILE, LANDLINE · test: FeatureTest.validators()</text>
+</svg>

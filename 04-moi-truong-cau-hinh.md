@@ -73,6 +73,15 @@ Thứ tự làm lần đầu: **mục 1** (cài) → **mục 2** (JCIDE) → **m
 | Application Specific Parameters | `38 37 36 35 34 33 32 31` (= chuỗi ASCII `87654321`, PIN quản trị) **hoặc**, để có đường khôi phục khi PIN quản trị bị khóa: `38 37 36 35 34 33 32 31 00 38 37 36 35 34 33 32 31 30 39 38 37` (= `87654321` · byte `00` · PUK quản trị `876543210987`, 12–16 ký tự) |
 | Application Privileges | để trống |
 
+**Tham số thứ 3: số vòng PBKDF2 (18/12/2026).** Dạng đầy đủ là `PIN quản trị | 00 | PUK quản trị | 00 | số vòng` (số vòng viết bằng **chữ số ASCII**, 1–10000; bỏ trống = **1000**). Ví dụ 2000 vòng, có PUK quản trị:
+
+```text
+38 37 36 35 34 33 32 31  00  38 37 36 35 34 33 32 31 30 39 38 37  00  32 30 30 30
+ 8  7  6  5  4  3  2  1  |    8  7  6  5  4  3  2  1  0  9  8  7   |   2  0  0  0
+```
+
+Không có PUK quản trị mà vẫn đặt số vòng thì để trống PUK: `PIN 00 00 2000`. Sai (số vòng 0, > 10000, có ký tự không phải số) → applet từ chối cài (`6A80`). **Số vòng gắn với thẻ suốt đời** (mọi PIN/PUK/giá trị bọc DEK đều dẫn xuất bằng số này); muốn đổi phải cài lại applet và phát hành lại thẻ. Vòng càng nhiều dò PIN offline càng chậm nhưng mỗi lệnh `VERIFY_PIN`/`CHANGE_PIN` trên thẻ thật cũng chậm theo — **chưa đo trên thẻ thật**, hãy thử rồi chọn. Ở chế độ `jcardsim` đặt bằng `card.sim.kdfIter` (mục 6). Giải thích: [cuoi-ky/03-khoa-ma-hoa-kdf/README.md](cuoi-ky/03-khoa-ma-hoa-kdf/README.md).
+
 **Bắt buộc phải có tham số** (đã sửa F-01, 24/11/2026): không nhập, PIN quản trị ngắn hơn 4 hoặc dài hơn 16 ký tự, hoặc PUK quản trị ngắn hơn 12 → applet **từ chối cài đặt**, không còn PIN quản trị mặc định `12345678`. JCIDE sẽ báo lỗi cài đặt (chưa thử trên JCIDE thật, ghi kết quả vào nhật ký 04 khi thử). Chỉ PIN quản trị thì cài được nhưng nếu 5 lần `VERIFY_ADMIN` sai thì PIN quản trị khóa vĩnh viễn; có PUK quản trị thì mở lại bằng lệnh `UNBLOCK_ADMIN 24` ([03 mục 5.6](03-thiet-ke.md#56-giới-hạn-nói-thẳng-khi-bị-hỏi)). Cách applet đọc tham số: [th/th4-install-khoi-tao-the.md](th/th4-install-khoi-tao-the.md).
 
 ### 2.5 Chạy thẻ ảo
@@ -248,8 +257,14 @@ Phần mềm đọc file này lúc khởi động ([AppConfig](code/host/src/sin
 | `card.reader` | *(rỗng = tự chọn)* | Một phần tên đầu đọc | JCIDE: `JAVACOS Virtual` |
 | `card.protocol` | `T=0` | Giao thức `terminal.connect(...)` | Không chắc → `*` |
 | `card.aid` | `4B 4D 41 53 56 01 01` | Applet AID cần chọn | Đổi AID trong JCIDE thì đổi ở đây |
-| `card.challenge.bytes` | `16` | Độ dài challenge xác thực thẻ (8–64) | |
+| `card.challenge.bytes` | `16` | Độ dài challenge ở màn **Bảo mật thẻ** (8–64). Xác thực tự động mỗi lần cắm thẻ (`CardClient.authenticate`) luôn dùng 16 byte | |
 | `card.sim.adminPin` | `87654321` | PIN quản trị nạp vào thẻ giả lập | Chỉ dùng với `jcardsim` |
+| `card.sim.adminPuk` | `876543210987` | PUK quản trị (12–16 ký tự) nạp cùng PIN quản trị | Chỉ dùng với `jcardsim`; trống = không có |
+| `card.sim.kdfIter` | `1000` | Số vòng PBKDF2 nạp vào thẻ giả lập (tham số cài đặt thứ 3) | Chỉ dùng với `jcardsim`; tối đa 10000 |
+| `app.pin.initial` | `default` | PIN ban đầu của thẻ mới: `default` (mọi thẻ cùng PIN mặc định, bắt đổi lần đầu) · `random` (mỗi thẻ một PIN, in phiếu bàn giao, bắt đổi) · `own` (sinh viên tự nhập tại quầy, không bắt đổi; cấp hàng loạt xử như `random`) | Phát hành hàng loạt → `default`/`random` |
+| `app.pin.default` | `111111` | PIN mặc định (đúng `app.pin.length` chữ số) | Đổi theo quy định của trường |
+| `app.card.unit` | `KMA` | Mã đơn vị trong số thẻ `<đơn vị>-<yyyyMMdd>-<số thứ tự 6 chữ số>` | Đổi khi đổi đơn vị cấp thẻ; thẻ đã cấp giữ số cũ |
+| `app.escrow.keyFile` | `escrow.key` | File **khóa trường** (đường dẫn tương đối tính từ thư mục chứa `app.properties`); tự sinh lần chạy đầu | **Phải sao lưu riêng, không đưa lên git**; mất = mất khả năng cấp lại PIN bằng khóa khôi phục và ảnh mã hóa trong CSDL |
 | `db.url` | SQL Server `localhost:1433`, DB `the_sinh_vien`, `encrypt=false` | Chuỗi kết nối JDBC | Express có tên instance; chạy thử SQLite |
 | `db.user` / `db.password` | `sa` / *(rỗng)* | Tài khoản SQL Server | Luôn điền mật khẩu `sa` |
 | `db.autoCreate` | `true` | Tự `CREATE DATABASE` nếu chưa có | Tài khoản không có quyền tạo DB → `false`, tạo tay trong SSMS |
@@ -271,6 +286,8 @@ Phần mềm đọc file này lúc khởi động ([AppConfig](code/host/src/sin
 6. Bật khung **Nhật ký APDU** (nút ⌨ trên header) khi quay video để thấy lệnh gửi xuống thẻ (PIN đã che).
 
 ## 8. Bộ test tự động
+
+> **Cập nhật 18/12/2026:** ngoài `run-test.cmd` còn có [`run-feature-test.cmd`](code/run-feature-test.cmd) (126 kiểm tra các tính năng theo yêu cầu 16/12), `run-deep-test.cmd`, `run-deep-test2.cmd`, `run-batch-test.cmd`, `run-ledger-test.cmd`, `run-test-sqlserver.cmd`; bảng kết quả ở [code/README.md](code/README.md). Bản nâng cấp CSDL cũ → mới đã kiểm tự động trên SQLite và SQL Server.
 
 [code/run-test.cmd](code/run-test.cmd): không cần JCIDE, không cần SQL Server.
 
@@ -307,4 +324,5 @@ Sửa applet hay phần mềm xong đều chạy lại; dòng cuối mỗi phầ
 | 08/11/2026 | (máy soạn notes) | Phần mềm đủ 10 màn hình; `run-test.cmd` qua 49 + 8 kiểm tra; driver SQL Server nạp được và báo lỗi đúng khi chưa có server. **Chưa chạy trên SQL Server thật và JCIDE** – người đầu tiên chạy được ghi lại ở đây |
 | 22/11/2026 | (máy soạn notes) | **Chạy được trên SQL Server 2022 Express thật** (instance `SQLEXPRESS`, TCP 1433, đăng nhập `sa`): `DatabaseBootstrap` tự tạo `the_sinh_vien` + 5 bảng + 3 tài khoản + 3 phòng; phần mềm mở được. Mã biên dịch sạch trên JDK 8. NetBeans 32 (zip) mở được. **Chưa chạy JCIDE** (chưa có bộ JavaCardKit). Chi tiết: [07-cai-dat-chay-that.md](07-cai-dat-chay-that.md) |
 | 23/11/2026 | (máy soạn notes) | JCKit **1.0.5.39** đã có ở `C:\JavaCardKit` (JCIDE + 2 đầu đọc ảo `JAVACOS Virtual …` đã đăng ký PC/SC). **SimTest chạy trên SQL Server thật: 52/52**; `run-test.cmd` 49/49 + 8/8; applet qua bộ chuyển đổi Java Card 2.2.2 (0 lỗi/0 cảnh báo) và Off-card Verifier của Oracle (0 lỗi/0 cảnh báo); PC/SC tới mức "chưa có thẻ". Tắt AUTO_CLOSE cho database. **Chưa Run thẻ ảo trong giao diện JCIDE** (chưa mở). Chi tiết: [07 mục 8](07-cai-dat-chay-that.md#8-kết-quả-kiểm-thử-ngày-23112026) |
+| 18/12/2026 | (máy soạn notes) | **Đợt theo yêu cầu buổi học 16/12:** thêm khóa cấu hình `app.pin.initial`, `app.pin.default`, `app.card.unit`, `app.escrow.keyFile`, `card.sim.kdfIter` (mục 6) và tham số cài đặt thứ 3 = số vòng PBKDF2 (mục 2.4). SimTest 49/49 (52/52 SQL Server thật), FeatureTest 126/126 (127/127 SQL Server), CAP 0 lỗi/0 cảnh báo. **Applet vẫn chưa Run trong JCIDE / thẻ thật** — việc cần làm trước 23/12: chạy kịch bản [cuoi-ky/07-demo-va-van-dap/](cuoi-ky/07-demo-va-van-dap/README.md) trên JCIDE và ghi kết quả vào dòng này |
 | | | |

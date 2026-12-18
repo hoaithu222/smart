@@ -37,6 +37,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import sinhvien.host.CardIssuer;
+import sinhvien.host.PinPolicy;
 import sinhvien.host.CardRepository;
 import sinhvien.host.Exports;
 import sinhvien.host.IssueQueue;
@@ -57,7 +58,8 @@ public class BatchIssuePage extends Page {
         Kind kind;
         String message = "";
         boolean cardTouched;
-        String pin, puk, handoverError;
+        String pin, puk, handoverError, cardNo;
+        boolean mustChange;
     }
 
     /** Hồ sơ đã kiểm trước khi lập hàng đợi. */
@@ -74,7 +76,7 @@ public class BatchIssuePage extends Page {
     private IssueQueue queue;
     private Exports.HandoverFile handover;   // null: hiện PIN/PUK trên màn hình
     private String adminPin;                 // chỉ giữ trong bộ nhớ suốt một đợt
-    private String[] lastSecret;             // {mã SV, họ tên, PIN, PUK} của thẻ vừa cấp, xóa khi rút thẻ
+    private String[] lastSecret;             // {mã SV, họ tên, PIN, PUK, số thẻ, "1" nếu bắt đổi PIN} của thẻ vừa cấp, xóa khi rút thẻ
     private String lastFileError;            // khác null: mã của thẻ vừa cấp CHƯA vào được phiếu bàn giao
 
     private final JTextField search = Ui.field("Tìm theo mã SV, họ tên, lớp…", 18);
@@ -449,7 +451,10 @@ public class BatchIssuePage extends Page {
         understood.setEnabled(false);
         toFile.addItemListener(e -> understood.setEnabled(toFile.isSelected()));
         JPanel p = new JPanel(new GridLayout(0, 1, 0, 4));
-        p.add(new JLabel("Mỗi thẻ có PIN và PUK ngẫu nhiên riêng. Giao cho sinh viên bằng cách nào?"));
+        PinPolicy.Mode pm = ctx.cfg.pinInitialMode();
+        p.add(new JLabel(pm == PinPolicy.Mode.DEFAULT
+                ? "Mọi thẻ cùng PIN mặc định " + ctx.cfg.defaultPin() + " (thẻ bắt đổi lần đầu), mỗi thẻ một PUK ngẫu nhiên. Giao cho sinh viên bằng cách nào?"
+                : "Mỗi thẻ có PIN và PUK ngẫu nhiên riêng (thẻ bắt đổi PIN lần đầu). Giao cho sinh viên bằng cách nào?"));
         p.add(onScreen);
         p.add(toFile);
         p.add(understood);
@@ -542,15 +547,21 @@ public class BatchIssuePage extends Page {
                 o.message = "Chưa kết nối được thẻ. " + Task.message(e);
                 return o;
             }
-            String pin = CardIssuer.randomCode(ctx.cfg.pinLength());
+            // cấp hàng loạt không có sinh viên đứng cạnh nên không có chế độ "tự đặt tại quầy": OWN được xử như RANDOM
+            PinPolicy.Mode mode = ctx.cfg.pinInitialMode() == PinPolicy.Mode.OWN ? PinPolicy.Mode.RANDOM : ctx.cfg.pinInitialMode();
+            String pin = PinPolicy.initialPin(mode, ctx.cfg.defaultPin(), ctx.cfg.pinLength());
             String puk = CardIssuer.randomCode(ctx.cfg.pukLength());
-            CardIssuer.issue(s.client, ctx.repo, profile, pin, puk, admin, item.reissueApproved);
+            CardIssuer.Result res = CardIssuer.issue(s.client, ctx.repo, profile, pin, puk, admin, item.reissueApproved,
+                    CardIssuer.Options.full(ctx.cfg.cardUnit(), ctx.repo.schoolKey(), mode,
+                            ctx.user == null ? null : ctx.user.username));
             o.kind = Outcome.Kind.DONE;
             o.pin = pin;
             o.puk = puk;
+            o.cardNo = res.cardNo;
+            o.mustChange = res.pinMustChange;
             if (file != null) {
                 try {
-                    file.add(item.maSv, item.hoTen, item.lop, pin, puk);
+                    file.add(item.maSv, item.hoTen, item.lop, pin, puk, res.cardNo, res.pinMustChange);
                 } catch (IOException e) {
                     o.handoverError = e.getMessage();
                     o.message = "Chưa ghi được vào phiếu bàn giao";
@@ -589,7 +600,8 @@ public class BatchIssuePage extends Page {
         switch (o.kind) {
         case DONE:
             q.succeeded(o.message);
-            lastSecret = new String[] {item.maSv, item.hoTen, o.pin, o.puk};
+            lastSecret = new String[] {item.maSv, item.hoTen, o.pin, o.puk, o.cardNo == null ? "" : o.cardNo,
+                o.mustChange ? "1" : "0"};
             lastFileError = o.handoverError;
             break;
         case ADMIN_PIN:
@@ -689,7 +701,12 @@ public class BatchIssuePage extends Page {
         puk.setFont(big);
         p.add(pin);
         p.add(puk);
-        p.add(new JLabel("Mã không lưu trong CSDL hay nhật ký. Dặn sinh viên đổi PIN ở màn Mã PIN."));
+        if (lastSecret.length > 4 && !lastSecret[4].isEmpty()) {
+            p.add(new JLabel("Số thẻ  " + lastSecret[4]));
+        }
+        p.add(new JLabel(lastSecret.length > 5 && "1".equals(lastSecret[5])
+                ? "Thẻ BẮT ĐỔI PIN ở lần dùng đầu (màn Mã PIN). Mã không lưu trong CSDL hay nhật ký."
+                : "Mã không lưu trong CSDL hay nhật ký. Dặn sinh viên đổi PIN ở màn Mã PIN."));
         if (lastFileError != null) {
             JLabel w = new JLabel("CHƯA ghi được vào file bàn giao, hãy chép lại mã này: " + lastFileError);
             w.setForeground(Theme.DANGER);

@@ -58,11 +58,11 @@ public class LoggingChannel implements ApduChannel {
         }
     }
 
-    /** Lệnh có PIN (20, 21, 22, 23, 30, 51, 52): chỉ in phần đầu, che dữ liệu. */
+    /** Lệnh có bí mật (20 admin, 21 PIN, 22 đổi PIN, 23 PUK, 24 PUK quản trị, 25 khóa khôi phục, 30 khởi tạo, 51/52 giao dịch): chỉ in phần đầu, che dữ liệu. */
     private static String mask(CommandAPDU c) {
         int ins = c.getINS();
         boolean secret = c.getCLA() == 0xB0 && (ins == 0x20 || ins == 0x21 || ins == 0x22 || ins == 0x23
-                || ins == 0x30 || ins == 0x51 || ins == 0x52);
+                || ins == 0x24 || ins == 0x25 || ins == 0x30 || ins == 0x51 || ins == 0x52);
         if (!secret) {
             byte[] b = c.getBytes();
             if (b.length > 40) {

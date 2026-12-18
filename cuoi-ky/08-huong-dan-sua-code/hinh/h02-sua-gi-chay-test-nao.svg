@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="680" viewBox="0 0 900 680" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m-blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker>
+    <marker id="m-green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker>
+    <marker id="m-pink" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker>
+    <marker id="m-yellow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker>
+    <marker id="m-purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker>
+    <marker id="m-red" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+    <marker id="m-grey" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+    <marker id="m-white" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="900" height="680" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 2. Sửa chỗ nào thì chạy bộ kiểm thử nào</text>
+  <rect x="263" y="52" width="82" height="94" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="304" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">FeatureTest</text>
+  <text x="304" y="103" text-anchor="middle" font-size="12" fill="#475569">run-feature-</text>
+  <text x="304" y="119" text-anchor="middle" font-size="12" fill="#475569">test.cmd</text>
+  <rect x="351" y="52" width="82" height="94" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="392" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">SimTest +</text>
+  <text x="392" y="103" text-anchor="middle" font-size="12" fill="#475569">UiShots</text>
+  <text x="392" y="119" text-anchor="middle" font-size="12" fill="#475569">run-test.cmd</text>
+  <rect x="439" y="52" width="82" height="94" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="480" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">DeepTest 1+2</text>
+  <text x="480" y="103" text-anchor="middle" font-size="12" fill="#475569">run-deep-</text>
+  <text x="480" y="119" text-anchor="middle" font-size="12" fill="#475569">test(2).cmd</text>
+  <rect x="527" y="52" width="82" height="94" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="568" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">LedgerTest</text>
+  <text x="568" y="103" text-anchor="middle" font-size="12" fill="#475569">run-ledger-</text>
+  <text x="568" y="119" text-anchor="middle" font-size="12" fill="#475569">test.cmd</text>
+  <rect x="615" y="52" width="82" height="94" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="656" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">BatchLock-</text>
+  <text x="656" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">Test</text>
+  <text x="656" y="111" text-anchor="middle" font-size="12" fill="#475569">run-batch-</text>
+  <text x="656" y="127" text-anchor="middle" font-size="12" fill="#475569">test.cmd</text>
+  <rect x="703" y="52" width="82" height="94" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="744" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">SQL Server</text>
+  <text x="744" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">thật</text>
+  <text x="744" y="111" text-anchor="middle" font-size="12" fill="#475569">run-test-</text>
+  <text x="744" y="127" text-anchor="middle" font-size="12" fill="#475569">sqlserver.cmd</text>
+  <rect x="791" y="52" width="82" height="94" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="832" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Build CAP</text>
+  <text x="832" y="103" text-anchor="middle" font-size="12" fill="#475569">applet\</text>
+  <text x="832" y="119" text-anchor="middle" font-size="12" fill="#475569">build-cap.cmd</text>
+  <text x="250" y="118" text-anchor="end" font-size="15" font-weight="700" fill="#1f2937">Tôi vừa sửa…</text>
+  <text x="250" y="138" text-anchor="end" font-size="12" fill="#475569">chạy cột có chấm</text>
+  <rect x="24" y="156" width="230" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="173" font-size="13" font-weight="700" fill="#1f2937">Hằng số trong applet</text>
+  <text x="36" y="189" font-size="12" fill="#475569">(StudentCard.java: số lần sai,</text>
+  <text x="36" y="205" font-size="12" fill="#475569">độ dài, dung lượng, số vòng KDF)</text>
+  <rect x="263" y="156" width="82" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <circle cx="304" cy="185" r="11" fill="#15803d"/>
+  <rect x="351" y="156" width="82" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="185" r="11" fill="#1d4ed8"/>
+  <rect x="439" y="156" width="82" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1"/>
+  <circle cx="480" cy="185" r="11" fill="#6d28d9"/>
+  <rect x="527" y="156" width="82" height="58" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1"/>
+  <text x="568" y="190" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="615" y="156" width="82" height="58" rx="8" fill="#ffffff" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="185" r="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <rect x="703" y="156" width="82" height="58" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="744" cy="185" r="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="791" y="156" width="82" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+  <circle cx="832" cy="185" r="11" fill="#334155"/>
+  <rect x="24" y="222" width="230" height="58" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="239" font-size="13" font-weight="700" fill="#1f2937">Luật kiểm dữ liệu</text>
+  <text x="36" y="255" font-size="12" fill="#475569">(ProfileValidator, PhotoCheck,</text>
+  <text x="36" y="271" font-size="12" fill="#475569">PinPolicy, CardNumber)</text>
+  <rect x="263" y="222" width="82" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <circle cx="304" cy="251" r="11" fill="#15803d"/>
+  <rect x="351" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="251" r="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <rect x="439" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
+  <circle cx="480" cy="251" r="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <rect x="527" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1"/>
+  <text x="568" y="256" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="615" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="251" r="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <rect x="703" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+  <text x="744" y="256" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="791" y="222" width="82" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+  <text x="832" y="256" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="24" y="288" width="230" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="305" font-size="13" font-weight="700" fill="#1f2937">Lệnh APDU / mã SW mới</text>
+  <text x="36" y="321" font-size="12" fill="#475569">(applet INS + CardClient +</text>
+  <text x="36" y="337" font-size="12" fill="#475569">describe + LoggingChannel)</text>
+  <rect x="263" y="288" width="82" height="58" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+  <circle cx="304" cy="317" r="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+  <rect x="351" y="288" width="82" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="317" r="11" fill="#1d4ed8"/>
+  <rect x="439" y="288" width="82" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1"/>
+  <circle cx="480" cy="317" r="11" fill="#6d28d9"/>
+  <rect x="527" y="288" width="82" height="58" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1"/>
+  <text x="568" y="322" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="615" y="288" width="82" height="58" rx="8" fill="#ffffff" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="317" r="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <rect x="703" y="288" width="82" height="58" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="744" cy="317" r="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="791" y="288" width="82" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+  <circle cx="832" cy="317" r="11" fill="#334155"/>
+  <rect x="24" y="354" width="230" height="58" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="371" font-size="13" font-weight="700" fill="#1f2937">Cột / bảng CSDL</text>
+  <text x="36" y="387" font-size="12" fill="#475569">(schema-*.sql, CardRepository,</text>
+  <text x="36" y="403" font-size="12" fill="#475569">DatabaseBootstrap, ProfileTlv)</text>
+  <rect x="263" y="354" width="82" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <circle cx="304" cy="383" r="11" fill="#15803d"/>
+  <rect x="351" y="354" width="82" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="383" r="11" fill="#1d4ed8"/>
+  <rect x="439" y="354" width="82" height="58" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
+  <circle cx="480" cy="383" r="10" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+  <rect x="527" y="354" width="82" height="58" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1"/>
+  <circle cx="568" cy="383" r="11" fill="#be185d"/>
+  <rect x="615" y="354" width="82" height="58" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="383" r="11" fill="#a16207"/>
+  <rect x="703" y="354" width="82" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="744" cy="383" r="11" fill="#b91c1c"/>
+  <rect x="791" y="354" width="82" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+  <text x="832" y="388" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="24" y="420" width="230" height="58" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="437" font-size="13" font-weight="700" fill="#1f2937">Phân quyền và màn hình</text>
+  <text x="36" y="453" font-size="12" fill="#475569">(Permissions, MainView,</text>
+  <text x="36" y="469" font-size="12" fill="#475569">SecurityPage)</text>
+  <rect x="263" y="420" width="82" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <circle cx="304" cy="449" r="11" fill="#15803d"/>
+  <rect x="351" y="420" width="82" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="449" r="11" fill="#1d4ed8"/>
+  <rect x="439" y="420" width="82" height="58" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
+  <text x="480" y="454" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="527" y="420" width="82" height="58" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1"/>
+  <text x="568" y="454" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="615" y="420" width="82" height="58" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="449" r="11" fill="#a16207"/>
+  <rect x="703" y="420" width="82" height="58" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+  <circle cx="744" cy="449" r="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="791" y="420" width="82" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+  <text x="832" y="454" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="24" y="486" width="230" height="58" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="36" y="503" font-size="13" font-weight="700" fill="#1f2937">Chữ và bố cục giao diện</text>
+  <text x="36" y="519" font-size="12" fill="#475569">(sinhvien.ui, Validators,</text>
+  <text x="36" y="535" font-size="12" fill="#475569">CardNotice)</text>
+  <rect x="263" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1"/>
+  <text x="304" y="520" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="351" y="486" width="82" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <circle cx="392" cy="515" r="11" fill="#1d4ed8"/>
+  <rect x="439" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1"/>
+  <text x="480" y="520" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="527" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1"/>
+  <text x="568" y="520" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="615" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#a16207" stroke-width="1"/>
+  <circle cx="656" cy="515" r="10" fill="#ffffff" stroke="#a16207" stroke-width="2.5"/>
+  <rect x="703" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="1"/>
+  <text x="744" y="520" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <rect x="791" y="486" width="82" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+  <text x="832" y="520" text-anchor="middle" font-size="16" fill="#94a3b8">–</text>
+  <circle cx="60" cy="570" r="11" fill="#334155"/>
+  <text x="80" y="575" font-size="13" fill="#1e293b">phải chạy: kết quả đổi theo chỗ vừa sửa</text>
+  <circle cx="400" cy="570" r="10" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+  <text x="418" y="575" font-size="13" fill="#1e293b">nên chạy: có thể đỏ nếu sửa rộng</text>
+  <text x="710" y="575" font-size="13" fill="#475569">–  thường không đổi</text>
+  <rect x="24" y="596" width="852" height="64" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="450" y="624.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#713f12">Hãy nhớ một câu: sửa xong → biên dịch thử (3 giây) → chạy bộ có chấm đặc ở dòng của bạn.</text>
+  <text x="450" y="641.8" text-anchor="middle" font-size="12.5" fill="#713f12">Trước khi báo cáo chạy đủ 7 cột. Năm cột đầu chạy trên thẻ giả lập + SQLite, không cần JCIDE hay SQL Server.</text>
+</svg>

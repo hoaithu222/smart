@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="758" viewBox="0 0 960 758" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m475569" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#475569"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker></defs>
+<rect width="960" height="758" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 1. Phòng thủ nhiều lớp: 5 cổng, mỗi cổng bắt một loại lỗi</text>
+<rect x="300" y="50" width="360" height="40" rx="20" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="480" y="74.68" font-size="13" text-anchor="middle" font-weight="700" fill="#1e293b">Dữ liệu vào: form, nhập thẳng CSDL, cấp hàng loạt</text>
+<rect x="24" y="112" width="912" height="100" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="24" y="112" width="300" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="54" cy="142" r="15" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<text x="54" y="147.76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
+<text x="80" y="142" font-size="14" font-weight="700" fill="#1e3a8a">Giao diện Swing</text>
+<text x="44" y="190" font-size="12" fill="#1e3a8a">StudentForm, IssueCardPage, MyInfoPage</text>
+<text x="340" y="138" font-size="12.5" font-weight="700" fill="#475569">Kiểm gì</text>
+<text x="340" y="160" font-size="12.5" fill="#111827">gọi ProfileValidator và hiện MỌI lỗi một lượt</text>
+<text x="340" y="180" font-size="12.5" fill="#111827">ô trống, độ dài ô nhớ (Validators.fits)</text>
+<rect x="690" y="122" width="234" height="80" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="702" y="141" font-size="12" font-weight="700" fill="#b91c1c">Ví dụ bị chặn</text>
+<text x="702" y="161" font-size="12" font-weight="700" fill="#7f1d1d">Dữ liệu chưa hợp lệ, sửa rồi thêm lại:</text>
+<text x="702" y="180" font-size="12" fill="#7f1d1d">• Ngày sinh: phải là ngày có thật…</text>
+<line x1="180" y1="213" x2="180" y2="229" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="24" y="230" width="912" height="100" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<rect x="24" y="230" width="300" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<circle cx="54" cy="260" r="15" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="54" y="265.76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">2</text>
+<text x="80" y="260" font-size="14" font-weight="700" fill="#14532d">ProfileValidator</text>
+<text x="44" y="308" font-size="12" fill="#14532d">host/ProfileValidator.java</text>
+<text x="340" y="256" font-size="12.5" font-weight="700" fill="#475569">Kiểm gì</text>
+<text x="340" y="278" font-size="12.5" fill="#111827">NGHĨA của dữ liệu: ngày có thật, tuổi, SĐT,</text>
+<text x="340" y="298" font-size="12.5" fill="#111827">email, CCCD đối chiếu chéo, họ tên chỉ chữ</text>
+<rect x="690" y="240" width="234" height="80" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="702" y="259" font-size="12" font-weight="700" fill="#b91c1c">Ví dụ bị chặn</text>
+<text x="702" y="279" font-size="12" font-weight="700" fill="#7f1d1d">31/02/2004</text>
+<text x="702" y="298" font-size="12" fill="#7f1d1d">• Ngày sinh: phải là ngày có thật</text>
+<text x="702" y="314" font-size="12" fill="#7f1d1d">theo dạng dd/MM/yyyy</text>
+<line x1="180" y1="331" x2="180" y2="347" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="24" y="348" width="912" height="100" rx="12" fill="#ffffff" stroke="#a16207" stroke-width="2"/>
+<rect x="24" y="348" width="300" height="100" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<circle cx="54" cy="378" r="15" fill="#a16207" stroke="#ffffff" stroke-width="1.5"/>
+<text x="54" y="383.76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3</text>
+<text x="80" y="378" font-size="14" font-weight="700" fill="#713f12">CardIssuer.validate</text>
+<text x="80" y="397" font-size="14" font-weight="700" fill="#713f12">+ PhotoCheck</text>
+<text x="44" y="426" font-size="12" fill="#713f12">vừa ô nhớ THẺ, ảnh là JPEG thật</text>
+<text x="340" y="374" font-size="12.5" font-weight="700" fill="#475569">Kiểm gì</text>
+<text x="340" y="396" font-size="12.5" fill="#111827">mỗi giá trị ≤ 255 byte; INFO ≤ 480, CONTACT ≤ 240</text>
+<text x="340" y="416" font-size="12.5" fill="#111827">ảnh ≤ 7680 sau đệm, giải mã lại được</text>
+<rect x="690" y="358" width="234" height="80" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="702" y="377" font-size="12" font-weight="700" fill="#b91c1c">Ví dụ bị chặn</text>
+<text x="702" y="397" font-size="12" font-weight="700" fill="#7f1d1d">quê quán 200 ký tự + email dài</text>
+<text x="702" y="416" font-size="12" fill="#7f1d1d">Thông tin liên lạc quá dài so với</text>
+<text x="702" y="432" font-size="12" fill="#7f1d1d">ô nhớ trên thẻ</text>
+<line x1="180" y1="449" x2="180" y2="465" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="24" y="466" width="912" height="100" rx="12" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+<rect x="24" y="466" width="300" height="100" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<circle cx="54" cy="496" r="15" fill="#be185d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="54" y="501.76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">4</text>
+<text x="80" y="496" font-size="14" font-weight="700" fill="#831843">Applet trên thẻ</text>
+<text x="44" y="544" font-size="12" fill="#831843">StudentCard.writeObj</text>
+<text x="340" y="492" font-size="12.5" font-weight="700" fill="#475569">Kiểm gì</text>
+<text x="340" y="514" font-size="12.5" fill="#111827">khối bội 16, ≤ 240 byte, nối tiếp, vừa ô nhớ</text>
+<text x="340" y="534" font-size="12.5" fill="#111827">WRITE_OBJ INFO/ảnh cần PIN quản trị</text>
+<rect x="690" y="476" width="234" height="80" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="702" y="495" font-size="12" font-weight="700" fill="#b91c1c">Ví dụ bị chặn</text>
+<text x="702" y="515" font-size="12" font-weight="700" fill="#7f1d1d">khối 241 byte, hoặc không bội 16</text>
+<text x="702" y="534" font-size="12" fill="#7f1d1d">SW 6700 · khối lệch số thứ tự:</text>
+<text x="702" y="550" font-size="12" fill="#7f1d1d">6B00 · thiếu quyền: 6982</text>
+<line x1="180" y1="567" x2="180" y2="583" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<rect x="24" y="584" width="912" height="100" rx="12" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<rect x="24" y="584" width="300" height="100" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<circle cx="54" cy="614" r="15" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="54" y="619.76" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">5</text>
+<text x="80" y="614" font-size="14" font-weight="700" fill="#7c2d12">CSDL</text>
+<text x="44" y="662" font-size="12" fill="#7c2d12">schema-sqlserver.sql / schema-sqlite.sql</text>
+<text x="340" y="610" font-size="12.5" font-weight="700" fill="#475569">Kiểm gì</text>
+<text x="340" y="632" font-size="12.5" fill="#111827">độ dài cột: ma_sv 16, ho_ten 100, sdt 15…</text>
+<text x="340" y="652" font-size="12.5" fill="#111827">khóa chính, UNIQUE, kiểu dữ liệu</text>
+<rect x="690" y="594" width="234" height="80" rx="8" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="702" y="613" font-size="12" font-weight="700" fill="#b91c1c">Ví dụ bị chặn</text>
+<text x="702" y="633" font-size="12" font-weight="700" fill="#7f1d1d">chuỗi dài hơn cột</text>
+<text x="702" y="652" font-size="12" fill="#7f1d1d">SQL Server từ chối (SQLite không</text>
+<text x="702" y="668" font-size="12" fill="#7f1d1d">ép độ dài)</text>
+<line x1="180" y1="92" x2="180" y2="111" stroke="#475569" stroke-width="2" marker-end="url(#m475569)"/>
+<line x1="180" y1="685" x2="180" y2="706" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<rect x="30" y="708" width="900" height="36" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="480" y="730.68" font-size="13" text-anchor="middle" font-weight="700" fill="#14532d">Qua cả 5 cổng: ghi xuống thẻ (mã hóa) và lưu CSDL. Không tin riêng một lớp nào.</text>
+</svg>

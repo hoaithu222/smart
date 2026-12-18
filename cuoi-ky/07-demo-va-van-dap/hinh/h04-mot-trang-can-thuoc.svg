@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="868" viewBox="0 0 900 868" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="m1d4ed8" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="m15803d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="mbe185d" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker><marker id="ma16207" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="m6d28d9" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="mb91c1c" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="m334155" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker></defs>
+<rect width="900" height="868" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Hình 4. Một trang cần thuộc: chuỗi khóa, mã lệnh INS, mã trạng thái SW</text>
+<text x="20" y="56" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">1. Chuỗi khóa (PIN đi tới dữ liệu thế nào)</text>
+<rect x="20" y="70" width="112" height="62" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="76" y="96.5" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">PIN / PUK</text>
+<text x="76" y="114.5" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">người dùng gõ</text>
+<line x1="132" y1="101" x2="156" y2="101" stroke="#a16207" stroke-width="2" marker-end="url(#ma16207)"/>
+<rect x="158" y="62" width="240" height="78" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="278" y="88.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">PBKDF2-HMAC-SHA256</text>
+<text x="278" y="105.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">salt 16 B ‖ vai trò N·U·A·B</text>
+<text x="278" y="122.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">1000 vòng (tối đa 10000)</text>
+<line x1="398" y1="101" x2="420" y2="101" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m1d4ed8)"/>
+<rect x="422" y="78" width="96" height="46" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="470" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">DK</text>
+<text x="470" y="114" text-anchor="middle" font-size="12" font-weight="400" fill="#1e293b">32 byte</text>
+<line x1="518" y1="92" x2="546" y2="78" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<line x1="518" y1="110" x2="546" y2="128" stroke="#334155" stroke-width="2" marker-end="url(#m334155)"/>
+<rect x="548" y="56" width="332" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="714" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">H('P' ‖ DK) vào OwnerPIN: đối chiếu PIN</text>
+<text x="714" y="92" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">đếm sai: PIN 3, PUK 5, PIN quản trị 5</text>
+<rect x="548" y="108" width="332" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="714" y="127" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">KEK = H('K' ‖ DK)[0..16], chỉ để bọc DEK</text>
+<text x="714" y="144" text-anchor="middle" font-size="12" font-weight="400" fill="#14532d">dekByPin = AES-ECB(KEK, DEK)</text>
+<rect x="20" y="176" width="386" height="60" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="213" y="201.5" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">RK = HMAC-SHA256(khóa trường, "ESC1|số thẻ|nonce")[0..16]</text>
+<text x="213" y="219.5" text-anchor="middle" font-size="12" font-weight="400" fill="#4c1d95">RK không lưu. Thẻ giữ dekByEsc và H('E' ‖ RK)</text>
+<line x1="406" y1="206" x2="436" y2="206" stroke="#6d28d9" stroke-width="2" marker-end="url(#m6d28d9)"/>
+<rect x="438" y="176" width="150" height="60" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="513" y="201.5" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">DEK</text>
+<text x="513" y="219.5" text-anchor="middle" font-size="12" font-weight="400" fill="#831843">16 B, sinh trên thẻ</text>
+<line x1="588" y1="206" x2="618" y2="206" stroke="#be185d" stroke-width="2" marker-end="url(#mbe185d)"/>
+<rect x="620" y="176" width="260" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="750" y="201.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">AES-128-CBC, đệm M2</text>
+<text x="750" y="219.5" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">INFO 480 · CONTACT 240 · PHOTO 7680</text>
+<path d="M714 154 V164 H520 V174" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#m15803d)"/>
+<text x="718" y="168" text-anchor="start" font-size="12" font-weight="700" fill="#15803d">mở DEK</text>
+<rect x="20" y="250" width="860" height="44" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<text x="450" y="276.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#4c1d95">RSA-1024: khóa riêng ở lại thẻ. Thẻ ký 0x41 ‖ độ dài mã ‖ mã thẻ ‖ challenge(16). Máy kiểm bằng khóa công khai trong CSDL.</text>
+<text x="20" y="328" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">2. Mã lệnh INS (CLA = B0)</text>
+<rect x="20" y="340" width="214" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="28" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">10</text>
+<text x="56" y="357" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">GET_STATUS</text>
+<rect x="20" y="367" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="384" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">20</text>
+<text x="56" y="384" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">VERIFY_ADMIN</text>
+<rect x="20" y="394" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="411" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">21</text>
+<text x="56" y="411" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">VERIFY_PIN</text>
+<rect x="20" y="421" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="438" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">22</text>
+<text x="56" y="438" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">CHANGE_PIN</text>
+<rect x="20" y="448" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="465" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">23</text>
+<text x="56" y="465" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">UNBLOCK_PIN (PUK)</text>
+<rect x="20" y="475" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="492" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">24</text>
+<text x="56" y="492" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">UNBLOCK_ADMIN</text>
+<rect x="20" y="502" width="214" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="28" y="519" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">25</text>
+<text x="56" y="519" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">RESET_PIN_ESCROW</text>
+<rect x="20" y="529" width="214" height="23" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="28" y="546" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, monospace">30</text>
+<text x="56" y="546" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e3a8a">INIT_CARD</text>
+<rect x="20" y="556" width="214" height="23" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="28" y="573" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, monospace">31</text>
+<text x="56" y="573" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e3a8a">GET_PUBKEY</text>
+<rect x="242" y="340" width="214" height="23" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="250" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, monospace">32</text>
+<text x="278" y="357" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e3a8a">AUTH_CARD (ký)</text>
+<rect x="242" y="367" width="214" height="23" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="250" y="384" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a" font-family="Consolas, monospace">33</text>
+<text x="278" y="384" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e3a8a">SET_LOCK</text>
+<rect x="242" y="394" width="214" height="23" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="250" y="411" text-anchor="start" font-size="13" font-weight="700" fill="#14532d" font-family="Consolas, monospace">40</text>
+<text x="278" y="411" text-anchor="start" font-size="12.5" font-weight="400" fill="#14532d">WRITE_OBJ</text>
+<rect x="242" y="421" width="214" height="23" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="250" y="438" text-anchor="start" font-size="13" font-weight="700" fill="#14532d" font-family="Consolas, monospace">41</text>
+<text x="278" y="438" text-anchor="start" font-size="12.5" font-weight="400" fill="#14532d">READ_OBJ</text>
+<rect x="242" y="448" width="214" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="250" y="465" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">50</text>
+<text x="278" y="465" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">GET_BALANCE</text>
+<rect x="242" y="475" width="214" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="250" y="492" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">51</text>
+<text x="278" y="492" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">TOPUP</text>
+<rect x="242" y="502" width="214" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="250" y="519" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">52</text>
+<text x="278" y="519" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">PAY</text>
+<rect x="242" y="529" width="214" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="250" y="546" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">53</text>
+<text x="278" y="546" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">GET_LOG</text>
+<rect x="242" y="556" width="214" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="250" y="573" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">60</text>
+<text x="278" y="573" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">CHECK_IN</text>
+<text x="20" y="599" text-anchor="start" font-size="12" font-weight="400" fill="#475569">Màu: vàng = bí mật, PIN · xanh dương = thẻ · xanh lá = dữ liệu</text>
+<text x="20" y="616" text-anchor="start" font-size="12" font-weight="400" fill="#475569">hồng = ví và điểm danh · xám = trạng thái</text>
+<text x="470" y="328" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">3. Mã trạng thái SW</text>
+<rect x="470" y="340" width="410" height="23" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="478" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#14532d" font-family="Consolas, monospace">9000</text>
+<text x="570" y="357" text-anchor="start" font-size="12.5" font-weight="400" fill="#14532d">Thành công</text>
+<rect x="470" y="367" width="410" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="478" y="384" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">63Cx</text>
+<text x="570" y="384" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">Sai mã, còn x lần</text>
+<rect x="470" y="394" width="410" height="23" rx="4" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="478" y="411" text-anchor="start" font-size="13" font-weight="700" fill="#713f12" font-family="Consolas, monospace">6300</text>
+<text x="570" y="411" text-anchor="start" font-size="12.5" font-weight="400" fill="#713f12">PUK quản trị sai (không đếm)</text>
+<rect x="470" y="421" width="410" height="23" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="478" y="438" text-anchor="start" font-size="13" font-weight="700" fill="#7f1d1d" font-family="Consolas, monospace">6400</text>
+<text x="570" y="438" text-anchor="start" font-size="12.5" font-weight="400" fill="#7f1d1d">Cả thẻ LOCKED</text>
+<rect x="470" y="448" width="410" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="478" y="465" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">6700</text>
+<text x="570" y="465" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">Sai độ dài</text>
+<rect x="470" y="475" width="410" height="23" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="478" y="492" text-anchor="start" font-size="13" font-weight="700" fill="#7f1d1d" font-family="Consolas, monospace">6982</text>
+<text x="570" y="492" text-anchor="start" font-size="12.5" font-weight="400" fill="#7f1d1d">Chưa xác thực</text>
+<rect x="470" y="502" width="410" height="23" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="478" y="519" text-anchor="start" font-size="13" font-weight="700" fill="#7f1d1d" font-family="Consolas, monospace">6983</text>
+<text x="570" y="519" text-anchor="start" font-size="12.5" font-weight="400" fill="#7f1d1d">PIN/PUK bị khóa</text>
+<rect x="470" y="529" width="410" height="23" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="478" y="546" text-anchor="start" font-size="13" font-weight="700" fill="#7f1d1d" font-family="Consolas, monospace">6984</text>
+<text x="570" y="546" text-anchor="start" font-size="12.5" font-weight="400" fill="#7f1d1d">Khóa khôi phục sai</text>
+<rect x="470" y="556" width="410" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="478" y="573" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">6985</text>
+<text x="570" y="573" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">Điều kiện chưa thỏa</text>
+<rect x="470" y="583" width="410" height="23" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="478" y="600" text-anchor="start" font-size="13" font-weight="700" fill="#7f1d1d" font-family="Consolas, monospace">6986</text>
+<text x="570" y="600" text-anchor="start" font-size="12.5" font-weight="400" fill="#7f1d1d">Phải đổi PIN lần đầu</text>
+<rect x="470" y="610" width="410" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="478" y="627" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">6A80</text>
+<text x="570" y="627" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">Dữ liệu sai</text>
+<rect x="470" y="637" width="410" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="478" y="654" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">6A83</text>
+<text x="570" y="654" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">Số tiền không hợp lệ</text>
+<rect x="470" y="664" width="410" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="478" y="681" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">6A84</text>
+<text x="570" y="681" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">Vượt trần số dư</text>
+<rect x="470" y="691" width="410" height="23" rx="4" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="478" y="708" text-anchor="start" font-size="13" font-weight="700" fill="#831843" font-family="Consolas, monospace">6A85</text>
+<text x="570" y="708" text-anchor="start" font-size="12.5" font-weight="400" fill="#831843">Không đủ số dư</text>
+<rect x="470" y="718" width="410" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="478" y="735" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">6B00</text>
+<text x="570" y="735" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">Sai P1 P2</text>
+<rect x="470" y="745" width="410" height="23" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="478" y="762" text-anchor="start" font-size="13" font-weight="700" fill="#1e293b" font-family="Consolas, monospace">6D00 / 6E00</text>
+<text x="570" y="762" text-anchor="start" font-size="12.5" font-weight="400" fill="#1e293b">INS / CLA không hỗ trợ</text>
+<text x="20" y="790" text-anchor="start" font-size="14" font-weight="700" fill="#1f2937">4. Các con số</text>
+<rect x="20" y="802" width="130" height="50" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="85" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">PIN 3 · PUK 5</text>
+<text x="85" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">PIN quản trị 5</text>
+<rect x="158" y="802" width="110" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="213" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">KDF 1000</text>
+<text x="213" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">trần 10000</text>
+<rect x="276" y="802" width="130" height="50" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="341" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Khối ghi 240 B</text>
+<text x="341" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">AES khối 16 B</text>
+<rect x="414" y="802" width="190" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="509" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">INFO 480 · CONTACT 240</text>
+<text x="509" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">PHOTO 7680</text>
+<rect x="612" y="802" width="130" height="50" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="677" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Số dư ≤ 30000</text>
+<text x="677" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#713f12">nghìn đồng</text>
+<rect x="750" y="802" width="130" height="50" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="815" y="823" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">CAP 9324 B</text>
+<text x="815" y="840" text-anchor="middle" font-size="12" font-weight="400" fill="#1e3a8a">RSA 1024 bit</text>
+</svg>

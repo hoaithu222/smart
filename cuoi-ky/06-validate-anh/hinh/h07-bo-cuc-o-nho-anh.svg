@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840" font-family="Segoe UI, Arial, sans-serif">
+<defs></defs>
+<rect width="960" height="840" fill="#ffffff"/>
+<text x="480" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 7. Ba ô nhớ trên thẻ và ô ảnh gồm 32 khối × 240 byte</text>
+<rect x="20" y="56" width="290" height="118" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="34" y="80" font-size="14" font-weight="700" fill="#1e3a8a">INFO · P1 = 01</text>
+<text x="34" y="100" font-size="13" font-weight="700" fill="#111827">480 byte = 2 khối</text>
+<text x="34" y="122" font-size="12" fill="#1e3a8a">8 trường học vụ dạng TLV: mã SV, họ tên,</text>
+<text x="34" y="139" font-size="12" fill="#1e3a8a">ngày sinh, giới tính, lớp, khoa/ngành,</text>
+<text x="34" y="156" font-size="12" fill="#1e3a8a">khóa học, hạn thẻ. Ghi: cần PIN quản trị</text>
+<rect x="325" y="56" width="290" height="118" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="339" y="80" font-size="14" font-weight="700" fill="#14532d">CONTACT · P1 = 02</text>
+<text x="339" y="100" font-size="13" font-weight="700" fill="#111827">240 byte = 1 khối</text>
+<text x="339" y="122" font-size="12" fill="#14532d">3 trường liên lạc: quê quán, SĐT, email.</text>
+<text x="339" y="139" font-size="12" fill="#14532d">Sinh viên tự sửa được (cần PIN của mình)</text>
+<rect x="630" y="56" width="310" height="118" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="644" y="80" font-size="14" font-weight="700" fill="#831843">PHOTO · P1 = 03</text>
+<text x="644" y="100" font-size="13" font-weight="700" fill="#111827">7.680 byte = 32 khối</text>
+<text x="644" y="122" font-size="12" fill="#831843">một tấm JPEG (mặc định 120×160).</text>
+<text x="644" y="139" font-size="12" fill="#831843">Ghi: cần PIN quản trị. Applet chỉ kiểm</text>
+<text x="644" y="156" font-size="12" fill="#831843">độ dài, không hiểu nội dung ảnh</text>
+<text x="20" y="198" font-size="12.5" font-weight="700" fill="#334155">Tỷ lệ thật trong EEPROM (tổng 8.400 byte): ô ảnh chiếm hơn 91%</text>
+<rect x="20" y="208" width="52.57142857142857" height="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="72.57142857142857" y="208" width="26.285714285714285" height="22" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<rect x="98.85714285714286" y="208" width="841.1428571428571" height="22" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="519.4285714285714" y="224" font-size="12" text-anchor="middle" font-weight="700" fill="#831843">PHOTO 7.680 byte</text>
+<text x="46.285714285714285" y="250" font-size="12" text-anchor="start" fill="#1e3a8a">INFO</text>
+<text x="102.85714285714286" y="250" font-size="12" text-anchor="start" fill="#14532d">CONTACT</text>
+<text x="20" y="284" font-size="13.5" font-weight="700" fill="#1e293b">Ô PHOTO chia thành 32 khối đánh số 0–31, mỗi khối tối đa 240 byte</text>
+<text x="20" y="314" font-size="12.5" font-weight="700" fill="#334155">Ví dụ ảnh mẫu: JPEG 2.442 byte, đệm thành 2.448 byte</text>
+<rect x="20" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="32.75" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">0</text>
+<rect x="47.5" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="60.25" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">1</text>
+<rect x="75" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="87.75" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">2</text>
+<rect x="102.5" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="115.25" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">3</text>
+<rect x="130" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="142.75" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">4</text>
+<rect x="157.5" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="170.25" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">5</text>
+<rect x="185" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="197.75" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">6</text>
+<rect x="212.5" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="225.25" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">7</text>
+<rect x="240" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="252.75" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">8</text>
+<rect x="267.5" y="322" width="25.5" height="38" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="280.25" y="346" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">9</text>
+<rect x="295" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#15803d" stroke-width="1.5"/>
+<rect x="295" y="352.4" width="25.5" height="7.6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="307.75" y="346" font-size="12" text-anchor="middle" fill="#14532d">10</text>
+<rect x="322.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="335.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">11</text>
+<rect x="350" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="362.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">12</text>
+<rect x="377.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="390.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">13</text>
+<rect x="405" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="417.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">14</text>
+<rect x="432.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="445.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">15</text>
+<rect x="460" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="472.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">16</text>
+<rect x="487.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="500.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">17</text>
+<rect x="515" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="527.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">18</text>
+<rect x="542.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="555.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">19</text>
+<rect x="570" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="582.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">20</text>
+<rect x="597.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="610.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">21</text>
+<rect x="625" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="637.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">22</text>
+<rect x="652.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="665.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">23</text>
+<rect x="680" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="692.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">24</text>
+<rect x="707.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="720.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">25</text>
+<rect x="735" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="747.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">26</text>
+<rect x="762.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="775.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">27</text>
+<rect x="790" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="802.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">28</text>
+<rect x="817.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="830.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">29</text>
+<rect x="845" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="857.75" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">30</text>
+<rect x="872.5" y="322" width="25.5" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="885.25" y="346" font-size="12" text-anchor="middle" fill="#94a3b8">31</text>
+<text x="20" y="378" font-size="12" fill="#14532d">10 khối đầy × 240 = 2.400 byte  +  khối 10 chỉ có 48 byte  →  11 lần WRITE_OBJ (P2 = 0 … 10)</text>
+<text x="20" y="406" font-size="12.5" font-weight="700" fill="#334155">Ảnh lớn nhất theo cấu hình app.photo.maxBytes = 7.600 byte, đệm thành 7.616 byte</text>
+<rect x="20" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="32.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">0</text>
+<rect x="47.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="60.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">1</text>
+<rect x="75" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="87.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">2</text>
+<rect x="102.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="115.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">3</text>
+<rect x="130" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="142.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">4</text>
+<rect x="157.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="170.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">5</text>
+<rect x="185" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="197.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">6</text>
+<rect x="212.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="225.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">7</text>
+<rect x="240" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="252.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">8</text>
+<rect x="267.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="280.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">9</text>
+<rect x="295" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="307.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">10</text>
+<rect x="322.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="335.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">11</text>
+<rect x="350" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="362.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">12</text>
+<rect x="377.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="390.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">13</text>
+<rect x="405" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="417.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">14</text>
+<rect x="432.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="445.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">15</text>
+<rect x="460" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="472.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">16</text>
+<rect x="487.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="500.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">17</text>
+<rect x="515" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="527.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">18</text>
+<rect x="542.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="555.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">19</text>
+<rect x="570" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="582.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">20</text>
+<rect x="597.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="610.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">21</text>
+<rect x="625" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="637.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">22</text>
+<rect x="652.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="665.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">23</text>
+<rect x="680" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="692.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">24</text>
+<rect x="707.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="720.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">25</text>
+<rect x="735" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="747.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">26</text>
+<rect x="762.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="775.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">27</text>
+<rect x="790" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="802.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">28</text>
+<rect x="817.5" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="830.25" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">29</text>
+<rect x="845" y="414" width="25.5" height="38" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="857.75" y="438" font-size="12" text-anchor="middle" font-weight="700" fill="#713f12">30</text>
+<rect x="872.5" y="414" width="25.5" height="38" fill="#f8fafc" stroke="#a16207" stroke-width="1.5"/>
+<rect x="872.5" y="424.1333333333333" width="25.5" height="27.866666666666667" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="885.25" y="438" font-size="12" text-anchor="middle" fill="#713f12">31</text>
+<text x="20" y="470" font-size="12" fill="#713f12">31 khối đầy × 240 = 7.440 byte  +  khối 31 có 176 byte  →  32 lần WRITE_OBJ, vẫn còn vừa ô</text>
+<text x="20" y="498" font-size="12.5" font-weight="700" fill="#334155">Giới hạn tuyệt đối của ô: 7.679 byte → đệm đúng 7.680 byte; 7.680 byte → đệm 7.696 byte</text>
+<rect x="20" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="32.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">0</text>
+<rect x="47.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="60.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">1</text>
+<rect x="75" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="87.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">2</text>
+<rect x="102.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="115.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">3</text>
+<rect x="130" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="142.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">4</text>
+<rect x="157.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="170.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">5</text>
+<rect x="185" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="197.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">6</text>
+<rect x="212.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="225.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">7</text>
+<rect x="240" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="252.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">8</text>
+<rect x="267.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="280.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">9</text>
+<rect x="295" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="307.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">10</text>
+<rect x="322.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="335.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">11</text>
+<rect x="350" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="362.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">12</text>
+<rect x="377.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="390.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">13</text>
+<rect x="405" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="417.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">14</text>
+<rect x="432.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="445.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">15</text>
+<rect x="460" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="472.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">16</text>
+<rect x="487.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="500.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">17</text>
+<rect x="515" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="527.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">18</text>
+<rect x="542.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="555.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">19</text>
+<rect x="570" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="582.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">20</text>
+<rect x="597.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="610.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">21</text>
+<rect x="625" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="637.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">22</text>
+<rect x="652.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="665.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">23</text>
+<rect x="680" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="692.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">24</text>
+<rect x="707.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="720.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">25</text>
+<rect x="735" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="747.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">26</text>
+<rect x="762.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="775.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">27</text>
+<rect x="790" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="802.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">28</text>
+<rect x="817.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="830.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">29</text>
+<rect x="845" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="857.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">30</text>
+<rect x="872.5" y="506" width="25.5" height="38" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="885.25" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#4c1d95">31</text>
+<rect x="904" y="506" width="25.5" height="38" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="916.75" y="530" font-size="12" text-anchor="middle" font-weight="700" fill="#b91c1c">32</text>
+<text x="20" y="562" font-size="12" fill="#4c1d95">7.679 → 32 khối đầy, vừa khít.   7.680 → cần khối thứ 33 (ô đỏ): không còn chỗ, CardIssuer chặn "Ảnh lớn hơn ô nhớ ảnh trên thẻ"</text>
+<rect x="20" y="590" width="450" height="196" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="34" y="643.1800000000001" font-size="13.5" text-anchor="start" font-weight="700" fill="#1e293b">Một khối 240 byte trong thẻ</text>
+<text x="34" y="660.235" font-size="12" text-anchor="start" fill="#111827">240 = 15 khối AES nhỏ (16 byte).</text>
+<text x="34" y="676.795" font-size="12" text-anchor="start" fill="#111827">Mã hóa AES-128-CBC bằng DEK, mỗi khối độc lập:</text>
+<text x="34" y="693.3549999999999" font-size="12" text-anchor="start" fill="#111827">IV của khối k = IV_gốc, byte cuối XOR k.</text>
+<text x="34" y="709.9149999999998" font-size="12" text-anchor="start" fill="#111827">IV_gốc: 16 byte ngẫu nhiên, sinh lại ở khối 0</text>
+<text x="34" y="726.4749999999998" font-size="12" text-anchor="start" fill="#111827">mỗi lần ghi lại ô. Nhờ vậy đọc được từng khối</text>
+<text x="34" y="743.0349999999997" font-size="12" text-anchor="start" fill="#111827">(READ_OBJ), không phải đọc từ đầu.</text>
+<rect x="490" y="590" width="450" height="196" rx="10" fill="#fff1f2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="504" y="614" font-size="13.5" font-weight="700" fill="#7f1d1d">WRITE_OBJ từ chối khi nào (StudentCard.writeObj)</text>
+<text x="504" y="640" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#b91c1c">6700</text>
+<text x="560" y="640" font-size="12" fill="#7f1d1d">độ dài khối 0, &gt; 240, hoặc không bội 16;</text>
+<text x="560" y="657" font-size="12" fill="#7f1d1d">ghi quá ô nhớ</text>
+<text x="504" y="683" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#b91c1c">6B00</text>
+<text x="560" y="683" font-size="12" fill="#7f1d1d">khối k &gt; 0 không nối tiếp khối trước</text>
+<text x="504" y="709" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#b91c1c">6A86</text>
+<text x="560" y="709" font-size="12" fill="#7f1d1d">P1 không phải 01 / 02 / 03</text>
+<text x="504" y="735" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#b91c1c">6982</text>
+<text x="560" y="735" font-size="12" fill="#7f1d1d">ghi INFO hoặc PHOTO mà chưa PIN quản trị</text>
+<text x="504" y="761" font-size="13" font-weight="700" font-family="Consolas, Courier New, monospace" fill="#b91c1c">6982</text>
+<text x="560" y="761" font-size="12" fill="#7f1d1d">chưa mở phiên bằng PIN (cả ba ô)</text>
+<text x="480" y="818" font-size="11" text-anchor="middle" fill="#64748b">Mã: StudentCard.writeObj/readObj/makeIv, hằng INFO_MAX, CONTACT_MAX, PHOTO_MAX, CHUNK · CardIssuer.PHOTO_CAPACITY · CardCrypto.pad</text>
+</svg>

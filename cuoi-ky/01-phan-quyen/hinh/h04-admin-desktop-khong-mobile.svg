@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="676" viewBox="0 0 900 676" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="ay" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="ap2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker></defs>
+<rect width="900" height="676" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 4. Quản trị chỉ ở máy tính để bàn, không ở điện thoại</text>
+<rect x="16" y="52" width="290" height="268" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+<text x="161" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">MÁY TÍNH ĐỂ BÀN (Platform.DESKTOP)</text>
+<rect x="56" y="98" width="210" height="118" rx="8" fill="#ffffff" stroke="#14532d" stroke-width="3"/>
+<rect x="56" y="98" width="210" height="18" rx="8" fill="#14532d" stroke="#14532d" stroke-width="3"/>
+<rect x="56" y="108" width="210" height="8" rx="0" fill="#14532d" stroke="none" stroke-width="2"/>
+<text x="66" y="111" text-anchor="start" font-size="11" fill="#ffffff">Thẻ sinh viên – Quản trị</text>
+<rect x="60" y="120" width="52" height="92" rx="4" fill="#1e3a8a" stroke="none" stroke-width="2"/>
+<rect x="65" y="126" width="42" height="9" rx="3" fill="#475f9a" stroke="none" stroke-width="2"/>
+<rect x="65" y="140" width="42" height="9" rx="3" fill="#60a5fa" stroke="none" stroke-width="2"/>
+<rect x="65" y="154" width="42" height="9" rx="3" fill="#475f9a" stroke="none" stroke-width="2"/>
+<rect x="65" y="168" width="42" height="9" rx="3" fill="#475f9a" stroke="none" stroke-width="2"/>
+<rect x="65" y="182" width="42" height="9" rx="3" fill="#475f9a" stroke="none" stroke-width="2"/>
+<rect x="65" y="196" width="42" height="9" rx="3" fill="#475f9a" stroke="none" stroke-width="2"/>
+<rect x="120" y="126" width="140" height="10" rx="3" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="120" y="143" width="118" height="10" rx="3" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="120" y="160" width="96" height="10" rx="3" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="120" y="177" width="140" height="10" rx="3" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="120" y="194" width="118" height="10" rx="3" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="150" y="216" width="22" height="14" rx="2" fill="#94a3b8" stroke="none" stroke-width="2"/>
+<rect x="128" y="228" width="66" height="7" rx="3" fill="#94a3b8" stroke="none" stroke-width="2"/>
+<rect x="222" y="232" width="70" height="26" rx="5" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+<rect x="236" y="224" width="40" height="10" rx="2" fill="#f5d57a" stroke="#a16207" stroke-width="1.5"/>
+<text x="257" y="249" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">đầu đọc</text>
+<line x1="194" y1="236" x2="222" y2="245" stroke="#475569" stroke-width="2"/>
+<text x="161" y="285.73" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Admin 16/16 chức năng</text>
+<text x="161" y="299.68" text-anchor="middle" font-size="11.5" fill="#14532d">gõ PIN quản trị của thẻ ngay tại máy</text>
+<path d="M30.200000000000003,288 L37.2,295.7 L51.2,278.9" fill="none" stroke="#15803d" stroke-width="4.199999999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="320" y="52" width="290" height="268" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="465" y="79.16" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">ĐIỆN THOẠI (Platform.MOBILE)</text>
+<rect x="420" y="96" width="90" height="150" rx="16" fill="#ffffff" stroke="#7f1d1d" stroke-width="3"/>
+<rect x="448" y="102" width="34" height="5" rx="2" fill="#7f1d1d" stroke="none" stroke-width="2"/>
+<rect x="430" y="116" width="70" height="110" rx="4" fill="#fef2f2" stroke="none" stroke-width="2"/>
+<path d="M432,118 L498,224 M498,118 L432,224" fill="none" stroke="#b91c1c" stroke-width="6"/>
+<text x="465" y="281.23" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Admin 0/16 chức năng</text>
+<text x="465" y="296.18" text-anchor="middle" font-size="11.5" fill="#7f1d1d" font-family="Consolas, 'Courier New', monospace">allowed(ADMIN, f, MOBILE) = false</text>
+<rect x="624" y="52" width="260" height="268" rx="10" fill="#fffbeb" stroke="#a16207" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="754" y="79.16" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">APP SINH VIÊN (nếu sau này có)</text>
+<rect x="640" y="98" width="70" height="130" rx="13" fill="#ffffff" stroke="#a16207" stroke-width="3"/>
+<rect x="662" y="103" width="26" height="4" rx="2" fill="#a16207" stroke="none" stroke-width="2"/>
+<rect x="647" y="116" width="56" height="12" rx="4" fill="#fde68a" stroke="none" stroke-width="2"/>
+<rect x="647" y="136" width="56" height="12" rx="4" fill="#fde68a" stroke="none" stroke-width="2"/>
+<rect x="647" y="156" width="56" height="12" rx="4" fill="#fde68a" stroke="none" stroke-width="2"/>
+<rect x="647" y="176" width="56" height="12" rx="4" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<rect x="647" y="196" width="56" height="12" rx="4" fill="#e2e8f0" stroke="none" stroke-width="2"/>
+<path d="M719.1,114 L722.6,117.85 L729.6,109.45" fill="none" stroke="#15803d" stroke-width="2.0999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="736" y="118" text-anchor="start" font-size="11" fill="#713f12">Xem thông tin (cần PIN)</text>
+<path d="M719.1,136 L722.6,139.85 L729.6,131.45" fill="none" stroke="#15803d" stroke-width="2.0999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="736" y="140" text-anchor="start" font-size="11" fill="#713f12">Xem số dư, lịch sử</text>
+<path d="M719.1,158 L722.6,161.85 L729.6,153.45" fill="none" stroke="#15803d" stroke-width="2.0999999999999996" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="736" y="162" text-anchor="start" font-size="11" fill="#713f12">Đổi PIN, mở khóa PUK</text>
+<path d="M719.8,181.8 L728.2,190.2 M728.2,181.8 L719.8,190.2" fill="none" stroke="#b91c1c" stroke-width="2.0999999999999996" stroke-linecap="round"/>
+<text x="736" y="190" text-anchor="start" font-size="11" fill="#713f12">Phát hành, nạp tiền</text>
+<path d="M719.8,203.8 L728.2,212.2 M728.2,203.8 L719.8,212.2" fill="none" stroke="#b91c1c" stroke-width="2.0999999999999996" stroke-linecap="round"/>
+<text x="736" y="212" text-anchor="start" font-size="11" fill="#713f12">Khóa thẻ, cấp lại PIN</text>
+<path d="M719.8,225.8 L728.2,234.2 M728.2,225.8 L719.8,234.2" fill="none" stroke="#b91c1c" stroke-width="2.0999999999999996" stroke-linecap="round"/>
+<text x="736" y="234" text-anchor="start" font-size="11" fill="#713f12">CCCD: không có trên thẻ</text>
+<text x="754" y="281.32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#713f12">Chỉ nhóm SINH_VIEN</text>
+<text x="754" y="295.77" text-anchor="middle" font-size="11" fill="#713f12" font-family="Consolas, 'Courier New', monospace">functions(SINH_VIEN) = 6 việc</text>
+<text x="16" y="346" text-anchor="start" font-size="15" font-weight="700" fill="#1f2937">Vì sao quản trị KHÔNG đặt trên điện thoại?</text>
+<rect x="16" y="358" width="205" height="138" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<circle cx="36" cy="380" r="11" fill="#b91c1c"/>
+<text x="36" y="384.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1</text>
+<text x="54" y="385" text-anchor="start" font-size="14" font-weight="700" fill="#7f1d1d">Chìa vạn năng</text>
+<text x="28" y="414" text-anchor="start" font-size="12.5" fill="#7f1d1d">PIN quản trị mở được cả lô thẻ.</text>
+<text x="28" y="433" text-anchor="start" font-size="12.5" fill="#7f1d1d">Điện thoại cá nhân dễ mất, dễ bị</text>
+<text x="28" y="452" text-anchor="start" font-size="12.5" fill="#7f1d1d">cài mã độc.</text>
+<rect x="233" y="358" width="205" height="138" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+<circle cx="253" cy="380" r="11" fill="#c2410c"/>
+<text x="253" y="384.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2</text>
+<text x="271" y="385" text-anchor="start" font-size="14" font-weight="700" fill="#7c2d12">Thiếu đầu đọc</text>
+<text x="245" y="414" text-anchor="start" font-size="12.5" fill="#7c2d12">Điện thoại không có đầu đọc thẻ</text>
+<text x="245" y="433" text-anchor="start" font-size="12.5" fill="#7c2d12">tiếp xúc chuẩn; đề tài không làm</text>
+<text x="245" y="452" text-anchor="start" font-size="12.5" fill="#7c2d12">thẻ NFC.</text>
+<rect x="450" y="358" width="205" height="138" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+<circle cx="470" cy="380" r="11" fill="#6d28d9"/>
+<text x="470" y="384.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3</text>
+<text x="488" y="385" text-anchor="start" font-size="14" font-weight="700" fill="#4c1d95">Khóa nằm ở trường</text>
+<text x="462" y="414" text-anchor="start" font-size="12.5" fill="#4c1d95">escrow.key và CSDL do trường</text>
+<text x="462" y="433" text-anchor="start" font-size="12.5" fill="#4c1d95">quản lý, có người kiểm soát và</text>
+<text x="462" y="452" text-anchor="start" font-size="12.5" fill="#4c1d95">sao lưu.</text>
+<rect x="667" y="358" width="205" height="138" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="687" cy="380" r="11" fill="#1d4ed8"/>
+<text x="687" y="384.5" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4</text>
+<text x="705" y="385" text-anchor="start" font-size="14" font-weight="700" fill="#1e3a8a">Dễ giám sát</text>
+<text x="679" y="414" text-anchor="start" font-size="12.5" fill="#1e3a8a">Máy cố định tại phòng Đào tạo;</text>
+<text x="679" y="433" text-anchor="start" font-size="12.5" fill="#1e3a8a">mỗi thẻ ghi người phát hành</text>
+<text x="679" y="452" text-anchor="start" font-size="12.5" fill="#1e3a8a">(the.nguoi_phat_hanh).</text>
+<rect x="16" y="516" width="520" height="140" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="30" y="540" text-anchor="start" font-size="12" fill="#94a3b8" font-family="Consolas, 'Courier New', monospace">// Permissions.java</text>
+<text x="30" y="562" text-anchor="start" font-size="12" fill="#e2e8f0" font-family="Consolas, 'Courier New', monospace">public static boolean allowed(Role role, Function f,</text>
+<text x="30" y="580" text-anchor="start" font-size="12" fill="#e2e8f0" font-family="Consolas, 'Courier New', monospace">        Platform platform) {</text>
+<text x="30" y="598" text-anchor="start" font-size="12" fill="#fca5a5" font-family="Consolas, 'Courier New', monospace">    if (role == Role.ADMIN &amp;&amp; platform != Platform.DESKTOP)</text>
+<text x="30" y="616" text-anchor="start" font-size="12" fill="#fca5a5" font-family="Consolas, 'Courier New', monospace">        return false;      // quản trị: chỉ máy để bàn</text>
+<text x="30" y="634" text-anchor="start" font-size="12" fill="#e2e8f0" font-family="Consolas, 'Courier New', monospace">    return allowed(role, f);</text>
+<rect x="552" y="516" width="332" height="140" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+<text x="566" y="538" text-anchor="start" font-size="13.5" font-weight="700" fill="#713f12">Sự thật cần nói khi cô hỏi</text>
+<text x="566" y="560" text-anchor="start" font-size="12" fill="#713f12">• Phần mềm của nhóm là Java Swing, chỉ có bản</text>
+<text x="566" y="577" text-anchor="start" font-size="12" fill="#713f12">  máy tính để bàn: không có đường nào đưa quản trị</text>
+<text x="566" y="594" text-anchor="start" font-size="12" fill="#713f12">  lên điện thoại.</text>
+<text x="566" y="611" text-anchor="start" font-size="12" fill="#713f12">• Quy tắc Platform là hàng rào dự phòng và có test</text>
+<text x="566" y="628" text-anchor="start" font-size="12" fill="#713f12">  (FeatureTest: "Quản trị KHÔNG được dùng trên</text>
+<text x="566" y="645" text-anchor="start" font-size="12" fill="#713f12">  ứng dụng điện thoại").</text>
+</svg>

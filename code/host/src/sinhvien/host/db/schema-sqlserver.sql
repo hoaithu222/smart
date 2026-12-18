@@ -22,7 +22,10 @@ CREATE TABLE dbo.sinh_vien (
     han_the      NVARCHAR(10)  NULL,
     sdt          NVARCHAR(15)  NULL,
     email        NVARCHAR(100) NULL,
-    anh          VARBINARY(MAX) NULL
+    anh          VARBINARY(MAX) NULL,          -- ảnh gốc, khi có khóa trường thì là bản MÃ HÓA AES-GCM (magic SBC1)
+    so_cccd            NVARCHAR(12)  NULL,     -- CHỈ có ở CSDL, không ghi lên thẻ
+    dia_chi_thuong_tru NVARCHAR(200) NULL,     -- CHỈ có ở CSDL, không ghi lên thẻ
+    ngay_tao           DATETIME2     NULL DEFAULT SYSDATETIME()
 );
 
 IF OBJECT_ID(N'dbo.the', N'U') IS NULL
@@ -34,7 +37,14 @@ CREATE TABLE dbo.the (
     trang_thai      VARCHAR(10)   NOT NULL DEFAULT 'ACTIVE',
     ly_do_khoa      NVARCHAR(200) NULL,
     ngay_phat_hanh  DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
-    bo_dem_cuoi     INT           NOT NULL DEFAULT 0
+    bo_dem_cuoi     INT           NOT NULL DEFAULT 0,
+    so_the          NVARCHAR(24)  NULL,   -- số thẻ có quy tắc KMA-yyyyMMdd-NNNNNN
+    escrow_nonce    VARCHAR(32)   NULL,   -- nonce (không bí mật) để tính lại khóa khôi phục = HMAC(khóa trường, số thẻ, nonce)
+    kdf_iter        INT           NULL,   -- số vòng PBKDF2 trên thẻ
+    che_do_pin      VARCHAR(8)    NULL,   -- DEFAULT / RANDOM / OWN
+    nguoi_phat_hanh NVARCHAR(50)  NULL,
+    ngay_kich_hoat  DATETIME2     NULL,   -- lúc sinh viên đổi PIN lần đầu
+    van_tay_khoa    VARCHAR(64)   NULL    -- SHA-256 của modulus RSA
 );
 
 -- Bộ đếm giao dịch (bo_dem) là của TỪNG THẺ: thẻ mới phát hành lại cho cùng mã SV chạy lại từ 0.
@@ -78,6 +88,41 @@ ALTER TABLE dbo.giao_dich ADD CONSTRAINT fk_giao_dich_the FOREIGN KEY (the_id) R
 
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_giao_dich_sv')
 CREATE INDEX idx_giao_dich_sv ON dbo.giao_dich (ma_sv, thoi_gian);
+
+-- Nâng cấp CSDL cũ: thêm cột mới (chạy lại nhiều lần không sao).
+IF COL_LENGTH(N'dbo.sinh_vien', N'so_cccd') IS NULL
+ALTER TABLE dbo.sinh_vien ADD so_cccd NVARCHAR(12) NULL;
+
+IF COL_LENGTH(N'dbo.sinh_vien', N'dia_chi_thuong_tru') IS NULL
+ALTER TABLE dbo.sinh_vien ADD dia_chi_thuong_tru NVARCHAR(200) NULL;
+
+IF COL_LENGTH(N'dbo.sinh_vien', N'ngay_tao') IS NULL
+ALTER TABLE dbo.sinh_vien ADD ngay_tao DATETIME2 NULL;
+
+IF COL_LENGTH(N'dbo.the', N'so_the') IS NULL
+ALTER TABLE dbo.the ADD so_the NVARCHAR(24) NULL;
+
+IF COL_LENGTH(N'dbo.the', N'escrow_nonce') IS NULL
+ALTER TABLE dbo.the ADD escrow_nonce VARCHAR(32) NULL;
+
+IF COL_LENGTH(N'dbo.the', N'kdf_iter') IS NULL
+ALTER TABLE dbo.the ADD kdf_iter INT NULL;
+
+IF COL_LENGTH(N'dbo.the', N'che_do_pin') IS NULL
+ALTER TABLE dbo.the ADD che_do_pin VARCHAR(8) NULL;
+
+IF COL_LENGTH(N'dbo.the', N'nguoi_phat_hanh') IS NULL
+ALTER TABLE dbo.the ADD nguoi_phat_hanh NVARCHAR(50) NULL;
+
+IF COL_LENGTH(N'dbo.the', N'ngay_kich_hoat') IS NULL
+ALTER TABLE dbo.the ADD ngay_kich_hoat DATETIME2 NULL;
+
+IF COL_LENGTH(N'dbo.the', N'van_tay_khoa') IS NULL
+ALTER TABLE dbo.the ADD van_tay_khoa VARCHAR(64) NULL;
+
+-- Số thẻ là duy nhất (chỉ mục lọc: thẻ cũ chưa có số thẻ để NULL thì không vướng).
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'uq_the_so_the' AND object_id = OBJECT_ID(N'dbo.the'))
+CREATE UNIQUE INDEX uq_the_so_the ON dbo.the (so_the) WHERE so_the IS NOT NULL;
 
 IF OBJECT_ID(N'dbo.nguoi_dung', N'U') IS NULL
 CREATE TABLE dbo.nguoi_dung (

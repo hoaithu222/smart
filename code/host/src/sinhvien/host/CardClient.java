@@ -64,8 +64,16 @@ public class CardClient {
         public int pukTries;
         public boolean adminVerified;
         public boolean pinVerified;
+        /** true: PIN hiện tại là PIN ban đầu / PIN Admin cấp lại - phải đổi trước khi dùng ví, điểm danh, đọc dữ liệu. */
+        public boolean pinMustChange;
+        /** true: thẻ có bản DEK bọc bằng khóa khôi phục (Admin cấp lại PIN được khi quên cả PIN lẫn PUK). */
+        public boolean hasEscrow;
         public int infoLen, contactLen, photoLen;
         public String cardId;
+        /** Số thẻ có quy tắc (đơn vị-ngày cấp-số thứ tự); rỗng nếu thẻ cũ không có. */
+        public String cardNo = "";
+        /** Số vòng PBKDF2 thẻ đang dùng; 0 nếu thẻ cũ không báo. */
+        public int kdfIter;
     }
 
     public static class Receipt {
@@ -98,11 +106,21 @@ public class CardClient {
         s.pukTries = r[2];
         s.adminVerified = (r[3] & 0x01) != 0;
         s.pinVerified = (r[3] & 0x02) != 0;
+        s.pinMustChange = (r[3] & 0x04) != 0;
+        s.hasEscrow = (r[3] & 0x08) != 0;
         s.infoLen = u16(r, 4);
         s.contactLen = u16(r, 6);
         s.photoLen = u16(r, 8);
         int idLen = r[10];
         s.cardId = new String(r, 11, idLen, StandardCharsets.US_ASCII);
+        int p = 11 + idLen;
+        if (r.length > p) {                         // phần mở rộng: số thẻ + số vòng PBKDF2 (thẻ cũ không có)
+            int noLen = r[p] & 0xFF;
+            if (r.length >= p + 1 + noLen + 2) {
+                s.cardNo = new String(r, p + 1, noLen, StandardCharsets.US_ASCII);
+                s.kdfIter = u16(r, p + 1 + noLen);
+            }
+        }
         return s;
     }
 
@@ -118,11 +136,47 @@ public class CardClient {
         send(0x24, 0, 0, concat(lv(ascii(adminPuk)), lv(ascii(newAdminPin))), false);
     }
 
-    /** Phát hành thẻ. Trả về khóa công khai để lưu vào CSDL. */
+    /**
+     * Phát hành thẻ, PIN do sinh viên tự đặt tại quầy (không bắt đổi PIN). Không có số thẻ, không có khóa khôi phục.
+     * Giữ cho kiểm thử cũ; phần mềm dùng bản đầy đủ bên dưới. Trả về khóa công khai để lưu vào CSDL.
+     */
     public PublicKey initCard(String cardId, String pin, String puk)
             throws CardException, CardSwException, GeneralSecurityException {
-        send(0x30, 0, 0, concat(lv(ascii(cardId)), lv(ascii(pin)), lv(ascii(puk))), false);
+        return initCard(cardId, pin, puk, null, null, false);
+    }
+
+    /**
+     * Phát hành thẻ đầy đủ.
+     *
+     * @param cardNo        số thẻ có quy tắc (null: không ghi)
+     * @param escrowKey     khóa khôi phục 16 byte máy trường tính ra (null: thẻ không có escrow). Chỉ hợp lệ khi có cardNo
+     * @param pinMustChange true: PIN này là PIN ban đầu/mặc định, thẻ bắt đổi ở lần dùng đầu
+     */
+    public PublicKey initCard(String cardId, String pin, String puk, String cardNo, byte[] escrowKey,
+            boolean pinMustChange) throws CardException, CardSwException, GeneralSecurityException {
+        if (escrowKey != null && cardNo == null) {
+            throw new IllegalArgumentException("Khóa khôi phục đi kèm số thẻ (thẻ đọc phần tùy chọn theo thứ tự)");
+        }
+        if (escrowKey != null && escrowKey.length != 16) {
+            throw new IllegalArgumentException("Khóa khôi phục phải đúng 16 byte");
+        }
+        byte[] data = concat(lv(ascii(cardId)), lv(ascii(pin)), lv(ascii(puk)));
+        if (cardNo != null) {
+            data = concat(data, lv(ascii(cardNo)));
+        }
+        if (escrowKey != null) {
+            data = concat(data, lv(escrowKey));
+        }
+        send(0x30, pinMustChange ? 1 : 0, 0, data, false);
         return publicKey();
+    }
+
+    /**
+     * Admin cấp lại PIN khi sinh viên quên cả PIN lẫn PUK: cần verifyAdmin trước và khóa khôi phục của đúng thẻ này.
+     * DEK giữ nguyên nên dữ liệu cũ vẫn đọc được; thẻ bắt sinh viên đổi PIN tạm này ở lần dùng kế tiếp.
+     */
+    public void resetPinEscrow(byte[] escrowKey, String tempPin) throws CardException, CardSwException {
+        send(0x25, 0, 0, concat(lv(escrowKey), lv(ascii(tempPin))), false);
     }
 
     public byte[][] publicKeyParts() throws CardException, CardSwException {
@@ -296,6 +350,8 @@ public class CardClient {
         case 0x6982: return "Chưa xác thực (cần nhập PIN / PIN quản trị)";
         case 0x6985: return "Trạng thái thẻ không cho phép thao tác này";
         case 0x6400: return "Thẻ đã bị khóa";
+        case 0x6986: return "Thẻ chưa kích hoạt: sinh viên phải đổi PIN ban đầu trước khi dùng (màn \"Mã PIN\")";
+        case 0x6984: return "Khóa khôi phục không đúng với thẻ này";
         case 0x6A83: return "Số tiền không hợp lệ";
         case 0x6A84: return "Vượt số dư tối đa của thẻ";
         case 0x6A85: return "Số dư không đủ";

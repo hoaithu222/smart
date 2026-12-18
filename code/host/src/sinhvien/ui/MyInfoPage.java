@@ -14,8 +14,11 @@ import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import sinhvien.host.PhotoCheck;
 import sinhvien.host.CardClient;
+import sinhvien.host.CardIssuer;
 import sinhvien.host.ProfileTlv;
+import sinhvien.host.ProfileValidator;
 
 /**
  * Thông tin trên thẻ: thẻ chỉ giải mã sau khi nhập PIN đúng.
@@ -36,6 +39,9 @@ public class MyInfoPage extends Page {
     private final JTextField queQuan = Ui.field("", 20);
     private final JTextField sdt = Ui.field("", 12);
     private final JTextField email = Ui.field("", 20);
+    private final JTextField cccdField = Ui.field("", 14);
+    private final JTextField thuongTruField = Ui.field("", 20);
+    private Ui.RoundPanel dbCard;
     private final JButton saveInfo = Ui.button("Lưu thông tin học vụ (PIN quản trị)", Ui.Kind.DEFAULT, Icons.of(Icons.Kind.KEY, 16));
     private final JButton changePhoto = Ui.button("Đổi ảnh…", Ui.Kind.GHOST, Icons.of(Icons.Kind.PHOTO, 16));
     private byte[] newPhoto;
@@ -80,9 +86,21 @@ public class MyInfoPage extends Page {
         Ui.RoundPanel contactCard = Ui.card("Thông tin liên lạc (CONTACT)",
                 "Sinh viên tự sửa sau khi nhập PIN · ghi lại lên thẻ (AES) và CSDL", cb);
 
+        // thông tin chỉ có trong CSDL (như CCCD: chip giữ thông tin chung, hệ thống giữ thêm): chỉ quản trị thấy
+        cccdField.setEditable(false);
+        thuongTruField.setEditable(false);
+        Ui.Form df = new Ui.Form(2);
+        df.add("Số CCCD", cccdField).add("Địa chỉ thường trú", thuongTruField);
+        dbCard = Ui.card("Thông tin chỉ lưu trong CSDL",
+                "Không có trên thẻ – thẻ mất thì kẻ nhặt được cũng không đọc ra CCCD / địa chỉ", df);
+        dbCard.setVisible(false);
+
+        JPanel lower = Ui.transparent(new BorderLayout(0, 16));
+        lower.add(contactCard, BorderLayout.NORTH);
+        lower.add(dbCard, BorderLayout.CENTER);
         JPanel center = Ui.transparent(new BorderLayout(0, 16));
         center.add(infoCard, BorderLayout.NORTH);
-        center.add(contactCard, BorderLayout.CENTER);
+        center.add(lower, BorderLayout.CENTER);
 
         JPanel body = Ui.transparent(new BorderLayout(16, 0));
         body.add(Ui.fixedWidth(photoCard, 250), BorderLayout.WEST);
@@ -93,6 +111,9 @@ public class MyInfoPage extends Page {
 
     private void applyRole() {
         boolean admin = ctx.isAdmin();
+        if (dbCard != null) {
+            dbCard.setVisible(admin);
+        }
         saveInfo.setVisible(admin);
         changePhoto.setVisible(admin);
         for (int i = 1; i < info.length; i++) {
@@ -131,6 +152,8 @@ public class MyInfoPage extends Page {
         queQuan.setText("");
         sdt.setText("");
         email.setText("");
+        cccdField.setText("");
+        thuongTruField.setText("");
         newPhoto = null;
     }
 
@@ -143,7 +166,8 @@ public class MyInfoPage extends Page {
                 ProfileTlv.decode(c.readObject(CardClient.OBJ_INFO, st.infoLen)),
                 ProfileTlv.decode(c.readObject(CardClient.OBJ_CONTACT, st.contactLen)),
                 c.readObject(CardClient.OBJ_PHOTO, st.photoLen),
-                st.infoLen + st.contactLen + st.photoLen};
+                st.infoLen + st.contactLen + st.photoLen,
+                ctx.isAdmin() ? ctx.repo.findStudent(st.cardId) : null};
         }, o -> {
             @SuppressWarnings("unchecked")
             Map<Integer, String> in = (Map<Integer, String>) o[0];
@@ -155,6 +179,10 @@ public class MyInfoPage extends Page {
             queQuan.setText(nz(ct.get(ProfileTlv.QUE_QUAN)));
             sdt.setText(nz(ct.get(ProfileTlv.SDT)));
             email.setText(nz(ct.get(ProfileTlv.EMAIL)));
+            @SuppressWarnings("unchecked")
+            Map<Integer, String> dbm = (Map<Integer, String>) o[4];
+            cccdField.setText(dbm == null ? "" : nz(dbm.get(ProfileTlv.CCCD)));
+            thuongTruField.setText(dbm == null ? "" : nz(dbm.get(ProfileTlv.THUONG_TRU)));
             byte[] p = (byte[]) o[2];
             photo.setImage(p.length == 0 ? null : ImageUtil.read(p));
             name.setText(nz(in.get(ProfileTlv.HO_TEN)));
@@ -178,6 +206,14 @@ public class MyInfoPage extends Page {
         putIf(m, ProfileTlv.SDT, sdt.getText());
         putIf(m, ProfileTlv.EMAIL, email.getText());
         try {
+            ProfileValidator.Result vr = ProfileValidator.validate(m, java.time.LocalDate.now(), false);
+            if (!vr.ok()) {
+                throw new Task.UserError("Dữ liệu chưa hợp lệ:\n" + vr.message());
+            }
+            m.clear();
+            m.putAll(vr.values);          // đã chuẩn hóa: SĐT 0xxxxxxxxx, email chữ thường
+            sdt.setText(nz(m.get(ProfileTlv.SDT)));
+            email.setText(nz(m.get(ProfileTlv.EMAIL)));
             Validators.fits(ProfileTlv.encode(m), 240, "Thông tin liên lạc");
         } catch (Task.UserError e) {
             Dialogs.error(this, e.getMessage());
@@ -205,10 +241,13 @@ public class MyInfoPage extends Page {
             putIf(m, infoTags[i], info[i].getText());
         }
         try {
-            Validators.required(m.get(ProfileTlv.HO_TEN), "Họ và tên");
-            Validators.date(m.get(ProfileTlv.NGAY_SINH), "Ngày sinh");
-            Validators.date(m.get(ProfileTlv.HAN_THE), "Hạn thẻ");
-            Validators.fits(ProfileTlv.encode(m), 480, "Thông tin học vụ");
+            ProfileValidator.Result vr = ProfileValidator.validate(m, java.time.LocalDate.now());
+            if (!vr.ok()) {
+                throw new Task.UserError("Dữ liệu chưa hợp lệ:\n" + vr.message());
+            }
+            m.clear();
+            m.putAll(vr.values);
+            Validators.fits(ProfileTlv.encode(m), CardIssuer.INFO_CAPACITY, "Thông tin học vụ");
         } catch (Task.UserError e) {
             Dialogs.error(this, e.getMessage());
             return;
@@ -248,7 +287,7 @@ public class MyInfoPage extends Page {
         }
         try {
             File file = fc.getSelectedFile();
-            BufferedImage img = ImageIO.read(file);
+            BufferedImage img = PhotoCheck.loadChecked(file);
             if (img == null) {
                 throw new Task.UserError("Không đọc được ảnh");
             }

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="664" viewBox="0 0 900 664" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="900" height="664" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 2. Đường thời gian 18/12/2026 → 04/01/2027</text>
+  <rect x="150" y="52" width="560" height="22" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="430" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Tháng 12/2026</text>
+  <rect x="710" y="52" width="160" height="22" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+  <text x="790" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#831843">Tháng 01/2027</text>
+  <rect x="150" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="170" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">18</text>
+  <text x="170" y="116" text-anchor="middle" font-size="12" fill="#475569">T6</text>
+  <rect x="190" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="210" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">19</text>
+  <text x="210" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">T7</text>
+  <rect x="230" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="250" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">20</text>
+  <text x="250" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">CN</text>
+  <rect x="270" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="290" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">21</text>
+  <text x="290" y="116" text-anchor="middle" font-size="12" fill="#475569">T2</text>
+  <rect x="310" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="330" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">22</text>
+  <text x="330" y="116" text-anchor="middle" font-size="12" fill="#475569">T3</text>
+  <rect x="350" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="370" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">23</text>
+  <text x="370" y="116" text-anchor="middle" font-size="12" fill="#475569">T4</text>
+  <rect x="390" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="410" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">24</text>
+  <text x="410" y="116" text-anchor="middle" font-size="12" fill="#475569">T5</text>
+  <rect x="430" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="450" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">25</text>
+  <text x="450" y="116" text-anchor="middle" font-size="12" fill="#475569">T6</text>
+  <rect x="470" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="490" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">26</text>
+  <text x="490" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">T7</text>
+  <rect x="510" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="530" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">27</text>
+  <text x="530" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">CN</text>
+  <rect x="550" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="570" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">28</text>
+  <text x="570" y="116" text-anchor="middle" font-size="12" fill="#475569">T2</text>
+  <rect x="590" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="610" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">29</text>
+  <text x="610" y="116" text-anchor="middle" font-size="12" fill="#475569">T3</text>
+  <rect x="630" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="650" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">30</text>
+  <text x="650" y="116" text-anchor="middle" font-size="12" fill="#475569">T4</text>
+  <rect x="670" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="690" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">31</text>
+  <text x="690" y="116" text-anchor="middle" font-size="12" fill="#475569">T5</text>
+  <rect x="710" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="730" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">1</text>
+  <text x="730" y="116" text-anchor="middle" font-size="12" fill="#475569">T6</text>
+  <rect x="750" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="770" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">2</text>
+  <text x="770" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">T7</text>
+  <rect x="790" y="78" width="40" height="44" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="810" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">3</text>
+  <text x="810" y="116" text-anchor="middle" font-size="12" fill="#b91c1c">CN</text>
+  <rect x="830" y="78" width="40" height="44" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="850" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2937">4</text>
+  <text x="850" y="116" text-anchor="middle" font-size="12" fill="#475569">T2</text>
+  <text x="140" y="104" text-anchor="end" font-size="12.5" fill="#475569">Ngày</text>
+  <rect x="550" y="122" width="120" height="6" fill="#f59e0b"/>
+  <rect x="285" y="134" width="170" height="44" rx="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="370" y="153" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">23/12 · GIỮA KỲ</text>
+  <text x="370" y="170" text-anchor="middle" font-size="12" fill="#7f1d1d">báo cáo (điều kiện)</text>
+  <rect x="510" y="134" width="195" height="44" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="607.5" y="153" text-anchor="middle" font-size="13.5" font-weight="700" fill="#78350f">28 hoặc 30/12 · QUIZ</text>
+  <text x="607.5" y="170" text-anchor="middle" font-size="12" fill="#78350f">~40 câu / 30 phút, wifi trường</text>
+  <rect x="713" y="134" width="175" height="44" rx="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="800.5" y="153" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7f1d1d">04/01 · CUỐI KỲ</text>
+  <text x="800.5" y="170" text-anchor="middle" font-size="12" fill="#7f1d1d">demo 15–20′ + vấn đáp</text>
+  <rect x="666" y="188" width="180" height="44" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="756" y="207" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c1d95">02/01 · hạn nộp bản mềm</text>
+  <text x="756" y="224" text-anchor="middle" font-size="12" fill="#4c1d95">(2 ngày trước cuối kỳ)</text>
+  <rect x="150" y="252" width="720" height="44" fill="#f1f5f9"/>
+  <rect x="12" y="252" width="128" height="44" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="76" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Học hiểu 01–06</text>
+  <rect x="150" y="304" width="720" height="44" fill="#f8fafc"/>
+  <rect x="12" y="304" width="128" height="44" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="76" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">Demo + JCIDE</text>
+  <rect x="150" y="356" width="720" height="44" fill="#f1f5f9"/>
+  <rect x="12" y="356" width="128" height="44" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="76" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">Vấn đáp 45 câu</text>
+  <rect x="150" y="408" width="720" height="44" fill="#f8fafc"/>
+  <rect x="12" y="408" width="128" height="44" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="76" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Quiz 40 câu</text>
+  <rect x="150" y="460" width="720" height="44" fill="#f1f5f9"/>
+  <rect x="12" y="460" width="128" height="44" rx="9" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="76" y="487" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Sửa code (08)</text>
+  <rect x="150" y="512" width="720" height="44" fill="#f8fafc"/>
+  <rect x="12" y="512" width="128" height="44" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="76" y="539" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Bản nộp</text>
+  <line x1="370" y1="178" x2="370" y2="574" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="570" y1="178" x2="570" y2="574" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="650" y1="178" x2="650" y2="574" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="770" y1="232" x2="770" y2="574" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="850" y1="178" x2="850" y2="574" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="152" y="255" width="196" height="38" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="250" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Đọc 01–06, vẽ chuỗi khóa</text>
+  <rect x="392" y="255" width="76" height="38" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="430" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Rút kinh</text>
+  <text x="430" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">nghiệm</text>
+  <rect x="232" y="307" width="36" height="38" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="250" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">JC1</text>
+  <rect x="272" y="307" width="36" height="38" rx="7" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+  <text x="290" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">D1</text>
+  <rect x="312" y="307" width="36" height="38" rx="7" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+  <text x="330" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">D2</text>
+  <rect x="672" y="307" width="36" height="38" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="690" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">JC2</text>
+  <rect x="712" y="307" width="36" height="38" rx="7" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+  <text x="730" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">D3</text>
+  <rect x="792" y="307" width="36" height="38" rx="7" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
+  <text x="810" y="331" text-anchor="middle" font-size="12.5" font-weight="700" fill="#831843">D4</text>
+  <rect x="272" y="359" width="36" height="38" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="290" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">N1–2</text>
+  <rect x="312" y="359" width="36" height="38" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="330" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">N3–4</text>
+  <rect x="432" y="359" width="36" height="38" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="450" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">N5</text>
+  <rect x="592" y="359" width="36" height="38" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="610" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">Chéo</text>
+  <rect x="752" y="359" width="36" height="38" rx="7" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="770" y="383" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">Chéo</text>
+  <rect x="192" y="411" width="36" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="210" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">1–10</text>
+  <rect x="392" y="411" width="36" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="410" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">1–20</text>
+  <rect x="472" y="411" width="36" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="490" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">21–40</text>
+  <rect x="512" y="411" width="36" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="530" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Thử</text>
+  <rect x="592" y="411" width="36" height="38" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="610" y="435" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">Thử</text>
+  <rect x="432" y="463" width="36" height="38" rx="7" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="450" y="487" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">B1–3</text>
+  <rect x="512" y="463" width="36" height="38" rx="7" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="530" y="487" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">B4–6</text>
+  <rect x="752" y="463" width="76" height="38" rx="7" fill="#fef9c3" stroke="#a16207" stroke-width="1.8"/>
+  <text x="790" y="487" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">Đóng vai cô</text>
+  <rect x="632" y="515" width="116" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="690" y="532" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Word, video,</text>
+  <text x="690" y="548" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">phân công</text>
+  <text x="12" y="584" font-size="12.5" fill="#334155"><tspan font-weight="700">JC</tspan> = chạy thử JCIDE thật · <tspan font-weight="700">D</tspan> = tập demo bấm giờ · <tspan font-weight="700">N</tspan> = nhóm câu trong van-dap-45-cau.md (N1–2 = nhóm 1 và 2)</text>
+  <text x="12" y="604" font-size="12.5" fill="#334155">Quiz: số câu trong quiz-on-tap.md · <tspan font-weight="700">Thử</tspan> = làm thử 30 phút bấm giờ · <tspan font-weight="700">B</tspan> = bài sửa mẫu trong 08 · <tspan font-weight="700">Chéo</tspan> = đổi người hỏi nhau</text>
+  <text x="12" y="624" font-size="12.5" fill="#64748b">Cột xám = thứ Bảy, Chủ nhật. Kế hoạch chỉ là gợi ý; nhóm dời theo lịch thật và theo ngày cô chốt quiz.</text>
+</svg>

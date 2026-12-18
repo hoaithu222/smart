@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="664" viewBox="0 0 900 664" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m-blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker>
+    <marker id="m-green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker>
+    <marker id="m-pink" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker>
+    <marker id="m-yellow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker>
+    <marker id="m-purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker>
+    <marker id="m-red" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+    <marker id="m-grey" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+    <marker id="m-white" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="900" height="664" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 1. Ba lớp của project: giao diện → thư viện máy tính → applet</text>
+  <rect x="30" y="58" width="640" height="160" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="54" cy="84" r="12" fill="#6d28d9"/>
+  <text x="54" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text x="76" y="89" font-size="16" font-weight="700" fill="#4c1d95">LỚP 3 · Giao diện Swing</text>
+  <text x="46" y="109" font-size="12" fill="#475569">code\host\src\sinhvien\ui\</text>
+  <text x="46" y="130" font-size="12.5" fill="#4c1d95">Hiện màn hình, nhận ô nhập, đưa thông báo. Không nói APDU trực tiếp.</text>
+  <text x="46" y="148" font-size="12.5" fill="#4c1d95">Sửa ở đây khi: đổi chữ, thêm ô nhập, thêm màn hình, đổi bố cục.</text>
+  <rect x="46" y="168" width="70" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="81" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">MainView</text>
+  <rect x="124" y="168" width="44" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="146" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">Page</text>
+  <rect x="176" y="168" width="103" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="227.5" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">IssueCardPage</text>
+  <rect x="287" y="168" width="109" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="341.5" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">BatchIssuePage</text>
+  <rect x="404" y="168" width="83" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="445.5" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">MyInfoPage</text>
+  <rect x="495" y="168" width="64" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="527" y="184.5" text-anchor="middle" font-size="12" fill="#4c1d95">PinPage</text>
+  <rect x="46" y="198" width="96" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="94" y="214.5" text-anchor="middle" font-size="12" fill="#4c1d95">SecurityPage</text>
+  <rect x="150" y="198" width="90" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="195" y="214.5" text-anchor="middle" font-size="12" fill="#4c1d95">StudentForm</text>
+  <rect x="248" y="198" width="90" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="293" y="214.5" text-anchor="middle" font-size="12" fill="#4c1d95">LoginDialog</text>
+  <rect x="346" y="198" width="83" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="387.5" y="214.5" text-anchor="middle" font-size="12" fill="#4c1d95">Validators</text>
+  <rect x="437" y="198" width="83" height="24" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="478.5" y="214.5" text-anchor="middle" font-size="12" fill="#4c1d95">CardNotice</text>
+  <rect x="30" y="268" width="640" height="190" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="54" cy="294" r="12" fill="#15803d"/>
+  <text x="54" y="299" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text x="76" y="299" font-size="16" font-weight="700" fill="#14532d">LỚP 2 · Thư viện máy tính (Java thường)</text>
+  <text x="46" y="319" font-size="12" fill="#475569">code\host\src\sinhvien\host\</text>
+  <text x="46" y="340" font-size="12.5" fill="#14532d">Luật nghiệp vụ, nói chuyện với thẻ, ghi/đọc CSDL.</text>
+  <text x="46" y="358" font-size="12.5" fill="#14532d">Sửa ở đây khi: đổi luật (tuổi, SĐT, số thẻ, PIN), thêm lệnh, thêm cột.</text>
+  <rect x="46" y="378" width="83" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="87.5" y="394.5" text-anchor="middle" font-size="12" fill="#14532d">CardClient</text>
+  <rect x="137" y="378" width="83" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="178.5" y="394.5" text-anchor="middle" font-size="12" fill="#14532d">CardIssuer</text>
+  <rect x="228" y="378" width="109" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="282.5" y="394.5" text-anchor="middle" font-size="12" fill="#14532d">CardRepository</text>
+  <rect x="345" y="378" width="129" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="409.5" y="394.5" text-anchor="middle" font-size="12" fill="#14532d">DatabaseBootstrap</text>
+  <rect x="482" y="378" width="77" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="520.5" y="394.5" text-anchor="middle" font-size="12" fill="#14532d">AppConfig</text>
+  <rect x="46" y="408" width="83" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="87.5" y="424.5" text-anchor="middle" font-size="12" fill="#14532d">ProfileTlv</text>
+  <rect x="137" y="408" width="122" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="198" y="424.5" text-anchor="middle" font-size="12" fill="#14532d">ProfileValidator</text>
+  <rect x="267" y="408" width="83" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="308.5" y="424.5" text-anchor="middle" font-size="12" fill="#14532d">PhotoCheck</text>
+  <rect x="358" y="408" width="77" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="396.5" y="424.5" text-anchor="middle" font-size="12" fill="#14532d">PinPolicy</text>
+  <rect x="443" y="408" width="83" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="484.5" y="424.5" text-anchor="middle" font-size="12" fill="#14532d">CardNumber</text>
+  <rect x="46" y="438" width="90" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="91" y="454.5" text-anchor="middle" font-size="12" fill="#14532d">Permissions</text>
+  <rect x="144" y="438" width="77" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="182.5" y="454.5" text-anchor="middle" font-size="12" fill="#14532d">SchoolKey</text>
+  <rect x="229" y="438" width="109" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="283.5" y="454.5" text-anchor="middle" font-size="12" fill="#14532d">LoggingChannel</text>
+  <rect x="346" y="438" width="109" height="24" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+  <text x="400.5" y="454.5" text-anchor="middle" font-size="12" fill="#14532d">SimCardChannel</text>
+  <rect x="30" y="512" width="640" height="126" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="54" cy="538" r="12" fill="#1d4ed8"/>
+  <text x="54" y="543" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text x="76" y="543" font-size="16" font-weight="700" fill="#1e3a8a">LỚP 1 · Applet trên thẻ (Java Card 2.2.2)</text>
+  <text x="46" y="563" font-size="12" fill="#475569">code\applet\src\sinhvien\StudentCard.java  (một file duy nhất)</text>
+  <text x="46" y="584" font-size="12.5" fill="#1e3a8a">Giữ bí mật: PIN/PUK, khóa AES, khóa RSA, số dư. Thẻ tự từ chối khi sai.</text>
+  <rect x="46" y="604" width="135" height="24" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="113.5" y="620.5" text-anchor="middle" font-size="12" fill="#1e3a8a">hằng số ở đầu file</text>
+  <rect x="189" y="604" width="168" height="24" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="273" y="620.5" text-anchor="middle" font-size="12" fill="#1e3a8a">process() + 18 lệnh INS</text>
+  <rect x="365" y="604" width="135" height="24" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="432.5" y="620.5" text-anchor="middle" font-size="12" fill="#1e3a8a">PBKDF2 / AES / RSA</text>
+  <path d="M300,218 L300,266" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-grey)"/>
+  <path d="M360,266 L360,220" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#m-grey)"/>
+  <text x="380" y="247" font-size="12.5" fill="#334155">gọi hàm Java (CardClient, CardIssuer…)</text>
+  <path d="M300,458 L300,510" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#m-red)"/>
+  <path d="M360,510 L360,460" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#m-red)"/>
+  <text x="380" y="489" font-size="12.5" fill="#7f1d1d">APDU: CLA = B0, INS = 10 … 60, dữ liệu ≤ 255 byte</text>
+  <text x="350" y="644.9" text-anchor="middle" font-size="13" fill="#1e293b"></text>
+  <rect x="700" y="58" width="170" height="96" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>
+  <text x="785" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#713f12">app.properties</text>
+  <text x="785" y="103.8" text-anchor="middle" font-size="12" fill="#713f12">AppConfig đọc file này,</text>
+  <text x="785" y="120" text-anchor="middle" font-size="12" fill="#713f12">mọi lớp lấy cấu hình</text>
+  <text x="785" y="136.2" text-anchor="middle" font-size="12" fill="#713f12">từ AppConfig</text>
+  <path d="M700,106 L672,106" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-yellow)"/>
+  <path d="M700,150 L672,292" fill="none" stroke="#a16207" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-yellow)"/>
+  <rect x="700" y="268" width="170" height="120" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="785" y="300.8" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">CSDL</text>
+  <text x="785" y="317.7" text-anchor="middle" font-size="12" fill="#831843">SQLite (chạy thử)</text>
+  <text x="785" y="333.8" text-anchor="middle" font-size="12" fill="#831843">SQL Server (thật)</text>
+  <text x="785" y="350" text-anchor="middle" font-size="12" fill="#831843">schema-sqlite.sql</text>
+  <text x="785" y="366.2" text-anchor="middle" font-size="12" fill="#831843">schema-sqlserver.sql</text>
+  <path d="M672,346 L698,346" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#m-pink)"/>
+  <text x="702" y="408" font-size="12" fill="#831843">CardRepository ghi/đọc</text>
+  <rect x="700" y="430" width="170" height="208" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="785" y="477.2" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">test\src\</text>
+  <text x="785" y="494" text-anchor="middle" font-size="12" fill="#1e293b">SimTest · FeatureTest</text>
+  <text x="785" y="510.2" text-anchor="middle" font-size="12" fill="#1e293b">DeepTest · DeepTest2</text>
+  <text x="785" y="526.4" text-anchor="middle" font-size="12" fill="#1e293b">LedgerTest</text>
+  <text x="785" y="542.6" text-anchor="middle" font-size="12" fill="#1e293b">BatchLockTest · UiShots</text>
+  <text x="785" y="554.6" text-anchor="middle" font-size="12" fill="#1e293b"></text>
+  <text x="785" y="569.6" text-anchor="middle" font-size="12" fill="#1e293b">Tests gọi thẳng lớp 1+2</text>
+  <text x="785" y="585.8" text-anchor="middle" font-size="12" fill="#1e293b">(thẻ giả lập jCardSim)</text>
+  <text x="785" y="602" text-anchor="middle" font-size="12" fill="#1e293b">và dùng cả lớp 3 (UI)</text>
+  <path d="M700,570 L672,570" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-grey)"/>
+  <path d="M700,520 L672,380" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m-grey)"/>
+  <text x="30" y="656" font-size="12" fill="#7f1d1d">Nhớ: sửa lớp 2, 3 chỉ cần biên dịch lại. Sửa lớp 1 (applet) phải build CAP và cài lại applet; thẻ đã cấp không tự đổi.</text>
+</svg>

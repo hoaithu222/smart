@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="780" viewBox="0 0 900 780" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker><marker id="ab" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#1d4ed8"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#15803d"/></marker><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#6d28d9"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#c2410c"/></marker><marker id="ay" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#a16207"/></marker><marker id="ap2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#be185d"/></marker></defs>
+<rect width="900" height="780" fill="#ffffff"/>
+<text x="450" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#1f2937">Hình 3. Bộ nhớ trên thẻ: 8 760 byte mảng dữ liệu, ảnh chiếm gần 9/10</text>
+<text x="30" y="62" text-anchor="start" font-size="12.5" font-weight="700" fill="#475569">Tổng các mảng EEPROM khai báo trong hàm tạo StudentCard = 8 760 byte (thanh vẽ đúng tỉ lệ)</text>
+<rect x="30" y="76" width="736.4383561643835" height="40" rx="0" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<rect x="766.4383561643835" y="76" width="46.02739726027397" height="40" rx="0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="812.4657534246576" y="76" width="23.013698630136986" height="40" rx="0" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<rect x="835.4794520547946" y="76" width="16.10958904109589" height="40" rx="0" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<rect x="851.5890410958905" y="76" width="18.410958904109588" height="40" rx="0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="398.2191780821918" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#831843">PHOTO 7 680 B – 87,7%</text>
+<rect x="30" y="128" width="14" height="14" rx="2" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+<text x="50" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#831843">PHOTO 7 680 B = 87,7%</text>
+<rect x="245" y="128" width="14" height="14" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="265" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#1e3a8a">INFO 480 B = 5,5%</text>
+<rect x="425" y="128" width="14" height="14" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="445" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#14532d">CONTACT 240 B = 2,7%</text>
+<rect x="620" y="128" width="14" height="14" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="1.5"/>
+<text x="640" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#713f12">khóa + số thẻ 168 B = 1,9%</text>
+<rect x="245" y="150" width="14" height="14" rx="2" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="265" y="162" text-anchor="start" font-size="12" font-weight="700" fill="#4c1d95">độ dài + IV + nhật ký giao dịch 192 B = 2,2%</text>
+<rect x="12" y="184" width="876" height="240" rx="12" fill="#f8fbff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="26" y="208" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a">Ba "ô nhớ" dữ liệu sinh viên – thẻ mã hóa AES-128-CBC bằng DEK, mỗi chunk 240 byte (= 15 khối AES) vừa một APDU</text>
+<rect x="22" y="224" width="856" height="50" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="32" y="245" text-anchor="start" font-size="13" font-weight="700" fill="#1e3a8a">INFO (đối tượng 1)</text>
+<text x="32" y="263" text-anchor="start" font-size="11.5" fill="#475569">TLV học vụ</text>
+<text x="190" y="245" text-anchor="start" font-size="12.5" font-weight="700" fill="#1e3a8a">480 B = 30 khối AES</text>
+<text x="190" y="263" text-anchor="start" font-size="11.5" fill="#475569">2 chunk × 240 B</text>
+<rect x="368" y="232" width="14" height="14" rx="2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="385" y="232" width="14" height="14" rx="2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="660" y="245" text-anchor="start" font-size="11.5" fill="#334155">Admin ghi: PIN quản trị + PIN SV</text>
+<rect x="22" y="280" width="856" height="50" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<text x="32" y="301" text-anchor="start" font-size="13" font-weight="700" fill="#14532d">CONTACT (đối tượng 2)</text>
+<text x="32" y="319" text-anchor="start" font-size="11.5" fill="#475569">TLV liên lạc</text>
+<text x="190" y="301" text-anchor="start" font-size="12.5" font-weight="700" fill="#14532d">240 B = 15 khối AES</text>
+<text x="190" y="319" text-anchor="start" font-size="11.5" fill="#475569">1 chunk × 240 B</text>
+<rect x="368" y="288" width="14" height="14" rx="2" fill="#15803d" stroke="#15803d" stroke-width="1.2"/>
+<text x="660" y="301" text-anchor="start" font-size="11.5" fill="#334155">Sinh viên tự ghi: chỉ PIN SV</text>
+<rect x="22" y="336" width="856" height="50" rx="8" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
+<text x="32" y="357" text-anchor="start" font-size="13" font-weight="700" fill="#831843">PHOTO (đối tượng 3)</text>
+<text x="32" y="375" text-anchor="start" font-size="11.5" fill="#475569">JPEG thô, ≤ 7 600 B</text>
+<text x="190" y="357" text-anchor="start" font-size="12.5" font-weight="700" fill="#831843">7 680 B = 480 khối AES</text>
+<text x="190" y="375" text-anchor="start" font-size="11.5" fill="#475569">32 chunk × 240 B</text>
+<rect x="368" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="385" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="402" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="419" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="436" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="453" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="470" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="487" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="504" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="521" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="538" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="555" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="572" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="589" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="606" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="623" y="344" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="368" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="385" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="402" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="419" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="436" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="453" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="470" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="487" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="504" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="521" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="538" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="555" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="572" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="589" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="606" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<rect x="623" y="361" width="14" height="14" rx="2" fill="#ffffff" stroke="#be185d" stroke-width="1.2"/>
+<text x="660" y="357" text-anchor="start" font-size="11.5" fill="#334155">Admin ghi: PIN quản trị + PIN SV</text>
+<text x="26" y="410" text-anchor="start" font-size="11.5" fill="#1e3a8a">Ô đặc = phần dùng trong ví dụ CT070254 (INFO 112 B, CONTACT 80 B). IV chunk k = IV gốc ⊕ k (byte cuối).</text>
+<rect x="12" y="440" width="330" height="322" rx="12" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+<rect x="12" y="440" width="330" height="34" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+<text x="177" y="461.32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#831843">Khóa và bí mật (EEPROM)</text>
+<text x="26" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">salt</text>
+<text x="328" y="496" text-anchor="end" font-size="11.5" fill="#334155">16 B</text>
+<text x="26" y="518" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">dekByPin</text>
+<text x="328" y="518" text-anchor="end" font-size="11.5" fill="#334155">16 B</text>
+<text x="26" y="540" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">dekByPuk</text>
+<text x="328" y="540" text-anchor="end" font-size="11.5" fill="#334155">16 B</text>
+<text x="26" y="562" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">dekByEsc</text>
+<text x="328" y="562" text-anchor="end" font-size="11.5" fill="#334155">16 B</text>
+<text x="26" y="584" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">escCheck</text>
+<text x="328" y="584" text-anchor="end" font-size="11.5" fill="#334155">32 B</text>
+<text x="26" y="606" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">adminPukHash</text>
+<text x="328" y="606" text-anchor="end" font-size="11.5" fill="#334155">32 B</text>
+<text x="26" y="628" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">pin · puk · admin</text>
+<text x="328" y="628" text-anchor="end" font-size="11.5" fill="#334155">3 × OwnerPIN ≤ 32 B</text>
+<text x="26" y="650" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">khóa RSA-1024</text>
+<text x="328" y="650" text-anchor="end" font-size="11.5" fill="#334155">≈ 0,45 KB (ước tính)</text>
+<text x="26" y="672" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">kdfIter</text>
+<text x="328" y="672" text-anchor="end" font-size="11.5" fill="#334155">2 B (mặc định 1000)</text>
+<text x="26" y="694" text-anchor="start" font-size="11.5" font-weight="700" fill="#831843" font-family="Consolas, 'Courier New', monospace">3 cờ boolean</text>
+<text x="328" y="694" text-anchor="end" font-size="11.5" fill="#334155">vài byte</text>
+<text x="26" y="736" text-anchor="start" font-size="11" font-style="italic" fill="#831843">Từ dòng pin · puk · admin trở xuống nằm NGOÀI 8 760 B.</text>
+<text x="26" y="750" text-anchor="start" font-size="11" font-style="italic" fill="#831843">Thẻ không lưu PIN hay KEK: chỉ bản băm và DEK đã bọc.</text>
+<rect x="354" y="440" width="270" height="322" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+<rect x="354" y="440" width="270" height="34" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="489" y="461.32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">Định danh và ví</text>
+<text x="368" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">cardId</text>
+<text x="610" y="496" text-anchor="end" font-size="11.5" fill="#334155">16 B (mã SV)</text>
+<text x="368" y="518" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">cardNo</text>
+<text x="610" y="518" text-anchor="end" font-size="11.5" fill="#334155">24 B (số thẻ)</text>
+<text x="368" y="540" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">state</text>
+<text x="610" y="540" text-anchor="end" font-size="11.5" fill="#334155">1 B</text>
+<text x="368" y="562" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">balance</text>
+<text x="610" y="562" text-anchor="end" font-size="11.5" fill="#334155">2 B (≤ 30 000)</text>
+<text x="368" y="584" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">txCounter</text>
+<text x="610" y="584" text-anchor="end" font-size="11.5" fill="#334155">2 B</text>
+<text x="368" y="606" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">log</text>
+<text x="610" y="606" text-anchor="end" font-size="11.5" fill="#334155">10 ô × 12 B = 120 B</text>
+<text x="368" y="628" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">logHead/Count</text>
+<text x="610" y="628" text-anchor="end" font-size="11.5" fill="#334155">2 B</text>
+<text x="368" y="650" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">objLen</text>
+<text x="610" y="650" text-anchor="end" font-size="11.5" fill="#334155">4 × 2 B = 8 B</text>
+<text x="368" y="672" text-anchor="start" font-size="11.5" font-weight="700" fill="#14532d" font-family="Consolas, 'Courier New', monospace">objIv</text>
+<text x="610" y="672" text-anchor="end" font-size="11.5" fill="#334155">4 × 16 B = 64 B</text>
+<text x="368" y="736" text-anchor="start" font-size="11" font-style="italic" fill="#14532d">Mã SV và số thẻ nằm RÕ trên thẻ: GET_STATUS</text>
+<text x="368" y="750" text-anchor="start" font-size="11" font-style="italic" fill="#14532d">không cần PIN.</text>
+<rect x="636" y="440" width="252" height="322" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+<rect x="636" y="440" width="252" height="34" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+<text x="762" y="461.32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">RAM tạm (mất khi rút thẻ)</text>
+<text x="650" y="496" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">tmp</text>
+<text x="874" y="496" text-anchor="end" font-size="11.5" fill="#334155">240 B, tự xóa</text>
+<text x="650" y="518" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">kdf</text>
+<text x="874" y="518" text-anchor="end" font-size="11.5" fill="#334155">256 B, tự xóa</text>
+<text x="650" y="540" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">dek (AES)</text>
+<text x="874" y="540" text-anchor="end" font-size="11.5" fill="#334155">16 B, xóa khi bỏ chọn</text>
+<text x="650" y="562" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e293b" font-family="Consolas, 'Courier New', monospace">kek (AES)</text>
+<text x="874" y="562" text-anchor="end" font-size="11.5" fill="#334155">16 B, dùng 1 lệnh</text>
+<text x="650" y="722" text-anchor="start" font-size="11" font-style="italic" fill="#1e293b">RAM rất ít nên PBKDF2 tự cài HMAC bằng</text>
+<text x="650" y="736" text-anchor="start" font-size="11" font-style="italic" fill="#1e293b">SHA-256; Argon2 (cần nhiều RAM) không</text>
+<text x="650" y="750" text-anchor="start" font-size="11" font-style="italic" fill="#1e293b">dùng được.</text>
+</svg>

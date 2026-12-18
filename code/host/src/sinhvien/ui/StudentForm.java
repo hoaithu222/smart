@@ -15,12 +15,18 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import sinhvien.host.PhotoCheck;
 import sinhvien.host.AppConfig;
 import sinhvien.host.CardIssuer;
 import sinhvien.host.CardRepository;
 import sinhvien.host.ProfileTlv;
+import sinhvien.host.ProfileValidator;
 
-/** Thêm sinh viên vào CSDL mà CHƯA cấp thẻ (không cần đầu đọc). Không bao giờ ghi đè hồ sơ đã có. */
+/**
+ * Thêm sinh viên vào CSDL mà CHƯA cấp thẻ (không cần đầu đọc). Không bao giờ ghi đè hồ sơ đã có.
+ * Dữ liệu qua {@link ProfileValidator} (ngày thật, SĐT Việt Nam, email, CCCD…) trước khi vào CSDL; CCCD và địa chỉ thường trú
+ * chỉ lưu CSDL, không bao giờ ghi lên thẻ.
+ */
 class StudentForm extends JPanel {
 
     private final AppConfig cfg;
@@ -35,6 +41,8 @@ class StudentForm extends JPanel {
     final JTextField queQuan = Ui.field("Tỉnh / thành phố", 18);
     final JTextField sdt = Ui.field("09xxxxxxxx", 12);
     final JTextField email = Ui.field("ten@actvn.edu.vn", 18);
+    final JTextField cccd = Ui.field("12 chữ số (chỉ lưu CSDL)", 14);
+    final JTextField thuongTru = Ui.field("Địa chỉ thường trú (chỉ lưu CSDL)", 18);
     private final JLabel photoInfo = Ui.muted("Chưa chọn ảnh (không bắt buộc)");
     private byte[] photoJpeg;
 
@@ -46,7 +54,8 @@ class StudentForm extends JPanel {
                 .add("Ngày sinh", ngaySinh).add("Giới tính", gioiTinh).add("Lớp", lop)
                 .add("Khoa / ngành", khoaNganh).add("Khóa học", khoaHoc).add("Hạn thẻ", hanThe)
                 .add("Quê quán", queQuan, 2).add("Số điện thoại", sdt)
-                .add("Email", email, 2);
+                .add("Email", email, 2)
+                .add("Số CCCD (DB)", cccd).add("Địa chỉ thường trú (DB)", thuongTru, 2);
         add(f, BorderLayout.CENTER);
         JButton choose = Ui.button("Chọn ảnh…", Ui.Kind.DEFAULT, Icons.of(Icons.Kind.PHOTO, 16));
         choose.addActionListener(e -> choosePhoto());
@@ -77,8 +86,7 @@ class StudentForm extends JPanel {
 
     /** Kiểm rồi ghi. Ném Task.UserError nếu dữ liệu sai hoặc mã đã có. */
     String save(CardRepository repo) throws java.sql.SQLException {
-        Map<Integer, String> m = fields();
-        validate(m, photoJpeg);
+        Map<Integer, String> m = validate(fields(), photoJpeg);   // đã chuẩn hóa (SĐT 0xxxxxxxxx, email chữ thường…)
         if (!repo.insertStudent(m, photoJpeg)) {
             throw new Task.UserError("Đã có sinh viên mã " + m.get(ProfileTlv.MA_SV)
                     + " trong CSDL – hồ sơ cũ được giữ nguyên.");
@@ -99,6 +107,8 @@ class StudentForm extends JPanel {
         put(m, ProfileTlv.QUE_QUAN, queQuan.getText());
         put(m, ProfileTlv.SDT, sdt.getText());
         put(m, ProfileTlv.EMAIL, email.getText());
+        put(m, ProfileTlv.CCCD, cccd.getText());
+        put(m, ProfileTlv.THUONG_TRU, thuongTru.getText());
         return m;
     }
 
@@ -108,36 +118,30 @@ class StudentForm extends JPanel {
         }
     }
 
-    /** Đủ trường bắt buộc, đúng độ dài cột CSDL và vừa ô nhớ trên thẻ. */
-    static void validate(Map<Integer, String> m, byte[] photo) {
-        Validators.cardId(m.get(ProfileTlv.MA_SV));
-        Validators.required(m.get(ProfileTlv.HO_TEN), "Họ và tên");
-        Validators.date(m.get(ProfileTlv.NGAY_SINH), "Ngày sinh");
-        Validators.date(m.get(ProfileTlv.HAN_THE), "Hạn thẻ");
-        max(m, ProfileTlv.HO_TEN, 100, "Họ và tên");
-        max(m, ProfileTlv.LOP, 20, "Lớp");
-        max(m, ProfileTlv.KHOA_NGANH, 100, "Khoa / ngành");
-        max(m, ProfileTlv.KHOA_HOC, 30, "Khóa học");
-        max(m, ProfileTlv.QUE_QUAN, 200, "Quê quán");
-        max(m, ProfileTlv.SDT, 15, "Số điện thoại");
-        max(m, ProfileTlv.EMAIL, 100, "Email");
-        CardIssuer.Profile p = new CardIssuer.Profile(m.get(ProfileTlv.MA_SV));
-        for (Map.Entry<Integer, String> e : m.entrySet()) {
-            boolean contact = e.getKey() >= ProfileTlv.QUE_QUAN;
-            (contact ? p.contact : p.info).put(e.getKey(), e.getValue());
+    /**
+     * Kiểm toàn bộ hồ sơ một lượt bằng {@link ProfileValidator} (báo MỌI lỗi cùng lúc), rồi kiểm vừa ô nhớ thẻ + ảnh.
+     * Trả về hồ sơ đã chuẩn hóa để ghi CSDL.
+     */
+    static Map<Integer, String> validate(Map<Integer, String> m, byte[] photo) {
+        ProfileValidator.Result r = ProfileValidator.validate(m, java.time.LocalDate.now());
+        if (!r.ok()) {
+            throw new Task.UserError("Dữ liệu chưa hợp lệ, sửa rồi thêm lại:\n" + r.message());
+        }
+        Map<Integer, String> norm = new LinkedHashMap<Integer, String>(r.values);
+        CardIssuer.Profile p = new CardIssuer.Profile(norm.get(ProfileTlv.MA_SV));
+        for (Map.Entry<Integer, String> e : norm.entrySet()) {
+            int tag = e.getKey();
+            if (tag == ProfileTlv.CCCD || tag == ProfileTlv.THUONG_TRU) {
+                continue;     // chỉ ở CSDL: không tính vào ô nhớ trên thẻ
+            }
+            (tag >= ProfileTlv.QUE_QUAN ? p.contact : p.info).put(tag, e.getValue());
         }
         p.photo = photo;
         String why = CardIssuer.validate(p);
         if (why != null) {
             throw new Task.UserError(why);
         }
-    }
-
-    private static void max(Map<Integer, String> m, int tag, int length, String name) {
-        String v = m.get(tag);
-        if (v != null && v.length() > length) {
-            throw new Task.UserError(name + " dài quá " + length + " ký tự");
-        }
+        return norm;
     }
 
     private void choosePhoto() {
@@ -148,7 +152,7 @@ class StudentForm extends JPanel {
         }
         try {
             File file = fc.getSelectedFile();
-            BufferedImage img = ImageIO.read(file);
+            BufferedImage img = PhotoCheck.loadChecked(file);
             if (img == null) {
                 throw new Task.UserError("Không đọc được ảnh " + file.getName());
             }

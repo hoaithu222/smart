@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="690" viewBox="0 0 900 690" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="m" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#374151"/></marker>
+    <marker id="mr" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="900" height="690" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Hình 2. Cây khóa đầy đủ: khóa nào bảo vệ khóa nào (chiều MỞ khóa)</text>
+
+  <!-- chú giải -->
+  <rect x="60" y="48" width="13" height="13" fill="#ede9fe" stroke="#6d28d9"/><text x="80" y="59" font-size="12" fill="#334155">bí mật người nhập</text>
+  <rect x="200" y="48" width="13" height="13" fill="#f1f5f9" stroke="#334155"/><text x="220" y="59" font-size="12" fill="#334155">phép tính</text>
+  <rect x="292" y="48" width="13" height="13" fill="#fef3c7" stroke="#b45309"/><text x="312" y="59" font-size="12" fill="#334155">RAM (tạm)</text>
+  <rect x="387" y="48" width="13" height="13" fill="#dcfce7" stroke="#15803d"/><text x="407" y="59" font-size="12" fill="#334155">EEPROM (bền)</text>
+  <rect x="502" y="48" width="13" height="13" fill="#fee2e2" stroke="#b91c1c"/><text x="522" y="59" font-size="12" fill="#334155">DEK</text>
+  <rect x="567" y="48" width="13" height="13" fill="#dbeafe" stroke="#1d4ed8"/><text x="587" y="59" font-size="12" fill="#334155">máy trường</text>
+  <rect x="672" y="48" width="13" height="13" fill="#fce7f3" stroke="#be185d"/><text x="692" y="59" font-size="12" fill="#334155">dữ liệu mã hóa</text>
+
+  <!-- salt -->
+  <rect x="155" y="80" width="140" height="24" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="225" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">salt_thẻ · 16 byte</text>
+  <line x1="225" y1="104" x2="225" y2="124" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="225" y1="104" x2="225" y2="124" stroke="none"/>
+  <text x="305" y="97" font-size="11" fill="#475569">chung cho mọi vai trò</text>
+
+  <!-- ===== hàng PIN ===== -->
+  <rect x="20" y="122" width="115" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="77" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">PIN</text>
+  <text x="77" y="167" text-anchor="middle" font-size="11" fill="#4c1d95">sinh viên nhập</text>
+  <line x1="135" y1="152" x2="153" y2="152" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="155" y="124" width="140" height="64" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="225" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">PBKDF2-HMAC-SHA256</text>
+  <text x="225" y="162" text-anchor="middle" font-size="11" fill="#334155">salt ‖ 'N' · 1000 vòng</text>
+  <text x="225" y="178" text-anchor="middle" font-size="11" fill="#334155">(deriveDk)</text>
+  <line x1="295" y1="152" x2="313" y2="152" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="315" y="132" width="90" height="40" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="360" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">DK 32 B</text>
+  <text x="360" y="165" text-anchor="middle" font-size="11" fill="#78350f">RAM, xóa ngay</text>
+  <line x1="405" y1="144" x2="423" y2="130" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="405" y1="160" x2="423" y2="176" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="425" y="110" width="225" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="537" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">OwnerPIN(pin) = H('P' ‖ DK)</text>
+  <text x="537" y="142" text-anchor="middle" font-size="11" fill="#14532d">để đối chiếu PIN, đếm sai 3 lần</text>
+  <rect x="425" y="158" width="225" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="537" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">KEK = H('K' ‖ DK)[0..16]</text>
+  <text x="537" y="190" text-anchor="middle" font-size="11" fill="#78350f">khóa bọc, chỉ sống trong 1 lệnh</text>
+  <line x1="650" y1="177" x2="668" y2="166" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="670" y="124" width="188" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="764" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">dekByPin</text>
+  <text x="764" y="164" text-anchor="middle" font-size="11" fill="#14532d">AES-ECB(KEK, DEK) · 16 B</text>
+
+  <!-- ===== hàng PUK ===== -->
+  <rect x="20" y="237" width="115" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="77" y="263" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">PUK</text>
+  <text x="77" y="282" text-anchor="middle" font-size="11" fill="#4c1d95">in trên phiếu giấy</text>
+  <line x1="135" y1="267" x2="153" y2="267" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="155" y="239" width="140" height="64" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="225" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">PBKDF2-HMAC-SHA256</text>
+  <text x="225" y="277" text-anchor="middle" font-size="11" fill="#334155">salt ‖ 'U' · 1000 vòng</text>
+  <text x="225" y="293" text-anchor="middle" font-size="11" fill="#334155">(vai trò khác → DK khác)</text>
+  <line x1="295" y1="267" x2="313" y2="267" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="315" y="247" width="90" height="40" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="360" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">DK 32 B</text>
+  <text x="360" y="280" text-anchor="middle" font-size="11" fill="#78350f">RAM, xóa ngay</text>
+  <line x1="405" y1="259" x2="423" y2="245" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="405" y1="275" x2="423" y2="291" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="425" y="225" width="225" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="537" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">OwnerPIN(puk) = H('P' ‖ DK)</text>
+  <text x="537" y="257" text-anchor="middle" font-size="11" fill="#14532d">đối chiếu PUK, đếm sai 5 lần</text>
+  <rect x="425" y="273" width="225" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="537" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">KEK = H('K' ‖ DK)[0..16]</text>
+  <text x="537" y="305" text-anchor="middle" font-size="11" fill="#78350f">khóa bọc, chỉ sống trong 1 lệnh</text>
+  <line x1="650" y1="292" x2="668" y2="281" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="670" y="239" width="188" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="764" y="261" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">dekByPuk</text>
+  <text x="764" y="279" text-anchor="middle" font-size="11" fill="#14532d">AES-ECB(KEK, DEK) · 16 B</text>
+
+  <!-- ===== hàng escrow ===== -->
+  <rect x="20" y="352" width="115" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="77" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">RK · 16 B</text>
+  <text x="77" y="397" text-anchor="middle" font-size="11" fill="#1e3a8a">máy trường tính</text>
+  <line x1="135" y1="382" x2="153" y2="382" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="155" y="354" width="250" height="64" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="280" y="378" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">KHÔNG cần KDF</text>
+  <text x="280" y="396" text-anchor="middle" font-size="11" fill="#334155">RK đã là khóa AES-128 ngẫu nhiên (từ</text>
+  <text x="280" y="410" text-anchor="middle" font-size="11" fill="#334155">escrow.key) nên dùng thẳng làm KEK</text>
+  <line x1="405" y1="374" x2="423" y2="360" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="405" y1="396" x2="423" y2="410" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="425" y="340" width="225" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="537" y="357" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">escCheck = H('E' ‖ RK)</text>
+  <text x="537" y="372" text-anchor="middle" font-size="11" fill="#14532d">kiểm RK đúng TRƯỚC khi mở DEK</text>
+  <rect x="425" y="388" width="225" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="537" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">KEK = RK (nạp thẳng)</text>
+  <text x="537" y="420" text-anchor="middle" font-size="11" fill="#78350f">kek.setKey(RK), dùng xong xóa</text>
+  <line x1="650" y1="407" x2="668" y2="396" stroke="#374151" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="670" y="354" width="188" height="56" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="764" y="376" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">dekByEsc</text>
+  <text x="764" y="394" text-anchor="middle" font-size="11" fill="#14532d">AES-ECB(RK, DEK) · 16 B</text>
+
+  <!-- bus -> DEK -->
+  <line x1="858" y1="152" x2="876" y2="152" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="858" y1="267" x2="876" y2="267" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="858" y1="382" x2="876" y2="382" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="876" y1="152" x2="876" y2="452" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#mr)"/>
+  <text x="868" y="436" text-anchor="end" font-size="12" font-weight="700" fill="#b91c1c">giải ECB → cùng 1 DEK</text>
+
+  <!-- DEK -> CBC -> dữ liệu -->
+  <rect x="700" y="456" width="185" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="792" y="482" text-anchor="middle" font-size="18" font-weight="700" fill="#7f1d1d">DEK</text>
+  <text x="792" y="502" text-anchor="middle" font-size="12" fill="#7f1d1d">16 B, mở trong RAM phiên</text>
+  <text x="792" y="520" text-anchor="middle" font-size="10.5" fill="#7f1d1d">TYPE_AES_TRANSIENT_DESELECT</text>
+  <line x1="700" y1="497" x2="614" y2="497" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#mr)"/>
+  <rect x="340" y="456" width="272" height="82" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="476" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">AES-128-CBC (mã / giải)</text>
+  <text x="476" y="500" text-anchor="middle" font-size="12" fill="#334155">IV của khối = IV_gốc ⊕ số khối</text>
+  <text x="476" y="518" text-anchor="middle" font-size="12" fill="#334155">đệm ISO 9797-1 M2 · khối 240 B</text>
+  <line x1="340" y1="497" x2="312" y2="497" stroke="#374151" stroke-width="2.5" marker-end="url(#m)"/>
+  <rect x="20" y="456" width="290" height="24" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+  <text x="165" y="473" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">INFO · 480 B (EEPROM)</text>
+  <rect x="20" y="484" width="290" height="24" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+  <text x="165" y="501" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">CONTACT · 240 B (EEPROM)</text>
+  <rect x="20" y="512" width="290" height="26" rx="6" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+  <text x="165" y="530" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">PHOTO · 7 680 B (EEPROM)</text>
+
+  <!-- ghi chú -->
+  <rect x="20" y="556" width="860" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="34" y="580" font-size="13" fill="#1f2937">• Thẻ KHÔNG lưu PIN, PUK, DK, KEK, RK. Trong EEPROM chỉ có: salt_thẻ, OwnerPIN (băm), 3 bản DEK đã bọc, escCheck, dữ liệu mã hóa.</text>
+  <text x="34" y="602" font-size="13" fill="#1f2937">• DK và KEK chỉ tồn tại trong RAM tạm (tmp, kdf, khóa kek) và bị xóa ngay sau khi dùng (wipeDk, kek.clearKey).</text>
+  <text x="34" y="624" font-size="13" fill="#1f2937">• Lúc phát hành đi chiều ngược: DEK được sinh ngẫu nhiên trên thẻ, rồi bọc vào 3 hộp bằng KEK(PIN), KEK(PUK), RK.</text>
+  <text x="34" y="646" font-size="13" font-weight="700" fill="#b91c1c">• Đổi PIN / PUK / cấp lại PIN chỉ thay dekByPin + OwnerPIN. INFO, CONTACT, PHOTO và DEK giữ nguyên.</text>
+  <text x="34" y="666" font-size="11" fill="#475569">Mã: StudentCard.java · deriveDk, dkToVerifier, dkToKek, wrapDekInto, unwrapDek, escrowCheckValue, initCard, rewrapDekWithNewPin.</text>
+</svg>

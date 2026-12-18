@@ -14,6 +14,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
+import sinhvien.host.Permissions;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -113,36 +114,40 @@ public class MainView extends JPanel {
         return pages;
     }
 
-    /** Danh sách màn hình theo vai trò (chuỗi chặn lớp "vai trò"). */
+    /** Màn hình theo vai trò: danh sách lấy từ {@link Permissions#screens} (nguồn duy nhất của ma trận phân quyền). */
     static List<Page> pagesFor(Page.Ctx ctx) {
         List<Page> l = new ArrayList<Page>();
-        String role = ctx.role();
-        if ("ADMIN".equals(role)) {
-            l.add(new DashboardPage(ctx));
-            l.add(new IssueCardPage(ctx));
-            l.add(new BatchIssuePage(ctx));
-            l.add(new StudentsPage(ctx));
-            l.add(new MyInfoPage(ctx));
-            l.add(new PinPage(ctx));
-            l.add(new WalletPage(ctx));
-            l.add(new CashierPage(ctx));
-            l.add(new AttendancePage(ctx));
-            l.add(new SecurityPage(ctx));
-            l.add(new StatsPage(ctx));
-        } else if ("THU_NGAN".equals(role)) {
-            l.add(new CashierPage(ctx));
-            l.add(new WalletPage(ctx));
-            l.add(new SecurityPage(ctx));
-        } else if ("GIANG_VIEN".equals(role)) {
-            l.add(new AttendancePage(ctx));
-            l.add(new SecurityPage(ctx));
-        } else {
-            l.add(new MyInfoPage(ctx));
-            l.add(new PinPage(ctx));
-            l.add(new WalletPage(ctx));
-            l.add(new SecurityPage(ctx));
+        for (Permissions.Screen sc : Permissions.screens(Permissions.Role.of(ctx.role()))) {
+            l.add(create(sc, ctx));
         }
         return l;
+    }
+
+    private static Page create(Permissions.Screen sc, Page.Ctx ctx) {
+        switch (sc) {
+        case DASHBOARD:
+            return new DashboardPage(ctx);
+        case ISSUE_CARD:
+            return new IssueCardPage(ctx);
+        case BATCH_ISSUE:
+            return new BatchIssuePage(ctx);
+        case STUDENTS:
+            return new StudentsPage(ctx);
+        case MY_INFO:
+            return new MyInfoPage(ctx);
+        case PIN:
+            return new PinPage(ctx);
+        case WALLET:
+            return new WalletPage(ctx);
+        case CASHIER:
+            return new CashierPage(ctx);
+        case ATTENDANCE:
+            return new AttendancePage(ctx);
+        case SECURITY:
+            return new SecurityPage(ctx);
+        default:
+            return new StatsPage(ctx);
+        }
     }
 
     /** Màn hình thuộc lớp cls, null nếu vai trò hiện tại không có. */
