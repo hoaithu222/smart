@@ -1,0 +1,29 @@
+# Lenh kiem tra bai thuc hanh 5, dung voi ma trong thu muc ../code.
+# Sau "=>" la ket qua mong doi. /moi, /cai = the trang, cai applet (tren JCIDE: cai bang Run).
+/moi
+
+## Cau 5.8
+/cai masterPack.masterApp
+/cai slavePack.slaveApp
+/cai slavePack.slaveAppMang
+/cai slavePack.slaveAppDiem
+/cai slavePack.slaveApp1
+/cai slavePack.slaveAppNonStatic
+/select 1122334455050101
+00 00 01 02 => 01 02 03 04 05 90 00
+
+## Cau 5.9
+/select 1122334455050102
+00 00 01 02 => [that] 6F 00
+
+## Cau 5.10
+/select 1122334455050103
+00 00 01 02 => 08 90 00
+
+## Cau 5.11
+/select 1122334455050104
+00 00 01 02 => 08 90 00
+
+## Cau 5.12
+/select 1122334455050105
+00 00 01 02 => 6F 00

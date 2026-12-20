@@ -1,0 +1,31 @@
+# Lenh kiem tra bai thuc hanh 4, dung voi ma trong thu muc ../code.
+# Sau "=>" la ket qua mong doi. /moi, /cai = the trang, cai applet (tren JCIDE: cai bang Run).
+/moi
+
+## Cau 4.9
+/cai bai4_InstallMethod.Applet1
+/select 11223344550401
+00 00 00 00 01 => 0A 90 00
+
+## Cau 4.10
+/moi
+/cai bai4_InstallMethod.Applet2
+/select 4449454D5F544849
+00 00 01 02 => 53 56 30 31 09 90 00
+
+## Cau 4.11
+/moi
+/cai bai4_InstallMethod.Applet3
+/select 4449454D5F544849
+00 00 00 00 00 => 53 56 30 31 09 00 90 00
+00 01 00 00 06 01 08 02 06 04 09 => 01 08 02 06 04 09 90 00
+00 01 00 00 02 02 07 => 6A 89
+00 01 00 00 02 05 0B => 6A 80
+00 02 00 00 00 => 01 08 02 06 04 09 90 00
+00 03 00 00 02 02 0A => 01 08 02 0A 04 09 90 00
+00 03 00 00 02 07 05 => 6A 83
+00 04 00 00 01 01 => 02 0A 04 09 90 00
+00 04 00 00 01 01 => 6A 83
+00 01 00 00 0E 05 05 06 06 07 07 08 08 09 09 0A 00 0B 01 => 02 0A 04 09 05 05 06 06 07 07 08 08 09 09 0A 00 0B 01 90 00
+00 01 00 00 02 0C 05 => 6A 84
+00 00 00 00 00 => 53 56 30 31 09 09 90 00
