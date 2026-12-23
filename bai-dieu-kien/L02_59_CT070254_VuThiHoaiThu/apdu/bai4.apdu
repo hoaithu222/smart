@@ -1,0 +1,19 @@
+# Bài 4 - gói bai4_MayChu và bai4_Khach (cài MayChuApplet trước)
+/cai bai4_MayChu.MayChuApplet
+/cai bai4_Khach.KhachApplet
+# Chọn applet máy chủ
+00 A4 04 00 08 11 22 33 44 55 04 00 00 00 => 90 00
+# In danh sách điểm danh: [mã NV][số ngày công][mức lương]
+80 01 00 00 00 => 01 16 0A 02 14 0C 03 18 0F 54 1A 14 90 00
+# Chọn applet khách
+00 A4 04 00 08 11 22 33 44 55 04 01 00 00 => 90 00
+# Lương nhân viên 54: 14h = 20 triệu đồng
+80 10 54 00 01 => 14 90 00
+# Lương nhân viên 01: 0Ah = 10 triệu đồng
+80 10 01 00 01 => 0A 90 00
+# Lương nhân viên 03: 0Fh = 15 triệu đồng
+80 10 03 00 01 => 0F 90 00
+# Mã nhân viên 09 không tồn tại: báo lỗi
+80 10 09 00 01 => 6A 83
+# P2 khác 00: báo lỗi
+80 10 54 01 01 => 6A 86

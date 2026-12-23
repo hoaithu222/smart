@@ -1,0 +1,25 @@
+# Bài 3 - gói bai3_TheNhanVien
+/cai bai3_TheNhanVien.TheNhanVien
+# Chọn applet “EMPCARD01”
+00 A4 04 00 09 45 4D 50 43 41 52 44 30 31 00 => 90 00
+# Case 1 khi chưa nhập: ID mặc định đặt lúc cài
+80 02 01 00 00 => 43 54 30 37 30 32 35 34 90 00
+# Case 2 khi chưa nhập họ tên: báo lỗi
+80 02 02 00 00 => 69 85
+# Nhập thông tin “CT070254|Vu Thi Hoai Thu|CNTT|01/09/2026”
+80 01 00 00 28 43 54 30 37 30 32 35 34 7C 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 7C 43 4E 54 54 7C 30 31 2F 30 39 2F 32 30 32 36 => 90 00
+# Case 1: in mã nhân viên “CT070254”
+80 02 01 00 00 => 43 54 30 37 30 32 35 34 90 00
+# Case 2: in họ tên “Vu Thi Hoai Thu”
+80 02 02 00 00 => 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 90 00
+# Case 3: in phòng ban “CNTT”
+80 02 03 00 00 => 43 4E 54 54 90 00
+# Case 4: in toàn bộ thông tin
+80 02 04 00 00 => 43 54 30 37 30 32 35 34 7C 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 7C 43 4E 54 54 7C 30 31 2F 30 39 2F 32 30 32 36 90 00
+# P1 = 5 không có trong menu: báo lỗi
+80 02 05 00 00 => 6A 86
+/reset
+# Sau khi reset thẻ: chọn lại applet
+00 A4 04 00 09 45 4D 50 43 41 52 44 30 31 00 => 90 00
+# Case 4: thông tin vẫn còn
+80 02 04 00 00 => 43 54 30 37 30 32 35 34 7C 56 75 20 54 68 69 20 48 6F 61 69 20 54 68 75 7C 43 4E 54 54 7C 30 31 2F 30 39 2F 32 30 32 36 90 00
